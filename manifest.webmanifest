@@ -1,0 +1,9 @@
+{
+  "name": "Split Expense · Replication study",
+  "short_name": "Split study",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
