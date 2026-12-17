@@ -1,23 +1,39 @@
-# Split Expense — UI replication study
+# Personal Ledger — feature prototype
 
-A pixel-matched rebuild of the **Split by Share / Amount / Percent** screen, made as the
-baseline for an internal feature concept. It's a working prototype: tabs, steppers,
-checkboxes, editable amounts and percentages, "Split Equally", payer chip and "Add" all respond.
+A connected, clickable prototype of a **Personal Ledger** inside Split Expenses: track money you
+**lent** (you get back) and money you **borrowed** (you need to pay), per person, with separate
+balances that never offset each other. Built on top of a pixel-matched rebuild of the existing
+Split Expense screens, using the reference screenshots as the source of truth.
 
-*Design study only. Not affiliated with, or endorsed by, PhonePe.*
+*Design study only. Not affiliated with, or endorsed by, PhonePe. No real payments are made.*
 
-## View
-- **Phone:** open the GitHub Pages URL. The screen fills the viewport. Tap the round button
-  (bottom right) for the control panel; use **Fullscreen** there to hide the browser bars.
-- **Desktop:** a 360 × 800 dp device with the control panel beside it.
+## Where it lives
+Home → To Mobile Number → Send Money → **Split summary** → Split Expense Summary → **People** tab.
+The existing Groups tab, group detail, Settle Expenses and the people-with-split-balances list are
+kept as they are. The ledger sits below them in the People tab.
 
-URL flags: `?mode=amount|share|percent`, `?font=inter|system`.
+Other entry points:
+- **History tab** → a payment → *Add to Ledger*
+- **Chat** → a payment bubble → *Add to ledger*, or a tag showing it's already in the ledger
+- **Payment Successful** → *Add to Ledger* (or *Record repayment* if you owe that person)
+- **Alerts** → a payment request → *Add to Borrowed Ledger* (optional, needs explicit confirmation)
 
-## Accuracy
-Measured against the 722 × 1600 reference capture (≈2× of 360 dp). After tuning, every
-element's top edge, left and right sits within ±1 px at 2× (±0.5 dp) of the reference.
+## Rules it follows
+- Lent and Borrowed are separate per person: balance = entries − repayments in that direction.
+- Repayments are separate history entries; nothing is overwritten or deleted. Full settlement shows
+  "Settled" and keeps the history. Repayments can't exceed the outstanding amount.
+- Payments and requests are only added when you classify them, and only once (duplicates blocked).
+- Unsaved Add Transaction and repayment drafts survive going back.
+
+## Use it
+Tap the small tab on the right edge for the prototype menu: jump to any flow, reset sample data,
+or start as a new user (empty state). Sample data: Arun (lent ₹1,500, repaid ₹500), Priya
+(borrowed ₹3,000, repaid ₹1,000), Karthik (lent ₹2,000 and borrowed ₹500), Divya (all settled).
+URL: `#entry`, `#add`, `#arun`, `#repay`, `#karthik`, `#divya`, `#history`, `#chat`, `#success`,
+`#request`, `#split`; `?font=inter|system`.
 
 ## Files
-- `index.html`: the whole screen (tokens, layout, logic, control panel)
-- `assets/fonts/`: Inter (OFL), the default face (it matches the reference captures); the panel can switch to the device font
-- `assets/img/avatar-unkillll.svg`: an illustrated stand-in avatar (swap for any square image)
+- `index.html`: the whole prototype (tokens, screens, router, ledger logic)
+- `split.html`: the existing Split by Share / Amount / Percent screen, unchanged, embedded from "Split New Expense"
+- `assets/fonts/`: Inter (OFL); `assets/img/avatar-unkillll.svg`: illustrated stand-in avatar
+- `vercel.json`: static hosting config
