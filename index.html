@@ -47,11 +47,10 @@
   --pp-av-grey:#8A8A8A;
 
   --font-app: system-ui, Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --status-h: 40px;
-  --nav-h: 14px;
+  --status-h: env(safe-area-inset-top, 0px);
+  --nav-h: env(safe-area-inset-bottom, 0px);
 }
 html[data-font="inter"]{ --font-app: "InterLocal", system-ui, Roboto, sans-serif; }
-html[data-chrome="off"]{ --status-h: env(safe-area-inset-top, 0px); --nav-h: env(safe-area-inset-bottom, 0px); }
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -62,32 +61,17 @@ input{font:inherit;color:inherit;border:0;outline:0;background:transparent}
 svg{display:block}
 
 /* ───────────────────────── Stage / device ───────────────────────── */
-/* Phone (touch, narrow): the app is the whole viewport.
-   Desktop: a 360×800 device, scaled to fit, with the control panel beside it. */
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:40px}
-.device{position:relative;width:100vw;height:100dvh;background:var(--pp-white);overflow:hidden}
+/* Phone: the app is the whole viewport. Desktop: the bare 360 dp screen,
+   full height, centred on a neutral page; no device frame. */
+.stage{position:fixed;inset:0;display:flex;justify-content:center;background:#F4F4F6}
+.device{position:relative;width:100%;height:100dvh;background:var(--pp-white);overflow:hidden}
 .device-inner{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
-
-@media (min-width:700px) and (min-height:560px){
-  .device{width:360px;height:800px;border-radius:34px;flex:none;
-    box-shadow:0 0 0 9px #111,0 0 0 10px #333,0 30px 60px -10px rgba(20,0,50,.35);
-    transform:scale(var(--fit,1));transform-origin:center}
-  body.desk .stage{padding-right:300px}
+@media (min-width:500px){
+  .device{width:360px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 10px 40px -12px rgba(30,10,60,.18)}
 }
 
-/* ───────────────────────── Status bar ───────────────────────── */
-.statusbar{height:var(--status-h);flex:none;position:relative;background:var(--pp-white);
-  border-bottom:1px solid #F4F4F4;font-family:Roboto,system-ui,sans-serif}
-html[data-chrome="off"] .statusbar{border-bottom:0}
-html[data-chrome="off"] .statusbar > *{display:none}
-.sb-time{position:absolute;left:25px;top:12.5px;font-size:12px;font-weight:500;letter-spacing:.1px;color:#111;line-height:16px}
-.sb-dot{position:absolute;left:62px;top:19px;width:4px;height:4px;border-radius:50%;background:#111}
-.sb-right{position:absolute;right:23px;top:14px;height:13px;display:flex;align-items:center;gap:4px;color:#111}
-.sb-right .pct{font-size:11.5px;font-weight:500;margin-left:1px;line-height:16px}
-.volte{font-size:5.5px;font-weight:700;line-height:5.5px;text-align:center;letter-spacing:-.2px}
-
 /* ───────────────────────── App screen ───────────────────────── */
-.screen{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.screen{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding-top:var(--status-h)}
 .scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .content{position:relative;min-height:100%}
@@ -179,70 +163,57 @@ html[data-chrome="off"] .statusbar > *{display:none}
 .cta{flex:none;height:46px;background:var(--pp-purple-600);color:#fff;font-size:15.3px;font-weight:700;letter-spacing:.05px;display:grid;place-items:center;width:100%;transition:filter .15s}
 .cta:active{filter:brightness(.9)}
 .navbar{height:var(--nav-h);flex:none;background:var(--pp-white);position:relative}
-.navbar::after{content:"";position:absolute;left:50%;top:4.8px;width:102px;height:3.6px;margin-left:-51px;border-radius:2px;background:#C1C1C1}
-html[data-chrome="off"] .navbar::after{display:none}
 
 /* Toast (Android-style snackbar) */
-.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--nav-h) + 58px);background:#323232;color:#fff;font-size:13px;line-height:18px;padding:12px 14px;border-radius:6px;
+.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--nav-h) + 46px + 66px);background:#323232;color:#fff;font-size:13px;line-height:18px;padding:12px 14px;border-radius:6px;
   transform:translateY(10px);opacity:0;pointer-events:none;transition:.2s;z-index:5}
 .toast.show{transform:none;opacity:1}
 
-/* Reference overlay (for pixel comparison) */
-.ref{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;opacity:0;z-index:20;display:none}
-html[data-ref="on"] .ref{display:block}
+/* ───────────────────────── Prototype switcher ─────────────────────────
+   Floating pill above the CTA: ‹ variant › · play/pause · menu.
+   Lives inside the device so it stays within the screen on desktop. */
+.sw{position:absolute;z-index:40;left:12px;right:12px;bottom:calc(var(--nav-h) + 46px + 12px);height:44px;border-radius:22px;
+  background:rgba(24,22,28,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;
+  display:flex;align-items:center;padding:0 4px;box-shadow:0 8px 24px -6px rgba(0,0,0,.35);
+  font-family:Roboto,system-ui,sans-serif;transition:transform .25s,opacity .25s}
+.sw.hide{transform:translateY(8px);opacity:0;pointer-events:none}
+.sw button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.sw button:active{background:rgba(255,255,255,.12)}
+.sw .mid{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:0 2px;cursor:pointer}
+.sw .t{font-size:13.5px;font-weight:500;line-height:17px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw .s{font-size:10.5px;line-height:13px;color:rgba(255,255,255,.62);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw .prog{position:absolute;left:8px;right:8px;bottom:2px;height:2px;border-radius:1px;background:rgba(255,255,255,.16);overflow:hidden}
+.sw .prog i{position:absolute;inset:0;background:rgba(255,255,255,.8);transform-origin:left;transform:scaleX(0)}
+.sw .count{position:absolute;top:-8px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--pp-purple-600);
+  color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 
-/* ───────────────────────── Control panel ───────────────────────── */
-.cp-fab{position:fixed;z-index:50;right:10px;bottom:calc(var(--nav-h) + 58px);width:40px;height:40px;border-radius:50%;
-  background:rgba(20,10,35,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.cp{position:fixed;z-index:60;left:0;right:0;bottom:0;background:rgba(22,14,36,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#EDE7F6;
-  font-family:system-ui,Roboto,sans-serif;font-size:13px;border-radius:18px 18px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));
-  transform:translateY(105%);transition:transform .3s cubic-bezier(.3,.7,.2,1);box-shadow:0 -10px 30px rgba(0,0,0,.25)}
-.cp.open{transform:none}
-.cp .grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto 10px}
-.cp h3{font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.cp h3 button{color:#B9A6DA;font-size:12px;font-weight:500;padding:4px}
-.cp .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
-.cp .row > span{color:#B9A6DA;font-size:12px;flex:none}
-.opts{display:flex;background:rgba(255,255,255,.08);border-radius:9px;padding:3px;gap:2px}
-.opts button{padding:6px 10px;border-radius:7px;font-size:12px;font-weight:500;color:#D8CCEE;white-space:nowrap}
-.opts button[aria-pressed="true"]{background:#fff;color:#3B1670}
-.cp input[type=range]{width:140px;accent-color:#B48CFF}
-.cp .foot{margin-top:10px;font-size:10.5px;line-height:1.45;color:rgba(237,231,246,.55)}
-.cp .tok{display:flex;flex-wrap:wrap;gap:6px}
-.cp .tok i{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:10.5px;color:#D8CCEE}
-.cp .tok i::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-
-@media (min-width:700px) and (min-height:560px){
-  body.desk .cp-fab{display:none}
-  body.desk .cp{left:auto;right:28px;top:50%;bottom:auto;width:300px;border-radius:18px;transform:translateY(-50%);padding:16px 18px 16px}
-  body.desk .cp .grab,body.desk .cp h3 button.close{display:none}
-}
+/* Menu sheet */
+.scrim{position:absolute;inset:0;z-index:45;background:rgba(10,6,20,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:absolute;z-index:50;left:0;right:0;bottom:0;max-height:82%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;
+  padding:8px 0 calc(14px + var(--nav-h));transform:translateY(102%);transition:transform .3s cubic-bezier(.3,.7,.2,1);
+  font-family:Roboto,system-ui,sans-serif;color:#1F1F1F}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+.menu-open .sheet{transform:none}
+.sheet .grab{width:32px;height:4px;border-radius:2px;background:#D9D9D9;margin:0 auto 10px}
+.sheet h4{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#8E8E8E;padding:10px 18px 6px}
+.sheet .opt{width:100%;display:flex;align-items:center;gap:12px;padding:10px 18px;text-align:left}
+.sheet .opt:active{background:#F5F5F5}
+.sheet .opt .n{width:22px;height:22px;border-radius:6px;background:#F1ECF8;color:var(--pp-purple-700);font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+.sheet .opt b{display:block;font-size:14px;font-weight:500;line-height:18px}
+.sheet .opt small{display:block;font-size:12px;line-height:16px;color:#7A7A7A}
+.sheet .opt[aria-current="true"] .n{background:var(--pp-purple-600);color:#fff}
+.sheet .row{display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+.sheet .row > span{font-size:14px}
+.seg2{display:flex;background:#F2F2F2;border-radius:9px;padding:3px}
+.seg2 button{padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:500;color:#555}
+.seg2 button[aria-pressed="true"]{background:#fff;color:var(--pp-purple-700);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sheet .foot{font-size:11px;line-height:15px;color:#8E8E8E;padding:12px 18px 2px}
 </style>
 </head>
 <body>
 <div class="stage">
   <div class="device" id="device">
     <div class="device-inner">
-      <!-- Android status bar (simulated; toggle in control panel) -->
-      <div class="statusbar" aria-hidden="true">
-        <div class="sb-time" id="sbTime">10:35</div>
-        <div class="sb-dot"></div>
-        <div class="sb-right">
-          <!-- alarm (Lucide alarm-clock) -->
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
-          <!-- bluetooth (Lucide) -->
-          <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-          <!-- wifi (Material, filled) -->
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 0.6 7.3C3.8 4.7 7.7 3.2 12 3.2s8.2 1.5 11.4 4.1L12 21z"/></svg>
-          <div class="volte">Vo<br>LTE</div>
-          <!-- signal -->
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="currentColor"><rect x="0" y="9" width="2.4" height="5" rx=".6"/><rect x="3.8" y="6.5" width="2.4" height="7.5" rx=".6"/><rect x="7.6" y="3.8" width="2.4" height="10.2" rx=".6"/><rect x="11.4" y="1" width="2.4" height="13" rx=".6"/></svg>
-          <!-- battery -->
-          <svg width="7" height="12.5" viewBox="0 0 9 16"><rect x="2.5" y="0" width="4" height="2" rx=".6" fill="currentColor"/><rect x=".6" y="1.6" width="7.8" height="13.8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1.8" y="11.6" width="5.4" height="2.8" rx=".6" fill="currentColor"/></svg>
-          <span class="pct">21%</span>
-        </div>
-      </div>
-
       <div class="screen">
         <div class="scroll" id="scroll">
           <div class="content">
@@ -311,32 +282,26 @@ html[data-ref="on"] .ref{display:block}
         <div class="toast" id="toast"></div>
       </div>
     </div>
-    <div class="ref" id="ref"></div>
+    <!-- Prototype switcher -->
+    <div class="sw" id="sw" role="toolbar" aria-label="Prototype controls">
+      <button id="swPrev" aria-label="Previous variant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="mid" id="swMid"><span class="t" id="swT"></span><span class="s" id="swS"></span><span class="prog"><i id="swProg"></i></span></div>
+      <button id="swNext" aria-label="Next variant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button id="swPlay" aria-label="Play variants"></button>
+      <button id="swMenu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+      <span class="count" id="swCount"></span>
+    </div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-label="Prototype menu">
+      <div class="grab"></div>
+      <h4>Variants</h4>
+      <div id="variantList"></div>
+      <h4>Display</h4>
+      <div class="row"><span>Font</span><div class="seg2" data-ctl="font"><button data-v="inter">Inter (app)</button><button data-v="system">System</button></div></div>
+      <div class="row"><span>View</span><div class="seg2"><button id="fsBtn">Fullscreen</button><button id="resetBtn">Reset data</button></div></div>
+      <p class="foot">Design-replication study for an internal feature concept. Not affiliated with, or endorsed by, PhonePe. Icons: Lucide (ISC). Font: Inter (OFL).</p>
+    </div>
   </div>
-</div>
-
-<!-- Control panel -->
-<button class="cp-fab" id="cpFab" aria-label="Open control panel">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-</button>
-<div class="cp" id="cp" role="dialog" aria-label="Control panel">
-  <div class="grab"></div>
-  <h3>Control panel <button class="close" id="cpClose">Close</button></h3>
-  <div class="row"><span>Split by</span>
-    <div class="opts" data-ctl="mode"><button data-v="amount">Amount</button><button data-v="share">Share</button><button data-v="percent">Percent</button></div></div>
-  <div class="row"><span>Font</span>
-    <div class="opts" data-ctl="font"><button data-v="inter">Inter (app)</button><button data-v="system">System</button></div></div>
-  <div class="row"><span>Device chrome</span>
-    <div class="opts" data-ctl="chrome"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
-  <div class="row" id="refRow"><span>Reference overlay</span>
-    <input type="range" id="refOpacity" min="0" max="100" value="0" aria-label="Reference overlay opacity"></div>
-  <div class="row"><span>View</span>
-    <div class="opts"><button id="fsBtn">Fullscreen</button><button id="resetBtn">Reset</button></div></div>
-  <div class="row"><span>Tokens</span>
-    <div class="tok">
-      <i style="--c:#670FC5">CTA #670FC5</i><i style="--c:#5F259F">Ink #5F259F</i><i style="--c:#2B7C2D">Check #2B7C2D</i><i style="--c:#F5F5F5">Track #F5F5F5</i>
-    </div></div>
-  <p class="foot">Design-replication study for an internal feature concept. Not affiliated with, or endorsed by, PhonePe. Icons: Lucide (ISC). Font: Inter (OFL), the face the app renders in; System is the device font, for comparison.</p>
 </div>
 
 <script>
@@ -500,7 +465,7 @@ html[data-ref="on"] .ref{display:block}
     S.members.forEach(m => m.sel = all); resetManual(); render();
   });
   $('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); });
-  function setMode(mode) { S.mode = mode; render(); }
+  function setMode(mode) { S.mode = mode; render(); window.__onMode && window.__onMode(mode); }
 
   const totalEl = $('#total');
   function sizeTotal() { totalEl.style.width = Math.max(1, totalEl.value.length) * 8.6 + 'px'; }
@@ -534,62 +499,85 @@ html[data-ref="on"] .ref{display:block}
   let tt;
   window.toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); };
 
-  // ───────── Status-bar clock ─────────
-  function tick() { const d = new Date(); $('#sbTime').textContent = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; }
   const params = new URLSearchParams(location.search);
-  if (!params.has('static')) { tick(); setInterval(tick, 15000); }
 
-  // ───────── Control panel ─────────
-  const PREFS_KEY = 'pp-split-prefs-v2';
-  const prefs = Object.assign({ font: 'inter', chrome: 'on' }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
-  ['font', 'chrome'].forEach(k => { if (params.get(k)) prefs[k] = params.get(k); });
-  function applyPrefs() { root.dataset.font = prefs.font; root.dataset.chrome = prefs.chrome; localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); sizeTotal(); }
-  function syncPanel() {
-    document.querySelectorAll('.opts[data-ctl]').forEach(g => {
-      const cur = g.dataset.ctl === 'mode' ? S.mode : prefs[g.dataset.ctl];
-      g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cur));
-    });
+  // ───────── Prototype switcher (mirrors the Cricbuzz prototype's shell) ─────────
+  const VARIANTS = [
+    { id: 'split-share',   mode: 'share',   title: 'Split by Share',   sub: 'Replica · matches the reference capture' },
+    { id: 'split-amount',  mode: 'amount',  title: 'Split by Amount',  sub: 'Replica · matches the reference capture' },
+    { id: 'split-percent', mode: 'percent', title: 'Split by Percent', sub: 'Replica · matches the reference capture' },
+  ];
+  const PLAY_MS = 4500;
+  const ICON_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+  const ICON_PLAY  = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></svg>';
+  let vi = 0, playing = false, raf = 0, t0 = 0;
+
+  function variantFromHash() { const i = VARIANTS.findIndex(v => '#' + v.id === location.hash); return i < 0 ? null : i; }
+  function showVariant(i, { fromHash = false } = {}) {
+    vi = (i + VARIANTS.length) % VARIANTS.length;
+    const v = VARIANTS[vi];
+    $('#swT').textContent = v.title; $('#swS').textContent = v.sub; $('#swCount').textContent = vi + 1;
+    if (!fromHash && location.hash !== '#' + v.id) history.replaceState(null, '', '#' + v.id);
+    if (S.mode !== v.mode) { S.mode = v.mode; render(); }
+    renderList(); t0 = performance.now();
   }
-  document.querySelectorAll('.opts[data-ctl]').forEach(g => g.addEventListener('click', e => {
+  function renderList() {
+    $('#variantList').innerHTML = VARIANTS.map((v, i) =>
+      `<button class="opt" data-i="${i}" aria-current="${i === vi}"><span class="n">${i + 1}</span><span><b>${v.title}</b><small>${v.sub}</small></span></button>`).join('');
+  }
+  function setPlaying(on) {
+    playing = on; $('#swPlay').innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+    $('#swPlay').setAttribute('aria-label', on ? 'Pause variants' : 'Play variants');
+    cancelAnimationFrame(raf); $('#swProg').style.transform = 'scaleX(0)';
+    if (on) { t0 = performance.now(); raf = requestAnimationFrame(step); }
+  }
+  function step(now) {
+    const k = (now - t0) / PLAY_MS;
+    if (k >= 1) { showVariant(vi + 1); t0 = now; }
+    $('#swProg').style.transform = `scaleX(${Math.min(1, k)})`;
+    if (playing) raf = requestAnimationFrame(step);
+  }
+  // Tabs inside the app keep the switcher in sync
+  window.__onMode = mode => { const i = VARIANTS.findIndex(v => v.mode === mode); if (i >= 0 && i !== vi) showVariant(i); };
+
+  $('#swPrev').addEventListener('click', () => showVariant(vi - 1));
+  $('#swNext').addEventListener('click', () => showVariant(vi + 1));
+  $('#swPlay').addEventListener('click', () => setPlaying(!playing));
+  const device = $('#device');
+  const openMenu = on => device.classList.toggle('menu-open', on);
+  $('#swMenu').addEventListener('click', () => openMenu(true));
+  $('#swMid').addEventListener('click', () => openMenu(true));
+  $('#scrim').addEventListener('click', () => openMenu(false));
+  $('#variantList').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) { showVariant(+b.dataset.i); openMenu(false); } });
+  // Touching the app itself stops auto-play, so it never flips a screen mid-interaction
+  $('.screen').addEventListener('pointerdown', () => { if (playing) setPlaying(false); });
+  addEventListener('hashchange', () => { const i = variantFromHash(); if (i != null) showVariant(i, { fromHash: true }); });
+
+  // Display prefs
+  const PREFS_KEY = 'pp-split-prefs-v3';
+  const prefs = Object.assign({ font: 'inter' }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
+  if (params.get('font')) prefs.font = params.get('font');
+  function applyPrefs() { root.dataset.font = prefs.font; localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); sizeTotal(); }
+  function syncPanel() {
+    document.querySelectorAll('.seg2[data-ctl]').forEach(g =>
+      g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === prefs[g.dataset.ctl])));
+  }
+  document.querySelectorAll('.seg2[data-ctl]').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (g.dataset.ctl === 'mode') return setMode(b.dataset.v);
     prefs[g.dataset.ctl] = b.dataset.v; applyPrefs(); syncPanel();
   }));
-  const cp = $('#cp');
-  $('#cpFab').addEventListener('click', () => cp.classList.add('open'));
-  $('#cpClose').addEventListener('click', () => cp.classList.remove('open'));
-  document.addEventListener('pointerdown', e => { if (cp.classList.contains('open') && !document.body.classList.contains('desk') && !cp.contains(e.target) && !e.target.closest('#cpFab')) cp.classList.remove('open'); });
   $('#fsBtn').addEventListener('click', () => {
+    openMenu(false);
     if (document.fullscreenElement) document.exitFullscreen();
     else (root.requestFullscreen || root.webkitRequestFullscreen || (() => toast('Fullscreen not supported here'))).call(root);
   });
-  $('#resetBtn').addEventListener('click', () => { S = fresh(); totalEl.value = S.total; sizeTotal(); render(); });
+  $('#resetBtn').addEventListener('click', () => { const m = S.mode; S = fresh(); S.mode = m; totalEl.value = S.total; sizeTotal(); render(); openMenu(false); });
 
-  // Reference overlay: only offered if a reference image is present in the repo.
-  const REF = { share: 'assets/ref/split-share.jpg', amount: 'assets/ref/split-amount.jpg', percent: 'assets/ref/split-percent.jpg' };
-  const refEl = $('#ref');
-  const probe = new Image();
-  probe.onload = () => { $('#refRow').style.display = ''; };
-  probe.onerror = () => { $('#refRow').style.display = 'none'; };
-  probe.src = REF.share;
-  $('#refOpacity').addEventListener('input', e => {
-    const v = +e.target.value; root.dataset.ref = v > 0 ? 'on' : 'off';
-    refEl.style.backgroundImage = `url(${REF[S.mode]})`; refEl.style.opacity = v / 100;
-  });
-
-  // ───────── Desktop fit ─────────
-  function fit() {
-    const desk = matchMedia('(min-width:700px) and (min-height:560px)').matches;
-    document.body.classList.toggle('desk', desk);
-    if (desk) {
-      const avail = Math.min((innerHeight - 48) / 820, (innerWidth - 360) / 380);
-      $('#device').style.setProperty('--fit', Math.min(1, Math.max(.5, avail)).toFixed(3));
-    }
-  }
-  addEventListener('resize', fit); fit();
-
-  if (params.get('mode')) S.mode = params.get('mode');
+  // Start: hash → variant; ?mode= still works as a shortcut
   applyPrefs(); render();
+  const start = variantFromHash() ?? Math.max(0, VARIANTS.findIndex(v => v.mode === params.get('mode')));
+  showVariant(start, { fromHash: variantFromHash() != null });
+  setPlaying(false);
 })();
 </script>
 </body>

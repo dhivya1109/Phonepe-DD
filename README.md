@@ -11,7 +11,7 @@ checkboxes, editable amounts and percentages, "Split Equally", payer chip and "A
   (bottom right) for the control panel; use **Fullscreen** there to hide the browser bars.
 - **Desktop:** a 360 × 800 dp device with the control panel beside it.
 
-URL flags: `?mode=amount|share|percent`, `?font=system|inter`, `?chrome=on|off`, `?static` (frozen clock).
+URL flags: `?mode=amount|share|percent`, `?font=inter|system`.
 
 ## Accuracy
 Measured against the 722 × 1600 reference capture (≈2× of 360 dp). After tuning, every
