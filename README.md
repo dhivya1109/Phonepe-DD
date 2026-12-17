@@ -1,39 +1,34 @@
-# Personal Ledger — feature prototype
+# Lend and Personal Ledger: feature prototype
 
-A connected, clickable prototype of a **Personal Ledger** inside Split Expenses: track money you
-**lent** (you get back) and money you **borrowed** (you need to pay), per person, with separate
-balances that never offset each other. Built on top of a pixel-matched rebuild of the existing
-Split Expense screens, using the reference screenshots as the source of truth.
+A connected, clickable prototype of **Lend**, a payment intent for money you expect back, and the
+**Personal Ledger** that tracks it. Built on a pixel-matched rebuild of the existing Split Expense
+screens, using the reference screenshots as the source of truth.
 
 *Design study only. Not affiliated with, or endorsed by, PhonePe. No real payments are made.*
 
+Product reasoning (concept, information architecture, flows, edge cases): [`docs/personal-ledger.md`](docs/personal-ledger.md).
+
+## Key rules
+- **Pay**, **Split**, **Lend** and **Repayment** are separate intents. Pay never creates a loan.
+- A loan is created **only** when a Lend payment succeeds. You can't add a loan by hand. Failed payments create nothing; pending ones wait for the bank.
+- Records are keyed by transaction reference, so retries, refreshes and repeated confirmations can't create duplicates. A ledger that missed a payment resyncs from it.
+- Repayments update one existing loan: through PhonePe (confirmed) or recorded by the lender for cash and other off-app payments ("Recorded by you"). They can't exceed what's left.
+- Lent and Borrowed are never netted.
+
 ## Where it lives
-Home → To Mobile Number → Send Money → **Split summary** → Split Expense Summary → **People** tab.
-The existing Groups tab, group detail, Settle Expenses and the people-with-split-balances list are
-kept as they are. The ledger sits below them in the People tab.
-
-Other entry points:
-- **History tab** → a payment → *Add to Ledger*
-- **Chat** → a payment bubble → *Add to ledger*, or a tag showing it's already in the ledger
-- **Payment Successful** → *Add to Ledger* (or *Record repayment* if you owe that person)
-- **Alerts** → a payment request → *Add to Borrowed Ledger* (optional, needs explicit confirmation)
-
-## Rules it follows
-- Lent and Borrowed are separate per person: balance = entries − repayments in that direction.
-- Repayments are separate history entries; nothing is overwritten or deleted. Full settlement shows
-  "Settled" and keeps the history. Repayments can't exceed the outstanding amount.
-- Payments and requests are only added when you classify them, and only once (duplicates blocked).
-- Unsaved Add Transaction and repayment drafts survive going back.
+Home → To Mobile Number → Send Money → **Personal Ledger** (a sibling of the existing Split
+summary row) → Lent | Borrowed → person → loan. Lend is also offered next to Pay in the chat
+composer once an amount is typed. Split Expenses (Groups | People) is unchanged.
 
 ## Use it
-Tap the small tab on the right edge for the prototype menu: jump to any flow, reset sample data,
-or start as a new user (empty state). Sample data: Arun (lent ₹1,500, repaid ₹500), Priya
-(borrowed ₹3,000, repaid ₹1,000), Karthik (lent ₹2,000 and borrowed ₹500), Divya (all settled).
-URL: `#entry`, `#add`, `#arun`, `#repay`, `#karthik`, `#divya`, `#history`, `#chat`, `#success`,
-`#request`, `#split`; `?font=inter|system`.
+Tap the small tab on the right edge to open the prototype menu. From there you can jump to any
+flow, set the **next payment result** (Success, Ledger delayed, Pending, Failed), replay a bank
+confirmation, simulate someone lending you money or sending a reminder, reset the sample data,
+or start as a new user.
+URL shortcuts: `#ledger`, `#lend`, `#chat`, `#arun`, `#record`, `#priya`, `#notify`, `#remind-in`, `#history`, `#split`.
 
 ## Files
-- `index.html`: the whole prototype (tokens, screens, router, ledger logic)
-- `split.html`: the existing Split by Share / Amount / Percent screen, unchanged, embedded from "Split New Expense"
-- `assets/fonts/`: Inter (OFL); `assets/img/avatar-unkillll.svg`: illustrated stand-in avatar
-- `vercel.json`: static hosting config
+- `index.html`: the whole prototype (tokens, screens, router, ledger and payment simulation)
+- `split.html`: the existing Split by Share / Amount / Percent screen, unchanged, opened from "Split New Expense"
+- `docs/personal-ledger.md`: product and UX direction
+- `assets/`: Inter (OFL) and an illustrated stand-in avatar; `vercel.json`: static hosting config
