@@ -19,5 +19,5 @@ element's top edge, left and right sits within ±1 px at 2× (±0.5 dp) of the r
 
 ## Files
 - `index.html`: the whole screen (tokens, layout, logic, control panel)
-- `assets/fonts/`: Inter (OFL), used only when the Font toggle is set to Inter
-- `assets/img/avatar-unkillll.jpg` *(optional)*: drop it in and the photo avatar appears automatically
+- `assets/fonts/`: Inter (OFL), the default face (it matches the reference captures); the panel can switch to the device font
+- `assets/img/avatar-unkillll.svg`: an illustrated stand-in avatar (swap for any square image)

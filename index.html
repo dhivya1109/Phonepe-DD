@@ -10,6 +10,9 @@
 <meta name="robots" content="noindex">
 <title>Split Expense · Design replication study</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ───────────────────────── Fonts ───────────────────────── */
 @font-face{font-family:"InterLocal";src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -322,7 +325,7 @@ html[data-ref="on"] .ref{display:block}
   <div class="row"><span>Split by</span>
     <div class="opts" data-ctl="mode"><button data-v="amount">Amount</button><button data-v="share">Share</button><button data-v="percent">Percent</button></div></div>
   <div class="row"><span>Font</span>
-    <div class="opts" data-ctl="font"><button data-v="system">System</button><button data-v="inter">Inter</button></div></div>
+    <div class="opts" data-ctl="font"><button data-v="inter">Inter (app)</button><button data-v="system">System</button></div></div>
   <div class="row"><span>Device chrome</span>
     <div class="opts" data-ctl="chrome"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
   <div class="row" id="refRow"><span>Reference overlay</span>
@@ -333,7 +336,7 @@ html[data-ref="on"] .ref{display:block}
     <div class="tok">
       <i style="--c:#670FC5">CTA #670FC5</i><i style="--c:#5F259F">Ink #5F259F</i><i style="--c:#2B7C2D">Check #2B7C2D</i><i style="--c:#F5F5F5">Track #F5F5F5</i>
     </div></div>
-  <p class="foot">Design-replication study for an internal feature concept. Not affiliated with, or endorsed by, PhonePe. Icons: Lucide (ISC). Fonts: device system font / Inter (OFL).</p>
+  <p class="foot">Design-replication study for an internal feature concept. Not affiliated with, or endorsed by, PhonePe. Icons: Lucide (ISC). Font: Inter (OFL), the face the app renders in; System is the device font, for comparison.</p>
 </div>
 
 <script>
@@ -345,7 +348,7 @@ html[data-ref="on"] .ref{display:block}
   const ROSTER = [
     { id:'you', name:'You', initial:'Y', color:'var(--pp-av-orange)' },
     { id:'dh',  name:'dharani😾', initial:'D', color:'var(--pp-av-blue)' },
-    { id:'un',  name:'Unkillll😜', initial:'U', color:'var(--pp-av-grey)', photo:'assets/img/avatar-unkillll.jpg' },
+    { id:'un',  name:'Unkillll😜', initial:'U', color:'var(--pp-av-grey)', photo:'assets/img/avatar-unkillll.svg' },
   ];
   const EXTRA = [
     { id:'kp', name:'Kiran Pg', initial:'K', color:'#C2185B' },
@@ -537,9 +540,10 @@ html[data-ref="on"] .ref{display:block}
   if (!params.has('static')) { tick(); setInterval(tick, 15000); }
 
   // ───────── Control panel ─────────
-  const prefs = Object.assign({ font: 'system', chrome: 'on' }, JSON.parse(localStorage.getItem('pp-split-prefs') || '{}'));
+  const PREFS_KEY = 'pp-split-prefs-v2';
+  const prefs = Object.assign({ font: 'inter', chrome: 'on' }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
   ['font', 'chrome'].forEach(k => { if (params.get(k)) prefs[k] = params.get(k); });
-  function applyPrefs() { root.dataset.font = prefs.font; root.dataset.chrome = prefs.chrome; localStorage.setItem('pp-split-prefs', JSON.stringify(prefs)); sizeTotal(); }
+  function applyPrefs() { root.dataset.font = prefs.font; root.dataset.chrome = prefs.chrome; localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); sizeTotal(); }
   function syncPanel() {
     document.querySelectorAll('.opts[data-ctl]').forEach(g => {
       const cur = g.dataset.ctl === 'mode' ? S.mode : prefs[g.dataset.ctl];

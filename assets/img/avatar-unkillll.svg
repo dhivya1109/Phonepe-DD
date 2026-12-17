@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A3540"/><stop offset="1" stop-color="#17151B"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98E6A"/><stop offset="1" stop-color="#A86F50"/>
+    </linearGradient>
+    <linearGradient id="tee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E4DC"/><stop offset="1" stop-color="#BDB6AC"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="34" cy="34" r="34"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="68" height="68" fill="url(#bg)"/>
+    <!-- soft window light, top-left -->
+    <rect x="-6" y="6" width="22" height="30" rx="3" fill="#F3D9A8" opacity=".22" transform="rotate(-8 5 21)"/>
+    <rect x="50" y="10" width="16" height="22" rx="3" fill="#8FA7C9" opacity=".18" transform="rotate(10 58 21)"/>
+    <!-- shoulders / tee -->
+    <path d="M10 72c1-14 11-21 24-21s23 7 24 21z" fill="url(#tee)"/>
+    <path d="M28 51.5c1.6 3 3.6 4.4 6 4.4s4.4-1.4 6-4.4" fill="none" stroke="#9C948A" stroke-width="1.4"/>
+    <!-- neck -->
+    <path d="M29 44h10v8.5c-1.6 2-3.2 2.8-5 2.8s-3.4-.8-5-2.8z" fill="#9E6849"/>
+    <!-- head -->
+    <ellipse cx="34" cy="33" rx="10.5" ry="12.5" fill="url(#skin)"/>
+    <!-- hair -->
+    <path d="M23.2 31.5c-.9-9 4.4-14.6 11.4-14.6 7.6 0 12 5.2 11.2 14.2-1.3-4.3-3.6-6.9-7.2-7.9-3.3 2.2-8.6 3-13.4 2.6-.9 1.6-1.6 3.4-2 5.7z" fill="#1E1A1A"/>
+    <!-- ears -->
+    <ellipse cx="23.4" cy="34" rx="1.8" ry="2.8" fill="#B77B5A"/>
+    <ellipse cx="44.6" cy="34" rx="1.8" ry="2.8" fill="#B77B5A"/>
+  </g>
+</svg>
