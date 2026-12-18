@@ -1556,6 +1556,7 @@ let font = 'inter'; try { font = localStorage.getItem('pp-font') || 'inter'; } c
 root.dataset.font = new URLSearchParams(location.search).get('font') || font;
 const start = FLOWS.find(f => '#' + f[0] === location.hash);
 if (start) start[3](); else resetTo([['home']]);
+window.__ppBack = () => { if (device.classList.contains('sheet-on')) { closeSheet(); return true; } if (stack.length > 1 || top().name !== 'home') { A.back(); return true; } return false; };
 window.__pp = { S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
 })();
 </script>
