@@ -609,7 +609,7 @@ svg{display:block;flex:none}
 .x-hrow .r small{display:block;font-size:13.4px;line-height:17px}
 .x-hrow .r b{display:block;font-size:14.8px;font-weight:700;line-height:19px;margin-top:2px}
 .x-fab{position:absolute;right:15px;bottom:calc(21px + var(--sb));height:38px;width:112px;border-radius:6px;background:#1C1C1C;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.6px;font-weight:600;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.bal .v{font-size:19px!important;gap:10px}
+.bal .v{font-size:19px!important;gap:12px}
 .bal .v .bi{width:15px;height:15px}
 .bal .tt{margin-top:3px}
 
@@ -691,7 +691,7 @@ svg.dir{display:block;flex:none}
 .bi.dirw{background:none!important;width:auto!important;height:auto!important}
 .bal .v .bi.dirw svg{width:14px;height:14px}
 .x-tot .bi.dirw svg{width:18px;height:18px}
-.lsum button b{display:flex;align-items:center;gap:10px}
+.lsum button b{display:flex;align-items:center;gap:12px}
 .x-ch b.dirh{display:flex;align-items:center;gap:8px}
 .x-gtot .dirg{margin-left:8px;display:grid}
 </style>
@@ -1311,8 +1311,9 @@ const avB = (pid, s) => `<span style="position:relative;flex:none">${av(pid, s)}
 // red circle + white ↗ for money you pay (To pay / You need to pay). Same circle, same arrow, mirrored.
 function dirIcon(dir, s = 14) {
   const recv = dir === 'in';
-  const arrow = recv ? '<path d="M9.3 4.7 5.2 8.8"/><path d="M5.1 5.5v3.4h3.4"/>' : '<path d="M4.7 9.3 8.8 5.2"/><path d="M5.5 5.1h3.4v3.4"/>';
-  return `<svg class="dir" width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="${recv ? '#2E7D32' : '#C62828'}"/><g fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter">${arrow}</g></svg>`;
+  // Geometry from the reference: L-shaped head with 3.9 dp arms, corner 2.45 dp from centre, 1.6 dp stroke.
+  const arrow = recv ? '<path d="M9.35 4.65 4.85 9.15"/><path d="M4.55 5.6v3.85h3.85"/>' : '<path d="M4.65 9.35 9.15 4.85"/><path d="M5.6 4.55h3.85v3.85"/>';
+  return `<svg class="dir" width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="${recv ? '#2E7D32' : '#C62828'}"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${arrow}</g></svg>`;
 }
 function balIcon(v) {
   if (v > 0) return `<i class="bi dirw">${dirIcon('in', 14)}</i>`;
@@ -1810,7 +1811,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 7 (direction icons)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 8 (direction icons, refined)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
