@@ -81,13 +81,13 @@ svg{display:block;flex:none}
 .foot.row{display:flex;gap:10px}
 .cta-wrap{flex:none;padding-bottom:var(--sb);background:#fff}
 .link{color:var(--purple-ink);font-weight:600}
-.fab{position:absolute;right:16px;bottom:calc(16px + var(--sb));height:40px;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;font-size:15px;font-weight:600;color:#fff;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.fab{position:absolute;right:14px;bottom:calc(16px + var(--sb));height:41px;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 13px 0 11px;font-size:13.8px;font-weight:600;color:#fff;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .fab.dark{background:#1C1C1C}
 .fab.purple{background:var(--purple-cta)}
 
 /* Avatars */
 .av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;flex:none;user-select:none;overflow:hidden;position:relative}
-.av.g{background:#EAEAEA;color:#9A9A9A}
+.av.g{background:#EFEFEF;color:#8C8C8C;box-shadow:inset 0 0 0 1px #E4E4E4}
 .upi{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);height:10px;padding:0 4px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px #DDD;font-size:6.5px;font-weight:800;font-style:italic;color:#555;display:grid;place-items:center;letter-spacing:.2px}
 
 /* Cards & lists */
@@ -109,6 +109,7 @@ svg{display:block;flex:none}
 .rule{display:flex;align-items:center;gap:10px}
 .rule::after{content:"";flex:1;height:1px;background:var(--line-2)}
 .sec-t{font-size:12.4px;font-weight:500;letter-spacing:2.3px;color:var(--ink-2);text-transform:uppercase;padding:22px 20px 8px}
+.ssums + .sec-t{padding-top:20px!important}
 .dash{height:0;border-top:1.5px dashed #E3E3E3;margin:0 20px}
 .err{color:var(--red);font-size:12.5px;line-height:16px;margin-top:6px;display:none}
 .err.on{display:block}
@@ -152,24 +153,41 @@ svg{display:block;flex:none}
 .morebar .b{width:75px;height:33px;border-radius:6px;background:#F7F7F7;box-shadow:inset 0 0 0 1px #E6E6E6;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13.4px;font-weight:600;color:var(--purple-ink)}
 
 /* ───────── Send Money ───────── */
-.waves{position:absolute;z-index:0;left:0;right:0;top:0;height:200px;pointer-events:none;background:
-  repeating-radial-gradient(ellipse 160% 60% at 50% -20%,rgba(140,90,220,.07) 0 1px,transparent 1px 6px),linear-gradient(#F6F1FC,#fff 85%)}
-.sm-t{padding:4px 20px 0;position:relative;z-index:1}
-.sm-t b{font-size:17px;font-weight:700;display:block;line-height:22px}
-.sm-t span{font-size:14px;color:var(--ink-2);line-height:22px}
-.search{z-index:1;margin:12px 14px 0;height:47px;border-radius:24px;background:var(--purple-tint);display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
+.waves{position:absolute;z-index:0;left:0;right:0;top:0;height:230px;pointer-events:none;background:
+  repeating-radial-gradient(ellipse 140% 55% at 50% -25%,rgba(120,110,140,.075) 0 .8px,transparent .8px 5px),linear-gradient(#F7F4FA,#fff 90%)}
+.sm-t{padding:5px 20px 0;position:relative;z-index:1}
+.sm-t > b{font-size:17.4px;font-weight:700;display:block;line-height:22px;letter-spacing:-.1px}
+.upiline{display:flex;align-items:center;gap:7px;margin-top:4px;font-size:14.6px;color:#5E5E5E;line-height:24px;white-space:nowrap}
+.upis{display:flex;align-items:center;gap:10px;color:#9A9A9A}
+.upis i{font-style:normal;display:inline-flex;align-items:center}
+.upis .pp{font-size:8.6px;font-weight:700;letter-spacing:-.2px;gap:3px;color:#8F8F8F}
+.upis .pp em{width:13px;height:13px;border-radius:50%;background:#A6A6A6;color:#fff;font-style:normal;font-size:8.6px;display:grid;place-items:center}
+.upis .bh{font-size:10.6px;font-weight:800;font-style:italic;letter-spacing:.6px;color:#fff;-webkit-text-stroke:.8px #9A9A9A;gap:1px}
+.upis .bh em{font-style:normal;color:#B0B0B0;-webkit-text-stroke:0;font-size:9px}
+.upis .gp{font-size:11.6px;color:#9A9A9A}
+.upis .gp b{font-weight:700;color:#8F8F8F}
+.upis .pt{font-size:9.6px;font-weight:800;color:#9A9A9A;letter-spacing:.1px}
+.search{z-index:1;margin:11.5px 14px 0;height:47px;border-radius:24px;background:var(--purple-tint);display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
 .search input{flex:1;font-size:15.4px;height:100%}
 .search input::placeholder{color:#9C99A3}
-.ssum{position:relative;z-index:1;display:flex;align-items:center;gap:16px;height:62px;padding:0 20px 0 22px;margin-top:10px;width:100%;border-bottom:1px solid var(--line)}
-.ssum .ic{width:30px;height:34px;flex:none}
-.ssum b{flex:1;font-size:16px;font-weight:500}
+.ssums{position:relative;z-index:1;margin-top:11.5px;border-bottom:1px solid #E6E6E6;padding-bottom:6px}
+.ssum{display:flex;align-items:center;gap:18px;height:70px;padding:0 20px 0 21px;width:100%;text-align:left}
+.ssum:active{background:rgba(0,0,0,.03)}
+.ssum .ic{width:32px;height:32px;flex:none;margin-top:-4px}
+.ssum .tx{flex:1;min-width:0}
+.ssum .tx b{display:block;font-size:16.8px;font-weight:500;line-height:22px;color:#1F1F1F}
+.ssum .tx span{display:block;font-size:14.6px;line-height:20px;color:#666;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ssum .tx em{font-style:normal;font-weight:600}
+.ssum .amt{flex:none;height:23px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font-size:14.8px;font-weight:700}
+.ssum .amt.g{background:#E5F6E9;color:#1B7A2E}.ssum .amt.r{background:var(--red-bg);color:var(--red)}.ssum .amt.z{background:#F0F0F0;color:#555;font-size:12px;font-weight:500}
+.ssum .chev{color:#8A8A8A;margin-right:-4px}
 .pc-row{display:flex;align-items:center;gap:15px;height:66.5px;padding:0 20px 0 20px;width:100%}
 .pc-row:active{background:#FAFAFA}
 .pc-row .who{flex:1;min-width:0}
 .pc-row .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pc-row .nm b{font-size:15.5px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-row .nm time{font-size:12.5px;color:var(--ink-3);flex:none}
-.pc-row .sub{font-size:14px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-row .nm time{font-size:11.8px;color:var(--ink-3);flex:none}
+.pc-row .sub{font-size:13.75px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ───────── Split Expense Summary ───────── */
 .bal{position:relative;height:59px;display:flex;align-items:center;padding:0 22px 0 18px;background:#fff;border-top:1px solid #EEE;border-bottom:1px solid #E4E4E4}
@@ -575,13 +593,14 @@ const P = {
   trend:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+  swap:'<path d="M7.5 7.8A6.5 6.5 0 0 1 18.2 9"/><path d="M18.6 5.6v3.8h-3.8"/><path d="M16.5 16.2A6.5 6.5 0 0 1 5.8 15"/><path d="M5.4 18.4v-3.8h3.8"/>',
   scan:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h6v6"/>',
   hand:'<path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/>',
   shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   pen:'<path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.51l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .51-.86z"/>',
 };
 const I = (n, s = 22, w = 2, extra = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}>${P[n]}</svg>`;
-const GROUP_SVG = s => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="#9C9C9C"><circle cx="24" cy="15" r="6.2"/><circle cx="12.5" cy="18.5" r="4.6"/><circle cx="35.5" cy="18.5" r="4.6"/><path d="M13 35c0-6.2 4.9-11 11-11s11 4.8 11 11v1.5H13z"/><path d="M4 35.5c0-5 3.6-8.6 8.5-8.6 1.3 0 2.4.2 3.4.7-2.1 2.2-3.4 5.1-3.6 8.5V37H4z"/><path d="M44 35.5c0-5-3.6-8.6-8.5-8.6-1.3 0-2.4.2-3.4.7 2.1 2.2 3.4 5.1 3.6 8.5V37H44z"/></svg>`;
+const GROUP_SVG = s => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="#8E8E8E"><circle cx="24" cy="15" r="6.2"/><circle cx="12.5" cy="18.5" r="4.6"/><circle cx="35.5" cy="18.5" r="4.6"/><path d="M13 35c0-6.2 4.9-11 11-11s11 4.8 11 11v1.5H13z"/><path d="M4 35.5c0-5 3.6-8.6 8.5-8.6 1.3 0 2.4.2 3.4.7-2.1 2.2-3.4 5.1-3.6 8.5V37H4z"/><path d="M44 35.5c0-5-3.6-8.6-8.5-8.6-1.3 0-2.4.2-3.4.7 2.1 2.2 3.4 5.1 3.6 8.5V37H44z"/></svg>`;
 const SCAN_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".6"/><rect x="13" y="7" width="4" height="4" rx=".6"/><rect x="7" y="13" width="4" height="4" rx=".6"/><path d="M13 13h4v4"/></svg>';
 const HOME_FILL = '<svg width="23" height="23" viewBox="0 0 24 24"><path fill="currentColor" d="M3 10.2a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6a2 2 0 0 1 .7 1.5V19a2 2 0 0 1-2 2h-4.5v-6.5a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1V21H5a2 2 0 0 1-2-2z"/></svg>';
 
@@ -608,14 +627,14 @@ const mkRef = at => 'T' + at.replace(/\D/g, '').slice(2, 12) + String(4100 + (++
 
 function seed(empty) {
   refN = 0;
-  const S = { v: 3, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
+  const S = { v: 3, fit1: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
     split: { ds: { dharani: -2, unkillll: 3 }, ge: { dharani: 5 } } };
   const tx = (pid, dir, amount, at, intent, extra = {}) => { const t = { id: 't' + (++S.seq), ref: mkRef(at), pid, dir, amount, at, intent, status: 'success', synced: true, note: '', ...extra }; S.txns.push(t); return t; };
   // Regular payments (Pay) — never loans
   tx(null, 'out', 386, '2026-12-13T21:18', 'pay', { merchant: 'Zomato' });
   tx(null, 'out', 642, '2026-12-06T18:02', 'pay', { merchant: 'Swiggy Instamart' });
   tx(null, 'out', 1240, '2026-11-01T11:00', 'pay', { merchant: 'BESCOM Electricity' });
-  tx('dharani', 'out', 1, '2026-12-16T22:01', 'pay');
+  tx('dharani', 'out', 1, '2026-12-17T10:29', 'pay');
   tx('arun', 'out', 750, '2026-12-14T19:05', 'pay', { note: 'Petrol' });
   S.requests = [
     { id:'req_p1', pid:'priya', amount:1200, note:'Concert tickets', at:'2026-12-16T20:12', status:'pending' },
@@ -652,7 +671,7 @@ function seed(empty) {
 const KEY = 'pp-lend-v3';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
-if (!S || S.v !== 3) S = seed(false);
+if (!S || S.v !== 3 || !S.fit1) { S = seed(false); S.fit1 = true; }
 refN = 500 + S.txns.length;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
@@ -767,7 +786,11 @@ $('#banner').addEventListener('click', () => { $('#banner').classList.remove('sh
 
 // ═════════════ Shared bits ═════════════
 const av = (pid, s = 34, fs) => { const p = person(pid); return p.photo ? `<span class="av" style="width:${s}px;height:${s}px;background:${p.color} url(${p.photo}) center/cover"></span>` : `<span class="av" style="width:${s}px;height:${s}px;background:${p.color};font-size:${fs || Math.round(s * .42)}px">${esc([...p.name][0].toUpperCase())}</span>`; };
-const gav = s => `<span class="av g" style="width:${s}px;height:${s}px">${GROUP_SVG(Math.round(s * .66))}</span>`;
+// Receipt icon from the Split summary row: beige slip with a torn top, a sheet behind it, a glyph and two rule lines.
+const RECEIPT = kind => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 6.2 6 5.4V30H5a2.5 2.5 0 0 1-2.5-2.5z" fill="#CFC9C5"/><path d="M5.5 4.2l2.5-2.6 2.6 2.4 2.6-2.4 2.6 2.4 2.6-2.4 2.6 2.4 2.6-2.4 2.6 2.4 2-2V30H5.5z" fill="#E7E2DF"/>${kind === 'split'
+  ? '<path d="M17.2 20.2v-3c0-1.5-.7-2.5-1.8-3.5-.9-.9-1.6-2-1.6-3.6V8.4M17.2 17.2c0-1.5.7-2.5 1.8-3.5.9-.9 1.6-2 1.6-3.6V8.4M12 10.3l1.8-1.9 1.8 1.9M18.8 10.3l1.8-1.9 1.8 1.9" fill="none" stroke="#262626" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+  : '<path d="M13.2 15.6l5-5m0 0v3.6m0-3.6h-3.6M21.2 12.6l-5 5m0 0v-3.6m0 3.6h3.6" fill="none" stroke="#5F259F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>'}<path d="M10 23h14.5M10 26h14.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const gav = s => `<span class="av g" style="width:${s}px;height:${s}px">${GROUP_SVG(Math.round(s * .9))}</span>`;
 const merchAv = (name, s = 34) => `<span class="av" style="width:${s}px;height:${s}px;background:#F2F2F2;color:#666">${I(name === 'BESCOM Electricity' ? 'bulb' : 'wallet', 17, 2)}</span>`;
 const hd = (title, right = '', cls = 'line') => `<div class="hd ${cls}"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><h1>${title}</h1>${right}</div>`;
 const hd2 = (title, sub) => `<div class="hd line"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><div style="flex:1;text-align:center;margin-right:36px"><div style="font-size:16px;line-height:20px">${title}</div><div style="font-size:13px;color:var(--ink-2)">${sub}</div></div></div>`;
@@ -830,17 +853,18 @@ SCR.send = {
   <div class="body">
     <div class="waves"></div>
     <div class="hd clear"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><span class="tl"></span>
-      <button class="ib" data-a="toast" data-m="Refreshed">${I('refresh', 21, 1.8)}</button>${helpBtn}<button class="ib" data-a="toast" data-m="More options aren't part of this prototype">${I('dots', 22, 2.6)}</button></div>
-    <div class="sm-t"><b>Send Money</b><span>to any UPI app</span></div>
-    <label class="search">${I('search', 21, 1.8)}<input data-f="q" value="${esc(p.q || '')}" placeholder="Search any contact / name" aria-label="Search contacts"></label>
-    <button class="ssum" data-a="go" data-s="summary" data-tab="groups">
-      <svg class="ic" viewBox="0 0 30 34"><path d="M2 2h26v30l-3.2-2-3.3 2-3.2-2-3.3 2-3.2-2-3.3 2-3.2-2L2 32z" fill="#EFEAE4" stroke="#D9D1C7"/><path d="M11 9v8m0-8-3 3m3-3 3 3M19 17V9m0 8-3-3m3 3 3-3" stroke="#3C3C3C" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 23h16M7 27h12" stroke="#CFC6BB" stroke-width="1.2"/></svg>
-      <b>Split summary</b><span class="pill ${st > 0 ? 'g' : st < 0 ? 'r' : ''}" style="font-size:12px">${st > 0 ? `You get back ${inr(st)}` : st < 0 ? `You need to pay ${inr(-st)}` : 'All settled!🎉'}</span><span class="chev">${I('right', 18, 1.8)}</span></button>
-    <button class="ssum" style="margin-top:0" data-a="go" data-s="ledger" data-tab="lent">
-      <svg class="ic" viewBox="0 0 30 34"><rect x="3" y="2" width="24" height="30" rx="3" fill="#F1EAFB" stroke="#D8CBEE"/><path d="M9 12l5-5m0 0v4m0-4h-4M21 22l-5 5m0 0v-4m0 4h4" stroke="#5F259F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span style="flex:1;min-width:0"><b style="display:block">Personal Ledger</b><span class="ssub">${L || B ? `<span class="g">Lent ${inr(L)}</span> · <span class="rd">Borrowed ${inr(B)}</span>` : 'Lend money and track repayments'}</span></span>
-      ${S.loans.length ? '' : '<span class="pill" style="font-size:11.6px;background:#F1E6FD;color:var(--purple-ink);font-weight:600">New</span>'}<span class="chev">${I('right', 18, 1.8)}</span></button>
-    <div class="sec-t" style="padding-top:22px">Payments &amp; Chat</div>
+      <button class="ib" data-a="toast" data-m="Refreshed">${I('swap', 20, 1.5)}</button><button class="ib" data-a="help" aria-label="Help">${I('help', 21, 1.5)}</button><button class="ib" data-a="toast" data-m="More options aren't part of this prototype">${I('dots', 21, 2.8)}</button></div>
+    <div class="sm-t"><b>Send Money</b><span class="upiline">to any UPI app<span class="upis"><i class="pp"><em>पे</em>PhonePe</i><i class="bh">BHIM<em>▸</em></i><i class="gp"><b>G</b> Pay</i><i class="pt">paytm</i></span></span></div>
+    <label class="search">${I('search', 21, 1.8)}<input data-f="q" value="${esc(p.q || '')}" placeholder="Search any mobile number" aria-label="Search any mobile number"></label>
+    <div class="ssums">
+    <button class="ssum" data-a="go" data-s="summary" data-tab="groups">${RECEIPT('split')}
+      <span class="tx"><b>Split summary</b>${st ? `<span>${st > 0 ? 'You get back' : 'You need to pay'}</span>` : ''}</span>
+      <span class="amt ${st > 0 ? 'g' : st < 0 ? 'r' : 'z'}">${st ? inr(Math.abs(st)) : 'All settled!🎉'}</span><span class="chev">${I('right', 20, 1.6)}</span></button>
+    <button class="ssum" data-a="go" data-s="ledger" data-tab="lent">${RECEIPT('ledger')}
+      <span class="tx"><b>Personal Ledger</b><span>${L || B ? `Lent <em class="g">${inr(L)}</em> · Borrowed <em class="rd">${inr(B)}</em>` : 'Lend money, track repayments'}</span></span>
+      ${S.loans.length ? '' : '<span class="amt z" style="background:#F1E6FD;color:var(--purple-ink)">New</span>'}<span class="chev">${I('right', 20, 1.6)}</span></button>
+    </div>
+    <div class="sec-t">Payments &amp; Chat</div>
     <div>${threads.map(t => `
       <button class="pc-row" data-a="${t.group ? 'go' : 'chat'}" data-s="group" data-id="${t.id}">
         ${t.group ? gav(34) : `<span style="position:relative">${av(t.id, 34)}<span class="upi">UPI</span></span>`}
@@ -854,7 +878,7 @@ SCR.send = {
 };
 function chatThreads() {
   const ids = ['dharani', 'arun', 'priya', 'karthik', 'divya', 'meera', 'rahul', 'sneha', 'vikram'];
-  const out = [{ id:'ds', group:true, name:"D's", sub:'You : Added an expense: dharani…', at:'2026-12-16T22:05' }];
+  const out = [{ id:'ds', group:true, name:"D's", sub:'dharani😾 : Added an expense: fc', at:'2026-12-17T10:31' }, { id:'ge', group:true, name:'Group Expense', sub:'You : Added an expense: Split Request: 17 Dec', at:'2026-12-17T10:30' }];
   ids.forEach(id => {
     const items = chatItems(id); const last = items[items.length - 1];
     let sub = 'Tap to chat', at = '2025-01-01T00:00';
@@ -1555,6 +1579,12 @@ $('#phHandle').addEventListener('click', openMenu);
 let font = 'inter'; try { font = localStorage.getItem('pp-font') || 'inter'; } catch {}
 root.dataset.font = new URLSearchParams(location.search).get('font') || font;
 const start = FLOWS.find(f => '#' + f[0] === location.hash);
+function fit() {
+  const w = innerWidth;
+  if (w < 500) { const z = w / 360; device.style.zoom = z; device.style.width = '360px'; device.style.height = (innerHeight / z) + 'px'; }
+  else { device.style.zoom = ''; device.style.width = ''; device.style.height = ''; }
+}
+addEventListener('resize', fit); fit();
 if (start) start[3](); else resetTo([['home']]);
 window.__ppBack = () => { if (device.classList.contains('sheet-on')) { closeSheet(); return true; } if (stack.length > 1 || top().name !== 'home') { A.back(); return true; } return false; };
 window.__pp = { S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
