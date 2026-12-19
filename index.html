@@ -539,6 +539,132 @@ svg{display:block;flex:none}
 .seg3.wrap{flex-wrap:wrap}
 .empty p b{display:inline;font-size:inherit;margin:0;font-weight:600}
 .foot.row .btn{font-size:13.6px;letter-spacing:.1px;padding:0 6px;white-space:nowrap}
+
+/* ───────── Split Expenses: measured geometry (dp) ───────── */
+.x-card{background:#fff;border-radius:10px;margin:8px 7px 0;overflow:hidden}
+.x-grow,.x-prow{position:relative;display:flex;align-items:center;width:100%;text-align:left}
+.x-grow{height:55px;padding:0 14px 0 21px}
+.x-grow .nm{flex:1;margin-left:15px;font-size:14.9px;color:#1F1F1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-grow.sep::before{content:"";position:absolute;left:68px;right:0;top:0;height:1px;background:#E8E8E8}
+.x-prow{height:61px;padding:0 14px 0 13px}
+.x-prow .nm{flex:1;margin-left:14px;font-size:14.9px;color:#1F1F1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-prow.sep::before{content:"";position:absolute;left:61px;right:0;top:0;height:1px;background:#E8E8E8}
+.x-ra{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.x-ra small{font-size:11.4px;line-height:15px}
+.x-ra b{font-size:14.6px;font-weight:700;line-height:19px}
+.x-ra.p small{font-size:12.6px;line-height:16px}
+.x-ra.p b{font-size:15px;line-height:19px}
+.x-chev{color:#9A9A9A;margin-left:14px;display:grid;place-items:center}
+.ppb{position:absolute;right:-5px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:#5F259F;color:#fff;font-size:8.6px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 1.4px #fff;line-height:1}
+.x-card.s{padding-bottom:1px;margin-top:4px}
+.x-sp{display:flex;align-items:center;gap:14px;padding:12px 16px 17px 13px;border-bottom:1px solid #E6E6E6}
+.x-sp .nm{font-size:14.6px;line-height:18px}
+.x-sp .sub{font-size:12.8px;line-height:17px;color:#666;margin-top:1px}
+.x-st{font-size:14.8px;font-weight:700;line-height:20px;padding:9px 20px 5px}
+.x-srow{display:flex;align-items:center;width:100%;height:54px;padding:0 23px 0 15px;text-align:left}
+.x-srow .cbx2{width:15px;height:15px}
+.x-srow .av{margin-left:25px}
+.x-srow .nm{flex:1;margin-left:15px;font-size:14.9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-dots{width:24px;display:grid;place-items:center;margin-left:11px;color:#1F1F1F}
+.x-dash{height:0;border-top:1px dashed #D9D9D9;margin:3px 5px 0}
+.x-tot{display:flex;align-items:center;height:56px;padding:0 26px 0 20px}
+.x-tot > b{flex:1;font-size:14.8px;font-weight:700}
+.x-tot .bi{width:18px;height:18px;margin-left:14px}
+.x-cta{height:47px;text-transform:uppercase;font-size:15px;letter-spacing:.2px}
+.x-gh{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.x-gh .av{margin-top:-1px}
+.x-gh .nm{font-size:15.8px;line-height:20px;margin-top:15px}
+.x-gh .sub{font-size:12.8px;line-height:16px;color:#666;margin-top:3px}
+.x-chips{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.x-chips button{height:26px;border-radius:6px;box-shadow:inset 0 0 0 1px #EBE3E5;padding:0 10px;font-size:13.2px;color:#666}
+.x-gcard{border:1px solid #E9E9E9;border-radius:10px;margin:14px 14px 0;padding:23px 20px 28px;box-shadow:0 1px 4px rgba(0,0,0,.05);background:#fff}
+.x-gtot{display:flex;align-items:center;height:20px}
+.x-gtot b{flex:1;font-size:14.9px;font-weight:700}
+.x-gtot span{font-size:15px;font-weight:500}
+.x-gtot i{color:#9A9A9A;margin-left:6px;display:grid}
+.x-lbl{display:flex;align-items:center;gap:8px;height:16px;margin-top:31px;font-size:12.2px;letter-spacing:2.4px;color:#8C8C8C;text-transform:uppercase}
+.x-lbl.first{margin-top:25.5px}
+.x-lbl::after{content:"";flex:1;height:1px;background:#E8E8E8}
+.x-mrow{display:flex;align-items:center;height:34px;margin-top:31px}
+.x-lbl + .x-mrow{margin-top:31.5px}
+.x-mrow .who{flex:1;margin-left:14px}
+.x-mrow .nm{font-size:14px;line-height:18px}
+.x-mrow .am{font-size:15px;font-weight:700;line-height:19px}
+.x-paynow{height:27px;width:70px;border-radius:6px;background:#F2E6FD;color:var(--purple-ink);font-size:13.4px;font-weight:600}
+.x-markr{font-size:13px;font-weight:700;color:var(--purple-ink);padding:6px 0}
+.x-hh{display:flex;align-items:flex-end;justify-content:space-between;padding:20px 21px 0 20px}
+.x-hh b{display:block;font-size:16.6px;font-weight:700;line-height:20px}
+.x-hh span{display:block;font-size:14px;color:#666;line-height:20px;margin-top:1px}
+.x-dd{height:27px;width:49px;border-radius:6px;box-shadow:inset 0 0 0 1px #E4E4E4;display:flex;align-items:center;justify-content:center;gap:5px;font-size:14.4px;margin-bottom:0}
+.x-mon{font-size:12.2px;letter-spacing:2.6px;color:#999;text-transform:uppercase;padding:26px 20px 0;line-height:16px}
+.x-hrow{display:flex;align-items:center;width:100%;height:75px;padding:0 20px;text-align:left}
+.x-mon + .x-hrow{margin-top:8px}
+.x-dt{width:37px;height:46px;border-radius:5px;box-shadow:inset 0 0 0 1px #E6E6E6;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.x-dt b{font-size:14px;font-weight:400;line-height:18px}
+.x-dt span{font-size:12.4px;color:#666;line-height:16px;margin-top:1px}
+.x-hrow .who{flex:1;min-width:0;margin-left:14px}
+.x-hrow .t{display:block;font-size:14.8px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-hrow .s{display:block;font-size:13px;line-height:17px;color:#666;margin-top:2px}
+.x-hrow .r{text-align:right;flex:none}
+.x-hrow .r small{display:block;font-size:13.4px;line-height:17px}
+.x-hrow .r b{display:block;font-size:14.8px;font-weight:700;line-height:19px;margin-top:2px}
+.x-fab{position:absolute;right:15px;bottom:calc(21px + var(--sb));height:38px;width:112px;border-radius:6px;background:#1C1C1C;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.6px;font-weight:600;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.bal .v{font-size:19px!important;gap:10px}
+.bal .v .bi{width:15px;height:15px}
+.bal .tt{margin-top:3px}
+
+/* ───────── Fidelity overrides: Home and Chat (measured, dp) ───────── */
+.hero .coin{margin-top:-14px}
+.hero h2{margin-top:12px;font-size:17.2px}
+.hero .go{margin-top:10px;height:32px;line-height:32px;width:140px;padding:0;font-size:15.6px;border-radius:16px}
+.hsec{padding:15px 0 0;border-bottom:0}
+.hsec .t{height:24px;padding:0 15px 0 20px}
+.hsec .t b{font-size:14.4px;font-weight:700}
+.refer{height:25px;border-radius:13px;padding:0 9px 0 7px;font-size:12.8px;color:#6B5A4A;background:#FFF1E4}
+.refer i{width:13px;height:13px}
+.grid4{padding:0 0 0 14px;margin-top:9px;grid-template-columns:repeat(4,75px);column-gap:11px}
+.mt{gap:6px;font-size:12.4px;line-height:14px}
+.mt .disc{width:48px;height:48px}
+.mt .tag{top:-4px;height:14px;line-height:14px;font-size:9.6px;padding:0 4px;border-radius:3px;background:#F05A0C}
+.strip{margin-top:14px!important;padding:9px 0 9px 14px;gap:8px;background:#F4F4F4}
+.strip span{height:31px;font-size:12.6px;gap:10px;padding:0 12px 0 8px}
+.hsec + .strip + .hsec{padding-top:16px}
+.tile{gap:6px;font-size:12.4px;line-height:14px}
+.tile .box{width:75px;height:40px;border-radius:6px;background:#F5F5F5;box-shadow:inset 0 0 0 1px #ECECEC}
+.morebar{padding:16px 14px 0;gap:11px}
+.morebar .a{height:32px;font-size:12.6px;padding:0 12px}
+.morebar .b{height:32px;font-size:13px}
+.hsec:nth-of-type(n){padding-bottom:16px}
+.bub{width:183px;height:88px;padding:0 0 0 20px;margin-bottom:5px;border-radius:8px}
+.bub .a{position:absolute;left:20px;top:23px;font-size:21px;line-height:26px}
+.bub .st{position:absolute;left:20px;top:52px;margin:0;font-size:12.6px;letter-spacing:2px;gap:7px}
+.bub .st i{width:12px;height:12px}
+.bub .tm{right:12px;bottom:10px;font-size:9.8px}
+.bub .go{right:21px;top:21px;width:26px;height:26px}
+.bub .nt{position:absolute;left:20px;top:49px;font-size:11.4px}
+.bub .nt + .st{top:62px}
+.bub .bk{position:absolute;left:20px;top:9px}
+.me-dot{right:-24px;bottom:2px;width:18px;height:18px}
+.bub.me{margin-right:20px}
+
+.hero .go{margin-top:20px}
+.strip{margin-top:0!important}
+.hsec + .strip + .hsec{padding-top:8px}
+.morebar{padding-top:10px}
+.hsec + .strip + .hsec + .hsec{padding-top:10px}
+.ok-band b{margin-top:25px}
+.okcard{margin-top:-124px}
+.grid4 > .tile,.grid4 > .mt{width:86px;margin-left:-5.5px}
+.strip span{font-size:11.4px!important}
+.remc .rs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #F1E3BF;font-size:12.4px;color:#6B5A2A}
+.remc .rs .link{font-size:12.6px}
+.x-ch{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px 0 17px}
+.x-ch b{font-size:14.8px;font-weight:700}
+.x-ch .link{font-size:14px}
+.x-prow .nm2{flex:1;min-width:0;margin-left:14px}
+.x-prow .nm2 span{display:block;font-size:14.9px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-prow .nm2 small{display:block;font-size:12.4px;line-height:16px;color:#8A8A8A;margin-top:1px}
+.x-ch + .x-prow::before{display:none}
 </style>
 </head>
 <body>
@@ -627,13 +753,15 @@ const mkRef = at => 'T' + at.replace(/\D/g, '').slice(2, 12) + String(4100 + (++
 
 function seed(empty) {
   refN = 0;
-  const S = { v: 3, fit1: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
+  const S = { v: 3, fit1: true, fit2: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
     split: { ds: { dharani: -2, unkillll: 3 }, ge: { dharani: 5 } } };
   const tx = (pid, dir, amount, at, intent, extra = {}) => { const t = { id: 't' + (++S.seq), ref: mkRef(at), pid, dir, amount, at, intent, status: 'success', synced: true, note: '', ...extra }; S.txns.push(t); return t; };
   // Regular payments (Pay) — never loans
   tx(null, 'out', 386, '2026-12-13T21:18', 'pay', { merchant: 'Zomato' });
   tx(null, 'out', 642, '2026-12-06T18:02', 'pay', { merchant: 'Swiggy Instamart' });
   tx(null, 'out', 1240, '2026-11-01T11:00', 'pay', { merchant: 'BESCOM Electricity' });
+  tx('dharani', 'out', 1, '2026-12-16T22:01', 'pay');
+  tx('dharani', 'out', 1, '2026-12-16T22:44', 'pay');
   tx('dharani', 'out', 1, '2026-12-17T10:29', 'pay');
   tx('arun', 'out', 750, '2026-12-14T19:05', 'pay', { note: 'Petrol' });
   S.requests = [
@@ -671,7 +799,7 @@ function seed(empty) {
 const KEY = 'pp-lend-v3';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
-if (!S || S.v !== 3 || !S.fit1) { S = seed(false); S.fit1 = true; }
+if (!S || S.v !== 3 || !S.fit2) { S = seed(false); }
 refN = 500 + S.txns.length;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
@@ -790,6 +918,7 @@ const av = (pid, s = 34, fs) => { const p = person(pid); return p.photo ? `<span
 const RECEIPT = kind => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M2.5 6.2 6 5.4V30H5a2.5 2.5 0 0 1-2.5-2.5z" fill="#CFC9C5"/><path d="M5.5 4.2l2.5-2.6 2.6 2.4 2.6-2.4 2.6 2.4 2.6-2.4 2.6 2.4 2.6-2.4 2.6 2.4 2-2V30H5.5z" fill="#E7E2DF"/>${kind === 'split'
   ? '<path d="M17.2 20.2v-3c0-1.5-.7-2.5-1.8-3.5-.9-.9-1.6-2-1.6-3.6V8.4M17.2 17.2c0-1.5.7-2.5 1.8-3.5.9-.9 1.6-2 1.6-3.6V8.4M12 10.3l1.8-1.9 1.8 1.9M18.8 10.3l1.8-1.9 1.8 1.9" fill="none" stroke="#262626" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
   : '<path d="M13.2 15.6l5-5m0 0v3.6m0-3.6h-3.6M21.2 12.6l-5 5m0 0v-3.6m0 3.6h3.6" fill="none" stroke="#5F259F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>'}<path d="M10 23h14.5M10 26h14.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const avGrey = (pid, s = 34) => `<span class="av" style="width:${s}px;height:${s}px;background:#9E9E9E;font-size:${Math.round(s * .42)}px">${esc([...person(pid).name][0].toUpperCase())}</span>`;
 const gav = s => `<span class="av g" style="width:${s}px;height:${s}px">${GROUP_SVG(Math.round(s * .9))}</span>`;
 const merchAv = (name, s = 34) => `<span class="av" style="width:${s}px;height:${s}px;background:#F2F2F2;color:#666">${I(name === 'BESCOM Electricity' ? 'bulb' : 'wallet', 17, 2)}</span>`;
 const hd = (title, right = '', cls = 'line') => `<div class="hd ${cls}"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><h1>${title}</h1>${right}</div>`;
@@ -927,7 +1056,10 @@ SCR.chat = {
         body += `<div class="req"><div class="s">${esc(first(p.id))} requested</div><div class="a">${inr(x.amount)}</div><div class="s">${esc(x.note)} · ${fT(x.at)}</div>
           ${x.status === 'pending' ? `<div class="b"><button class="btn ghost" style="height:30px;font-size:13px;text-transform:none;letter-spacing:0" data-a="go" data-s="request" data-id="${x.id}">View</button><button class="btn" style="height:30px;font-size:13px;text-transform:none;letter-spacing:0" data-a="payreq" data-id="${x.id}">Pay</button></div>` : `<div class="s" style="margin-top:8px;font-weight:600;color:${x.status === 'paid' ? 'var(--green)' : '#777'}">${x.status === 'paid' ? 'Paid' : 'Declined'}</div>`}</div>`;
       } else if (it.type === 'remind') {
-        body += `<div class="remc"><div class="s">${I('bell', 12, 2.2)} Repayment reminder</div><div class="t">Hi ${esc(first(p.id))}, a reminder that <b>${inr(x.amount)}</b> is still to be repaid. You can repay on PhonePe, in parts or in full.</div><div class="s" style="margin-top:6px">${fT(x.at)}</div></div>`;
+        const now = pBal(p.id, 'lent').out;
+        const status = !now ? `<span class="g" style="font-weight:600">Repaid since · nothing outstanding</span>` : now !== x.amount ? `Now <b>${inr(now)}</b> outstanding` : `Still <b>${inr(now)}</b> outstanding`;
+        body += `<div class="remc"><div class="s">${I('bell', 12, 2.2)} Repayment reminder · ${fT(x.at)}</div><div class="t">Hi ${esc(first(p.id))}, a reminder that <b ${!now ? 'style="text-decoration:line-through;color:#999"' : ''}>${inr(x.amount)}</b> is still to be repaid. You can repay on PhonePe, in parts or in full.</div>
+          <div class="rs">${status}<button class="link" data-a="go" data-s="lperson" data-id="${p.id}" data-side="lent">View loan</button></div></div>`;
       } else body += `<div class="txtb ${x.me ? 'me' : 'them'}">${esc(x.text)}</div>`;
     }
     const lOut = pBal(p.id, 'lent').out, bOut = pBal(p.id, 'borrowed').out;
@@ -973,37 +1105,66 @@ SCR.pickp = {
 };
 
 // Lend / Repay amount screen ────────────────────
+// Lend / Repay amount screen ────────────────────
+// Validates raw input (empty, zero, negative, non-numeric, over the selected loan's balance) with inline messages.
+function amtCheck(raw, mode, l) {
+  const v = String(raw ?? '').trim();
+  if (!v) return { a: 0, err: '' };
+  if (/^-/.test(v) || /-/.test(v)) return { a: 0, err: "Amount can't be negative" };
+  if (/[^\d,₹\s]/.test(v)) return { a: 0, err: 'Enter a valid amount, using numbers only' };
+  const a = parseAmt(v);
+  if (!a) return { a: 0, err: 'Amount must be more than ₹0' };
+  if (mode === 'lend') return { a, err: a > 100000 ? 'You can lend up to ₹1,00,000 at a time' : '' };
+  if (!l) return { a, err: 'This loan is no longer available' };
+  const lf = left(l);
+  if (!lf) return { a, err: 'This loan is already settled' };
+  return { a, err: a > lf ? `Can't be more than the ${inr(lf)} outstanding on this loan` : '' };
+}
 SCR.amount = {
   html: p => {
     const pr = person(p.pid), lend = p.mode === 'lend', n = first(p.pid);
-    const l = !lend ? loan(p.loanId) : null, max = l ? left(l) : 100000;
+    const l = !lend ? loan(p.loanId) : null;
     const d = p.d || (p.d = { amt: p.amt ? String(p.amt) : '', note: '' });
-    const a = parseAmt(d.amt);
-    const err = p.err || (a > max ? (lend ? 'You can lend up to ₹1,00,000 at a time' : `Can't be more than the ${inr(max)} left on this loan`) : '');
-    const others = l ? openLoans(l.pid, 'borrowed').length : 0;
+    if (!lend && (!l || !left(l))) {
+      const others = openLoans(p.pid, 'borrowed');
+      return `${hd('Repay loan', helpBtn)}<div class="body"><div class="empty" style="padding-top:60px"><div class="ill">${I('check', 30, 2)}</div>
+        <b>${l ? 'This loan is already settled' : 'This loan is no longer available'}</b>
+        <p>${l ? `“${esc(loanTitle(l))}” has nothing left to repay.` : ''} ${others.length ? 'Choose another open loan to repay.' : `You have no open loans with ${esc(n)}.`}</p></div></div>
+        ${others.length ? `<div class="foot"><button class="btn" data-a="chooseloan" data-pid="${p.pid}" data-side="borrowed" data-next="repay">Choose a loan</button></div>` : ''}`;
+    }
+    const c = amtCheck(d.raw ?? d.amt, p.mode, l), a = c.a, err = p.err || c.err;
+    const lf = l ? left(l) : 0, others = l ? openLoans(l.pid, 'borrowed').length : 0;
+    const ok = a > 0 && !c.err;
     return `${hd(lend ? 'Lend money' : 'Repay loan', helpBtn)}
   <div class="body">
     <div class="ph" style="padding-top:18px">${av(p.pid, 48, 20)}<div class="nm" style="font-weight:600">${esc(pr.name)}</div><div class="sub">${esc(pr.upi)}</div>
       <span class="itag ${lend ? 'lend' : 'rep'}" style="margin-top:10px;font-size:12px;height:22px;padding:0 10px">${I(lend ? 'hand' : 'undo', 12, 2.2)}${lend ? 'Lend' : 'Repayment'}</span></div>
-    ${l ? `<button class="loanchip" data-a="${others > 1 ? 'chooseloan' : 'noop'}" data-pid="${l.pid}" data-side="borrowed" data-next="repay"><span><small>Repaying</small><b>${esc(loanTitle(l))} · ${fDs(l.at)}</b><small>${inr(l.amount)} borrowed · <span class="rd" style="font-weight:600">${inr(max)} left</span></small></span>${others > 1 ? `<span class="link" style="font-size:13px">Change</span>` : ''}</button>` : ''}
-    <div class="f-amt" style="padding-top:${l ? 18 : 24}px"><span class="k">${lend ? 'Amount to lend' : 'Repayment amount'}</span><label class="${err ? 'bad' : ''}"><span class="rs">₹</span><input id="amt" data-f="amt" inputmode="numeric" placeholder="0" value="${a ? a.toLocaleString('en-IN') : ''}" aria-label="Amount"></label>
-      <div class="err ${err ? 'on' : ''}" id="eAmt">${err}</div>
-      ${l ? `<button class="quick" data-a="fullamt">Full amount ${inr(max)}</button>` : ''}
+    ${l ? `<button class="loanchip" data-a="${others > 1 ? 'chooseloan' : 'noop'}" data-pid="${l.pid}" data-side="borrowed" data-next="repay"><span><small>Repaying loan</small><b>${esc(loanTitle(l))} · ${fDs(l.at)}</b></span>${others > 1 ? `<span class="link" style="font-size:13px">Change</span>` : ''}</button>
+      <div class="calcbar" style="margin-top:10px"><div>Borrowed<b>${inr(l.amount)}</b></div><i>−</i><div>Repaid<b>${inr(repaid(l))}</b></div><i>=</i><div>Outstanding<b class="rd">${inr(lf)}</b></div></div>` : ''}
+    <div class="f-amt" style="padding-top:${l ? 18 : 24}px"><span class="k">${lend ? 'Amount to lend' : 'Repayment amount'}</span><label class="${err ? 'bad' : ''}"><span class="rs">₹</span><input id="amt" data-f="amt" inputmode="numeric" placeholder="0" value="${esc(d.raw ?? (a ? a.toLocaleString('en-IN') : ''))}" aria-label="Amount" aria-describedby="eAmt"></label>
+      <div class="err ${err ? 'on' : ''}" id="eAmt" role="alert">${err}</div>
+      ${l ? `<button class="quick" data-a="fullamt">Full amount ${inr(lf)}</button>` : ''}
       ${lend ? `<input class="memo" data-f="note" maxlength="40" placeholder="What's it for? (optional)" value="${esc(d.note)}" aria-label="Note">` : ''}</div>
-    <div class="dirbox ${lend ? 'g' : 'r'}" style="margin-top:22px">${I('info', 16, 2)}<span>${lend
+    ${l ? `<div class="prev" id="prev"><div><span>Outstanding now</span><b>${inr(lf)}</b></div><div><span>This repayment</span><b>− ${inr(ok ? a : 0)}</b></div><div class="tot"><span>Balance after repayment</span><b class="${ok && a === lf ? 'g' : ''}">${ok ? (a === lf ? 'Settled ✓' : inr(lf - a)) : inr(lf)}</b></div></div>` : ''}
+    <div class="dirbox ${lend ? 'g' : 'r'}" style="margin-top:${l ? 14 : 22}px">${I('info', 16, 2)}<span>${lend
       ? `<b>This is a loan, not a payment.</b> ${esc(n)} will be told you lent this money, and you'll both see it in Personal Ledger until it's repaid.`
-      : `<b>This repays your loan from ${esc(n)}.</b> Once the payment succeeds, the loan updates for both of you.`}</span></div>
+      : `<b>This repays “${esc(loanTitle(l))}” only.</b> Once the payment succeeds, this loan updates for both of you. Your other loans are not changed.`}</span></div>
     ${lend ? `<p class="note" style="padding:12px 20px 0">Just paying ${esc(n)}? Use Pay instead — it won't be tracked as a loan.</p>` : ''}
     <div style="height:24px"></div>
   </div>
-  <div class="cta-wrap"><button class="cta ${a > 0 && a <= max ? '' : 'soft'}" id="amtCta" data-a="amtgo">${lend ? 'Lend' : 'Repay'}${a ? ' ' + inr(a) : ''}</button></div>`;
+  <div class="cta-wrap"><button class="cta ${ok ? '' : 'soft'}" id="amtCta" data-a="amtgo">${lend ? 'Lend' : 'Repay'}${ok ? ' ' + inr(a) : ''}</button></div>`;
   },
   input: (k, el, p) => {
     if (k === 'note') { p.d.note = el.value; return; }
-    const n = Math.min(parseAmt(el.value), 9999999); p.d.amt = n ? String(n) : ''; el.value = n ? n.toLocaleString('en-IN') : ''; fitAmt(el); p.err = '';
-    const lend = p.mode === 'lend', max = lend ? 100000 : left(loan(p.loanId)), sc = top().el;
-    const e = $('#eAmt', sc), bad = n > max; e.textContent = bad ? (lend ? 'You can lend up to ₹1,00,000 at a time' : `Can't be more than the ${inr(max)} left on this loan`) : ''; e.classList.toggle('on', bad); el.closest('label').classList.toggle('bad', bad);
-    const c = $('#amtCta', sc); c.textContent = (lend ? 'Lend' : 'Repay') + (n ? ' ' + inr(n) : ''); c.classList.toggle('soft', !(n > 0 && n <= max));
+    const lend = p.mode === 'lend', l = lend ? null : loan(p.loanId), sc = top().el;
+    const raw = el.value, c = amtCheck(raw, p.mode, l);
+    p.err = '';
+    if (!c.err && c.a) { p.d.raw = null; p.d.amt = String(c.a); el.value = c.a.toLocaleString('en-IN'); } else { p.d.raw = raw; p.d.amt = c.a ? String(c.a) : ''; }
+    fitAmt(el);
+    const e = $('#eAmt', sc); e.textContent = c.err; e.classList.toggle('on', !!c.err); el.closest('label').classList.toggle('bad', !!c.err);
+    const ok = c.a > 0 && !c.err, b = $('#amtCta', sc); b.textContent = (lend ? 'Lend' : 'Repay') + (ok ? ' ' + inr(c.a) : ''); b.classList.toggle('soft', !ok);
+    const pv = $('#prev', sc);
+    if (pv && l) { const lf = left(l); pv.children[1].lastElementChild.textContent = '− ' + inr(ok ? c.a : 0); const t = pv.children[2].lastElementChild; t.textContent = ok ? (c.a === lf ? 'Settled ✓' : inr(lf - c.a)) : inr(lf); t.className = ok && c.a === lf ? 'g' : ''; }
   },
   after: el => { const a = el.querySelector('#amt'); if (a) fitAmt(a); },
 };
@@ -1025,8 +1186,8 @@ SCR.result = {
     const title = t.status === 'success' ? (t.intent === 'repay' ? 'Repayment Successful' : 'Payment Successful') : t.status === 'pending' ? 'Payment Pending' : 'Payment Failed';
     let lc = '';
     if (t.status === 'success' && t.intent !== 'pay') {
-      if (!t.synced) lc = `<div class="lcard done"><span class="spin sm"></span><div class="h" style="flex:1"><span>Updating your Personal Ledger…<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">Your payment is complete. We're adding it using reference ${t.ref}.</small></span></div></div>`;
-      else { const l = loan(t.loanId); lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.intent === 'lend' ? 'Added to Personal Ledger' : 'Loan updated'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.intent === 'lend' ? `${esc(n)} owes you ${inr(pBal(t.pid, 'lent').out)} in total` : left(l) ? `${inr(left(l))} left of ${inr(l.amount)}` : `Loan of ${inr(l.amount)} fully repaid 🎉`}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View loan</button></div>`; }
+      if (!t.synced) lc = `<div class="lcard done"><span class="spin sm"></span><div class="h" style="flex:1"><span>${t.intent === 'repay' ? 'Updating your loan record…' : 'Updating your Personal Ledger…'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">Your payment is complete, so there's no need to pay again. ${t.intent === 'repay' && loan(t.loanId) ? `“${esc(loanTitle(loan(t.loanId)))}” will update` : 'It will be added'} using reference ${t.ref}.</small></span></div></div>`;
+      else { const l = loan(t.loanId); lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.intent === 'lend' ? 'Added to Personal Ledger' : 'Loan updated'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.intent === 'lend' ? `${esc(n)} owes you ${inr(pBal(t.pid, 'lent').out)} in total` : `${esc(loanTitle(l))} · ${left(l) ? `${inr(left(l))} outstanding of ${inr(l.amount)}` : `fully repaid ${inr(l.amount)}`}`}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View loan</button></div>`; }
     }
     if (t.status === 'pending') lc = `<div class="lcard"><div class="h"><i style="background:#FFF4E0;color:#B26A00">${I('clock', 16, 2)}</i>Waiting for your bank</div><p>${t.intent === 'pay' ? 'We’ll update you once your bank confirms.' : `This won't show as ${t.intent === 'lend' ? 'money lent' : 'a repayment'} until your bank confirms it. Most payments confirm within a few minutes.`}</p></div>`;
     if (t.status === 'failed') lc = `<div class="lcard"><div class="h"><i style="background:var(--red-bg);color:var(--red)">${I('alert', 16, 2)}</i>No money was debited</div><p>If any amount was debited, it'll be refunded within 3–5 working days.${t.intent !== 'pay' ? ` ${t.intent === 'lend' ? 'No loan was recorded.' : 'Your loan balance is unchanged.'}` : ''}</p></div>`;
@@ -1103,19 +1264,20 @@ function balIcon(v) {
   if (v < 0) return `<i class="bi" style="background:var(--red)">${I('up', 11, 3)}</i>`;
   return '<i class="bi">=</i>';
 }
+// ── Split Expenses screens: geometry measured from the reference captures (dp) ──
 SCR.summary = {
   grey: true,
   html: p => {
     const tab = p.tab || 'groups', st = splitTotal();
     const body = tab === 'groups'
-      ? `<div class="card" style="padding:2px 0">${Object.entries(GROUPS).map(([g, x], i) => { const v = gBal(g); return `
-        <button class="grow gline ${i ? 'sep' : ''}" data-a="go" data-s="group" data-id="${g}">${gav(42)}<span class="nm" style="font-size:16px;margin-left:8px">${esc(x.name)}</span>
-          ${v ? `<span class="ra"><small class="${v > 0 ? 'g' : 'rd'}">${v > 0 ? 'You get back' : 'You need to pay'}</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span>` : '<span class="pill">Settled</span>'}
-          <span class="chev">${I('right', 18, 1.6)}</span></button>`; }).join('')}</div>`
-      : `<div class="card" style="padding:2px 0">${splitPeople().map((id, i) => { const v = pSplit(id); return `
-        <button class="grow gline ${i ? 'sep2' : ''}" style="padding-left:16px" data-a="go" data-s="settle" data-id="${id}">${avB(id, 42)}<span class="nm" style="font-size:16px">${esc(person(id).name)}</span>
-          ${v ? `<span class="ra"><small class="${v > 0 ? 'g' : 'rd'}">Settle</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span>` : '<span class="pill">Settled</span>'}
-          <span class="chev">${I('right', 18, 1.6)}</span></button>`; }).join('')}</div>`;
+      ? `<div class="x-card">${Object.entries(GROUPS).map(([g, x], i) => { const v = gBal(g); return `
+        <button class="x-grow ${i ? 'sep' : ''}" data-a="go" data-s="group" data-id="${g}">${gav(32)}<span class="nm">${esc(x.name)}</span>
+          ${v ? `<span class="x-ra"><small class="${v > 0 ? 'g' : 'rd'}">${v > 0 ? 'You get back' : 'You need to pay'}</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span>` : '<span class="pill">Settled</span>'}
+          <span class="x-chev">${I('right', 16, 1.5)}</span></button>`; }).join('')}</div>`
+      : `<div class="x-card">${splitPeople().map((id, i) => { const v = pSplit(id); return `
+        <button class="x-prow ${i ? 'sep' : ''}" data-a="go" data-s="settle" data-id="${id}">${avB(id, 34)}<span class="nm">${esc(person(id).name)}</span>
+          ${v ? `<span class="x-ra p"><small class="${v > 0 ? 'g' : 'rd'}">Settle</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span>` : '<span class="pill">Settled</span>'}
+          <span class="x-chev">${I('right', 16, 1.5)}</span></button>`; }).join('')}</div>`;
     return `${hd('Split Expense Summary', helpBtn, '')}
   <div class="bal ${st > 0 ? 'pos' : st < 0 ? 'neg' : ''}"><div class="tt"><b>Total Split Balance</b><span>Your net payable amount</span></div><div class="v">${inr(Math.abs(st))}${balIcon(st)}</div></div>
   <div class="tabs" role="tablist"><button class="${tab === 'groups' ? 'on' : ''}" data-a="stab" data-k="groups" role="tab">Groups</button><button class="${tab === 'people' ? 'on' : ''}" data-a="stab" data-k="people" role="tab">People</button></div>
@@ -1127,53 +1289,52 @@ SCR.group = {
   html: p => {
     const g = GROUPS[p.id] ? p.id : 'ds', G = GROUPS[g], b = S.split[g] || {}, v = gBal(g);
     const pay = G.members.filter(m => (b[m] || 0) < 0), get = G.members.filter(m => (b[m] || 0) > 0);
-    const line = (m, neg) => `<div class="bline" style="margin-top:14px">${av(m, 34)}<div class="grow1" style="margin-left:6px"><div style="font-size:15px">${esc(person(m).name)}</div><div style="font-size:16px;font-weight:700;margin-top:1px" class="${neg ? 'rd' : 'g'}">${inr(Math.abs(b[m]))}</div></div>
-      ${neg ? `<button class="paynow" data-a="splitpay" data-g="${g}" data-id="${m}">Pay Now</button>` : `<button class="act" data-a="go" data-s="settle" data-id="${m}">Mark Received</button>`}</div>`;
+    const line = (m, neg) => `<div class="x-mrow">${neg ? avGrey(m, 34) : av(m, 34)}<div class="who"><div class="nm">${esc(person(m).name)}</div><div class="am ${neg ? 'rd' : 'g'}">${inr(Math.abs(b[m]))}</div></div>
+      ${neg ? `<button class="x-paynow" data-a="splitpay" data-g="${g}" data-id="${m}">Pay Now</button>` : `<button class="x-markr" data-a="go" data-s="settle" data-id="${m}">Mark Received</button>`}</div>`;
     const card = !pay.length && !get.length
-      ? `<div class="bcard" style="display:flex;gap:16px;padding:16px 15px 14px 16px"><span class="big-ok" style="width:40px;height:40px;margin:0;box-shadow:inset 0 0 0 2.4px #F6B04A">${I('check', 20, 2.4)}</span><div style="flex:1"><div style="font-size:16.2px;font-weight:600">You're all settled!</div><div style="font-size:14px;color:var(--ink-2);margin-top:3px">You do not have any due amount</div><div style="text-align:right;margin-top:10px"><button class="btn" style="width:auto;display:inline-grid;height:30px;padding:0 12px;font-size:13.4px;text-transform:none;letter-spacing:0" data-a="go" data-s="splitframe">Split an expense</button></div></div></div>`
-      : `<div class="bcard" style="padding:22px 20px 20px 20px"><div style="display:flex;align-items:center"><b style="flex:1;font-size:16.4px;font-weight:600">Your total balance</b><span class="${v >= 0 ? 'g' : 'rd'}" style="font-size:16px;font-weight:500">${inr(Math.abs(v))}</span><span style="color:#999;margin-left:5px">${I('info', 13, 1.8)}</span></div>
-        ${pay.length ? `<div class="lbl rule" style="margin-top:28px">You need to pay</div>${pay.map(m => line(m, true)).join('')}` : ''}
-        ${get.length ? `<div class="lbl rule" style="margin-top:28px">You get back</div>${get.map(m => line(m, false)).join('')}` : ''}</div>`;
+      ? `<div class="x-gcard" style="display:flex;gap:16px;padding:16px 15px 14px 16px"><span class="big-ok" style="width:40px;height:40px;margin:0;box-shadow:inset 0 0 0 2.4px #F6B04A">${I('check', 20, 2.4)}</span><div style="flex:1"><div style="font-size:15px;font-weight:700">You're all settled!</div><div style="font-size:13.4px;color:#666;margin-top:3px">You do not have any due amount</div><div style="text-align:right;margin-top:10px"><button class="btn" style="width:auto;display:inline-grid;height:28px;padding:0 10px;font-size:12.6px;text-transform:none;letter-spacing:0" data-a="go" data-s="splitframe">Split an expense</button></div></div></div>`
+      : `<div class="x-gcard"><div class="x-gtot"><b>Your total balance</b><span class="${v >= 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</span><i>${I('info', 12, 1.6)}</i></div>
+        ${pay.length ? `<div class="x-lbl first">You need to pay</div>${pay.map(m => line(m, true)).join('')}` : ''}
+        ${get.length ? `<div class="x-lbl ${pay.length ? '' : 'first'}">You get back</div>${get.map(m => line(m, false)).join('')}` : ''}</div>`;
     let lastM = '', hist = '';
     for (const h of G.hist) {
       const x = pd(h.d), m = `${MON[x.m - 1]} ${x.y}`;
-      if (m !== lastM) { hist += `<div class="mon lbl" style="padding-top:26px">${m}</div>`; lastM = m; }
-      hist += `<button class="hrow" data-a="toast" data-m="${esc(h.t)} · ${esc(h.s)}"><span class="dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.s)}</span></span>
+      if (m !== lastM) { hist += `<div class="x-mon">${m}</div>`; lastM = m; }
+      hist += `<button class="x-hrow" data-a="toast" data-m="${esc(h.t)} · ${esc(h.s)}"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(h.t)}</span><span class="s">${esc(h.s)}</span></span>
         <span class="r">${h.k === 'share' ? '<small class="mu">Your share</small>' : `<small class="${h.k === 'get' ? 'g' : 'rd'}">${h.k === 'get' ? 'You get back' : 'Your share'}</small><b class="${h.k === 'get' ? 'g' : 'rd'}">${inr(h.a)}</b>`}</span></button>`;
     }
-    return `<div class="hd"><button class="ib" data-a="back">${I('back', 22, 2)}</button><span class="tl"></span>${helpBtn}</div>
+    return `<div class="hd"><button class="ib" data-a="back">${I('back', 22, 1.8)}</button><span class="tl"></span><button class="ib" data-a="help" aria-label="Help">${I('help', 20, 1.6)}</button></div>
   <div class="body">
-    <div class="ph">${gav(48)}<div class="nm">${esc(G.name)}</div><div class="sub">You, ${G.members.map(m => esc(person(m).name)).join(', ')}</div>
-      <div class="chips"><button data-a="toast" data-m="Group profile isn't part of this prototype">Profile</button><button data-a="toast" data-m="Group chat isn't part of this prototype">Chat</button><button data-a="toast" data-m="Other members' balances aren't part of this prototype">Other's balances</button></div></div>
+    <div class="x-gh">${gav(48)}<div class="nm">${esc(G.name)}</div><div class="sub">You, ${G.members.map(m => esc(person(m).name)).join(', ')}</div>
+      <div class="x-chips"><button data-a="toast" data-m="Group profile isn't part of this prototype">Profile</button><button data-a="toast" data-m="Group chat isn't part of this prototype">Chat</button><button data-a="toast" data-m="Other members' balances aren't part of this prototype">Other's balances</button></div></div>
     ${card}
-    <div class="hist-h" style="padding-top:28px"><div><b>Split History</b><span>All expenses &amp; payments</span></div><button class="dd">All ${I('down', 15, 2)}</button></div>
+    <div class="x-hh"><div><b>Split History</b><span>All expenses &amp; payments</span></div><button class="x-dd">All ${I('down', 12, 2)}</button></div>
     ${hist}<div style="height:80px"></div>
   </div>
-  <button class="fab dark" data-a="go" data-s="splitframe">${I('plus', 20, 2)}New Split</button>`;
+  <button class="x-fab" data-a="go" data-s="splitframe">${I('plus', 18, 2)}New Split</button>`;
   },
 };
 SCR.settle = {
   grey: true,
   html: p => {
-    const id = p.id, gs = Object.keys(GROUPS).filter(g => (S.split[g] || {})[id]);
+    const id = p.id, gs = Object.keys(GROUPS).filter(g => (S.split[g] || {})[id]).sort((a, b) => (S.split[b][id] > 0) - (S.split[a][id] > 0));
     if (!p.sel) p.sel = gs.slice();
     const tot = p.sel.reduce((a, g) => a + ((S.split[g] || {})[id] || 0), 0);
-    const cb = on => `<span class="cbx2 ${on ? 'on' : ''}">${I('check', 13, 3, 'style="color:#fff"')}</span>`;
+    const cb = on => `<span class="cbx2 ${on ? 'on' : ''}">${I('check', 11, 2.6, 'style="color:#fff"')}</span>`;
     const label = tot > 0 ? `Mark ${inr(tot)} as Received` : tot < 0 ? `Pay ${inr(-tot)}` : gs.length ? 'Select groups to settle' : 'All settled';
     return `${hd('Settle Expenses', helpBtn, '')}
   <div class="body">
-    <div class="card" style="margin:8px 7px 0;padding-bottom:6px">
-      <div style="display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-bottom:1px solid #E6E6E6">${avB(id, 34)}<div><div style="font-size:15.4px">${esc(person(id).name)}</div><div style="font-size:13.4px;color:var(--ink-2);margin-top:2px">Banking name: ${esc(person(id).name.replace(/\p{Extended_Pictographic}/gu, '').toUpperCase())}</div></div></div>
-      ${gs.length ? `<div style="font-size:16px;font-weight:600;padding:16px 14px 4px">Select groups to settle</div>
-      ${gs.map(g => { const v = S.split[g][id], on = p.sel.includes(g); return `<button class="grow" style="height:55px;padding:0 6px 0 16px" data-a="stog" data-g="${g}">${cb(on)}<span style="width:20px"></span>${gav(34)}<span class="nm" style="font-size:15.4px;margin-left:2px">${esc(GROUPS[g].name)}</span>
-        <span class="ra"><small class="${v > 0 ? 'g' : 'rd'}">${v > 0 ? 'You get back' : 'You need to pay'}</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span><span class="ib" style="width:30px" data-a="toast" data-m="More options aren't part of this prototype">${I('dots', 20, 3)}</span></button>`; }).join('')}
-      <div class="dash" style="margin:6px 4px 0"></div>
-      <div style="display:flex;align-items:center;padding:12px 16px 10px 14px"><b style="flex:1;font-size:16px;font-weight:600">Total Selected Summary</b>
-        <span class="ra" style="margin-right:12px"><small class="${tot >= 0 ? 'g' : 'rd'}">${tot > 0 ? 'You get back' : tot < 0 ? 'You need to pay' : 'Nothing selected'}</small><b class="${tot >= 0 ? 'g' : 'rd'}">${inr(Math.abs(tot))}</b></span>${balIcon(tot)}</div>`
+    <div class="x-card s">
+      <div class="x-sp">${avB(id, 34)}<div><div class="nm">${esc(person(id).name)}</div><div class="sub">Banking name: ${esc(person(id).bank || person(id).name.replace(/\p{Extended_Pictographic}/gu, '').toUpperCase())}</div></div></div>
+      ${gs.length ? `<div class="x-st">Select groups to settle</div>
+      ${gs.map(g => { const v = S.split[g][id], on = p.sel.includes(g); return `<button class="x-srow" data-a="stog" data-g="${g}">${cb(on)}${gav(32)}<span class="nm">${esc(GROUPS[g].name)}</span>
+        <span class="x-ra"><small class="${v > 0 ? 'g' : 'rd'}">${v > 0 ? 'You get back' : 'You need to pay'}</small><b class="${v > 0 ? 'g' : 'rd'}">${inr(Math.abs(v))}</b></span><span class="x-dots" data-a="toast" data-m="More options aren't part of this prototype">${I('dots', 18, 3.2)}</span></button>`; }).join('')}
+      <div class="x-dash"></div>
+      <div class="x-tot"><b>Total Selected Summary</b><span class="x-ra"><small class="${tot >= 0 ? 'g' : 'rd'}">${tot > 0 ? 'You get back' : tot < 0 ? 'You need to pay' : 'Nothing selected'}</small><b class="${tot >= 0 ? 'g' : 'rd'}">${inr(Math.abs(tot))}</b></span>${balIcon(tot)}</div>`
       : `<div class="empty"><p>You're all settled with ${esc(first(id))}.</p></div>`}
     </div>
   </div>
-  <div class="cta-wrap"><button class="cta ${tot ? '' : 'soft'}" data-a="settledo" style="text-transform:uppercase">${label}</button></div>`;
+  <div class="cta-wrap"><button class="cta x-cta ${tot ? '' : 'soft'}" data-a="settledo">${label}</button></div>`;
   },
 };
 SCR.splitframe = { html: () => `<iframe class="frame" src="split.html?font=${root.dataset.font}" title="Split expense"></iframe>` };
@@ -1187,12 +1348,12 @@ SCR.ledger = {
     const rows = sidePeople(tab).map(id => ({ id, b: pBal(id, tab), last: loansOf(id, tab).map(l => l.at).sort().pop() }));
     const active = rows.filter(r => r.b.out > 0).sort((a, b) => b.b.out - a.b.out), done = rows.filter(r => !r.b.out);
     const pend = tab === 'lent' ? pendingLends() : [];
-    const row = (r, i, settled) => `<button class="grow gline ${i ? 'sep' : ''}" style="height:${settled ? 62 : 69}px" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 42)}<span style="flex:1;min-width:0;margin-left:8px"><span class="nm" style="display:block;font-size:16px">${esc(person(r.id).name)}</span><span style="display:block;font-size:12.6px;color:var(--ink-3);margin-top:2px">${r.b.n} loan${r.b.n > 1 ? 's' : ''}${settled ? ` · last ${fDs(r.last)}` : r.b.open > 1 ? ` · ${r.b.open} open` : ''}</span></span>
-      ${settled ? '<span class="pill">Settled</span>' : `<span class="ra"><small class="${tab === 'lent' ? 'g' : 'rd'}">${tab === 'lent' ? 'Owes you' : 'You owe'}</small><b class="${tab === 'lent' ? 'g' : 'rd'}">${inr(r.b.out)}</b></span>`}<span class="chev">${I('right', 18, 1.6)}</span></button>`;
+    const row = (r, i, settled) => `<button class="x-prow ${i ? 'sep' : ''}" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}<span class="nm2"><span>${esc(person(r.id).name)}</span><small>${r.b.n} loan${r.b.n > 1 ? 's' : ''}${settled ? ` · last ${fDs(r.last)}` : r.b.open > 1 ? ` · ${r.b.open} open` : ''}</small></span>
+      ${settled ? '<span class="pill">Settled</span>' : `<span class="x-ra p"><small class="${tab === 'lent' ? 'g' : 'rd'}">${tab === 'lent' ? 'You get back' : 'You need to pay'}</small><b class="${tab === 'lent' ? 'g' : 'rd'}">${inr(r.b.out)}</b></span>`}<span class="x-chev">${I('right', 16, 1.5)}</span></button>`;
     let body = '';
-    if (pend.length) body += `<div class="card"><div class="card-h" style="padding-bottom:6px"><b style="font-size:15px">Awaiting bank confirmation</b></div>${pend.map(t => `<div class="grow" style="height:64px">${av(t.pid, 34)}<span style="flex:1;min-width:0"><span style="display:block;font-size:15px">${inr(t.amount)} to ${esc(first(t.pid))}</span><span style="display:block;font-size:12.4px;color:var(--ink-3)">Not counted until it succeeds</span></span><button class="paynow" data-a="checkstatus" data-id="${t.id}">Check status</button></div>`).join('')}</div>`;
-    if (active.length) body += `<div class="card" style="padding:2px 0">${active.map((r, i) => row(r, i)).join('')}</div>`;
-    if (done.length) body += `<div class="card"><div class="card-h" style="padding-bottom:${p.hide ? 18 : 4}px"><b>${done.length} Settled</b><button class="link" data-a="lhide">${p.hide ? 'View' : 'Hide'}</button></div>${p.hide ? '' : done.map((r, i) => row(r, i, true)).join('')}</div>`;
+    if (pend.length) body += `<div class="x-card"><div class="x-ch"><b>Awaiting bank confirmation</b></div>${pend.map(t => `<div class="x-prow">${av(t.pid, 34)}<span class="nm2"><span>${inr(t.amount)} to ${esc(first(t.pid))}</span><small>Not counted until it succeeds</small></span><button class="x-paynow" style="width:auto;padding:0 10px" data-a="checkstatus" data-id="${t.id}">Check status</button></div>`).join('')}</div>`;
+    if (active.length) body += `<div class="x-card">${active.map((r, i) => row(r, i)).join('')}</div>`;
+    if (done.length) body += `<div class="x-card"><div class="x-ch"><b>${done.length} Settled</b><button class="link" data-a="lhide">${p.hide ? 'View' : 'Hide'}</button></div>${p.hide ? '' : done.map((r, i) => row(r, i, true)).join('')}</div>`;
     if (!rows.length && !pend.length) body = `<div class="card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 32, 1.8)}</div>
       <b>${tab === 'lent' ? 'No money lent yet' : 'Nothing borrowed'}</b>
       <p>${tab === 'lent' ? 'When you lend with <b>Lend</b>, the person and amount are tracked here until it’s repaid. Regular payments are never added.' : 'When someone lends you money on PhonePe, it shows up here with what’s left to repay.'}</p></div></div>`;
@@ -1213,22 +1374,22 @@ SCR.lperson = {
     let lastM = '', list = '';
     for (const l of ls) {
       const x = pd(l.at), m = `${MON[x.m - 1]} ${x.y}`, lf = left(l);
-      if (m !== lastM) { list += `<div class="mon lbl">${m}</div>`; lastM = m; }
-      list += `<button class="hrow" data-a="go" data-s="loan" data-id="${l.id}"><span class="dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'}${repaid(l) ? ` · ${inr(repaid(l))} repaid` : ''}</span></span>
-        <span class="r">${lf ? `<small class="${lentSide ? 'g' : 'rd'}">Left</small><b class="${lentSide ? 'g' : 'rd'}">${inr(lf)}</b>` : '<span class="pill">Settled</span>'}</span></button>`;
+      if (m !== lastM) { list += `<div class="x-mon">${m}</div>`; lastM = m; }
+      list += `<button class="x-hrow" data-a="go" data-s="loan" data-id="${l.id}"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'} · ${inr(repaid(l))} repaid</span></span>
+        <span class="r">${lf ? `<small class="${lentSide ? 'g' : 'rd'}">Outstanding</small><b class="${lentSide ? 'g' : 'rd'}">${inr(lf)}</b>` : '<span class="pill">Settled</span>'}</span></button>`;
     }
     const reminded = remindedToday(id);
-    return `<div class="hd"><button class="ib" data-a="back">${I('back', 22, 2)}</button><span class="tl"></span>${helpBtn}</div>
+    return `<div class="hd"><button class="ib" data-a="back">${I('back', 22, 1.8)}</button><span class="tl"></span><button class="ib" data-a="help" aria-label="Help">${I('help', 20, 1.6)}</button></div>
   <div class="body">
-    <div class="ph">${av(id, 48, 20)}<div class="nm">${esc(person(id).name)}</div><div class="sub">+91 ${esc(person(id).phone)}</div>
-      <div class="chips"><button data-a="chat" data-id="${id}">${I('chat', 14, 2)}Chat</button><button data-a="lendto" data-id="${id}">${I('hand', 14, 2)}Lend</button></div></div>
-    <div class="bcard" style="padding:20px 20px 18px">
-      <div style="display:flex;align-items:center"><b style="flex:1;font-size:16.4px;font-weight:600">${lentSide ? `${esc(n)} owes you` : `You owe ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}" style="font-size:20px;font-weight:700">${b.out ? inr(b.out) : '₹0'}</span></div>
-      ${b.out ? `<div class="calcbar" style="margin:14px 0 0"><div>${lentSide ? 'Lent' : 'Borrowed'}<b>${inr(b.amt)}</b></div><i>−</i><div>Repaid<b>${inr(b.rep)}</b></div><i>=</i><div>Left<b class="${lentSide ? 'g' : 'rd'}">${inr(b.out)}</b></div></div>
-        <div class="note mt8">${b.open} open loan${b.open > 1 ? 's' : ''}. Each loan is tracked on its own.</div>` : `<div class="mt8"><span class="settled">${I('check', 13, 2.6)}All settled</span></div>`}
+    <div class="x-gh">${av(id, 48, 20)}<div class="nm">${esc(person(id).name)}</div><div class="sub">+91 ${esc(person(id).phone)}</div>
+      <div class="x-chips"><button data-a="chat" data-id="${id}">Chat</button><button data-a="lendto" data-id="${id}">Lend</button></div></div>
+    <div class="x-gcard" style="padding-bottom:20px"><div class="x-gtot"><b>${lentSide ? `${esc(n)} owes you` : `You owe ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}">${inr(b.out)}</span></div>
+      <div class="x-lbl first">${lentSide ? 'You get back · Lent' : 'You need to pay · Borrowed'}</div>
+      ${b.out ? `<div class="calcbar" style="margin:16px 0 0"><div>${lentSide ? 'Lent' : 'Borrowed'}<b>${inr(b.amt)}</b></div><i>−</i><div>Repaid<b>${inr(b.rep)}</b></div><i>=</i><div>Outstanding<b class="${lentSide ? 'g' : 'rd'}">${inr(b.out)}</b></div></div>
+        <div class="note mt8">${b.open} open loan${b.open > 1 ? 's' : ''}. Each loan is tracked and repaid on its own.</div>` : `<div class="mt12"><span class="settled">${I('check', 13, 2.6)}All settled</span></div>`}
     </div>
     ${ob.n ? `<button class="xlink" data-a="go" data-s="lperson" data-id="${id}" data-side="${other}">${I('info', 14, 2)}<span>Separately, ${other === 'lent' ? `${esc(n)} owes you <b class="g">${inr(ob.out)}</b>` : `you owe ${esc(n)} <b class="rd">${inr(ob.out)}</b>`}${ob.out ? '' : ' (settled)'}</span><b>View</b></button>` : ''}
-    <div class="hist-h"><div><b>Loans</b><span>Newest first</span></div></div>
+    <div class="x-hh"><div><b>Loans</b><span>Each loan with what's outstanding</span></div></div>
     ${list}
     <div style="height:20px"></div>
   </div>
@@ -1300,7 +1461,7 @@ SCR.record = {
     <div class="prev" id="prev"><div><span>Left on this loan</span><b>${inr(lf)}</b></div><div><span>This repayment</span><b>− ${inr(a)}</b></div><div class="tot"><span>Left after</span><b class="${a && a === lf ? 'g' : over ? 'rd' : ''}">${a && a === lf ? 'Settled ✓' : over ? 'Too much' : inr(lf - a)}</b></div></div>
     <div style="height:24px"></div>
   </div>
-  <div class="cta-wrap"><button class="cta ${a > 0 && !over ? '' : 'soft'}" id="recCta" data-a="recsave">Save repayment</button></div>`;
+  <div class="cta-wrap"><button class="cta ${a > 0 && !over ? '' : 'soft'}" id="recCta" data-a="recsave">Record repayment</button></div>`;
   },
   input: (k, el, p) => {
     const f = p.f, l = loan(p.id), lf = left(l), sc = top().el;
@@ -1346,7 +1507,7 @@ SCR.alerts = {
       const l = loan(x.loanId); if (!l) return '';
       const n = person(l.pid).name;
       const [t, s] = x.type === 'lend' ? [`${n} lent you ${inr(x.amount)}`, 'Recorded as borrowed money in your Personal Ledger. Repay anytime, in parts or in full.']
-        : x.type === 'remind' ? [`${n} sent a repayment reminder`, `${inr(x.amount)} is left to repay. Tap to view and repay.`]
+        : x.type === 'remind' ? [`${n} sent a repayment reminder`, pBal(l.pid, 'borrowed').out ? `${inr(pBal(l.pid, 'borrowed').out)} outstanding now. Tap to view your loans.` : `You've repaid everything since. Nothing outstanding.`]
         : [`${first(l.pid)} recorded a ${METHOD[x.method].toLowerCase()} repayment`, `${inr(x.amount)} recorded against “${loanTitle(l)}”. ${inr(left(l))} left on this loan.`];
       return `<button class="pc-row nrow ${x.read ? '' : 'unread'}" data-a="opennotif" data-id="${x.id}">${av(l.pid, 34)}<span class="who"><span class="nm"><b style="white-space:normal">${esc(t)}</b><time>${fSlash(x.at)}</time></span><span class="sub" style="white-space:normal">${esc(s)}</span></span></button>`;
     };
@@ -1388,12 +1549,16 @@ function bankSheet(o) {
   // o: {pid, amount, intent, loanId, note, onDone}
   const pr = person(o.pid), kind = o.intent === 'lend' ? 'Lend' : o.intent === 'repay' ? 'Repayment' : 'Payment';
   let busy = false;
-  openSheet(`<div style="display:flex;align-items:center;gap:12px;padding:4px 20px 0">${av(o.pid, 40)}<div style="flex:1;min-width:0"><div class="note" style="font-size:12.6px">${kind} to</div><div style="font-size:16px;font-weight:600">${esc(pr.name)}</div><div class="note" style="font-size:12.6px">${esc(pr.upi)}</div></div><b style="font-size:22px">${inr(o.amount)}</b></div>
-    <div style="display:flex;align-items:center;gap:12px;margin:16px 20px 0;padding:12px;border-radius:10px;box-shadow:inset 0 0 0 1px #EEE"><span class="av" style="width:32px;height:32px;background:#EEF3FB;color:#2A5DB0">${I('bank', 17, 2)}</span><div style="flex:1"><div style="font-size:14.4px;font-weight:600">${BANK}</div><div class="note">Savings account</div></div>${I('check', 18, 2.4, 'style="color:var(--green)"')}</div>
+  const l = o.intent === 'repay' ? loan(o.loanId) : null;
+  const loanBox = l ? `<div class="prev" style="margin-top:14px"><div><span>Loan</span><b>${esc(loanTitle(l))} · ${fDs(l.at)}</b></div><div><span>Outstanding</span><b>${inr(left(l))}</b></div><div><span>Repayment</span><b>− ${inr(o.amount)}</b></div><div class="tot"><span>Balance after repayment</span><b class="${left(l) === o.amount ? 'g' : ''}">${left(l) === o.amount ? 'Settled ✓' : inr(left(l) - o.amount)}</b></div></div>` : '';
+  openSheet(`<div style="display:flex;align-items:center;gap:12px;padding:4px 20px 0">${av(o.pid, 40)}<div style="flex:1;min-width:0"><div class="note" style="font-size:12.6px">${kind} to</div><div style="font-size:16px;font-weight:600">${esc(pr.name)}</div><div class="note" style="font-size:12.6px">${esc(pr.upi)}</div></div><b style="font-size:22px">${inr(o.amount)}</b></div>${loanBox}
+    <div style="display:flex;align-items:center;gap:12px;margin:${l ? 12 : 16}px 20px 0;padding:12px;border-radius:10px;box-shadow:inset 0 0 0 1px #EEE"><span class="av" style="width:32px;height:32px;background:#EEF3FB;color:#2A5DB0">${I('bank', 17, 2)}</span><div style="flex:1"><div style="font-size:14.4px;font-weight:600">${BANK}</div><div class="note">Savings account</div></div>${I('check', 18, 2.4, 'style="color:var(--green)"')}</div>
     <p class="p" style="font-size:12.4px">Prototype: no money moves and no PIN is asked.</p>
     <div class="sb"><button class="btn" data-s="y">${o.intent === 'lend' ? 'Lend' : o.intent === 'repay' ? 'Repay' : 'Pay'} ${inr(o.amount)}</button></div>`, {
     y: b => {
-      if (busy) return; busy = true; b.disabled = true; b.classList.add('soft'); // one tap = one attempt
+      if (busy) return;
+      if (o.intent === 'repay') { const cur = loan(o.loanId); if (!cur || left(cur) < o.amount) { closeSheet(); const p = top().p; p.err = !cur ? 'This loan is no longer available' : !left(cur) ? 'This loan is already settled' : `This loan now has ${inr(left(cur))} outstanding. Check the amount.`; refresh(); return; } }
+      busy = true; b.disabled = true; b.classList.add('soft'); // one tap = one attempt
       const outcome = S.next; S.next = 'success';
       const t = { id: nid('t'), ref: mkRef(nowAt()), pid: o.pid, dir: 'out', amount: o.amount, at: `${TODAY}T${String(Math.floor(clock / 60)).padStart(2, '0')}:${String(clock % 60).padStart(2, '0')}`, intent: o.intent, loanId: o.loanId || null, note: o.note || '', status: 'processing', synced: false, outcome, reqId: o.reqId || null };
       S.txns.push(t); save(); closeSheet();
@@ -1424,13 +1589,13 @@ const A = {
   picked: b => { const mode = top().p.mode; if (mode === 'lend') replace('amount', { mode: 'lend', pid: b.dataset.id }); else replace('chat', { id: b.dataset.id }); },
   lendto: b => push('amount', { mode: 'lend', pid: b.dataset.id }),
   amtgo: () => {
-    const p = top().p, a = parseAmt(p.d.amt), lend = p.mode === 'lend';
-    if (!a) { p.err = 'Enter an amount'; refresh(); return; }
-    if (lend && a > 100000) return toast('You can lend up to ₹1,00,000 at a time');
-    if (!lend) { const l = loan(p.loanId); if (a > left(l)) return toast(`Can't be more than the ${inr(left(l))} left`); }
-    bankSheet({ pid: p.pid, amount: a, intent: lend ? 'lend' : 'repay', loanId: p.loanId, note: p.d.note.trim() });
+    const p = top().p, lend = p.mode === 'lend', l = lend ? null : loan(p.loanId);
+    const c = amtCheck(p.d.raw ?? p.d.amt, p.mode, l);
+    if (!p.d.raw && !p.d.amt) { p.err = lend ? 'Enter the amount to lend' : 'Enter the repayment amount'; refresh(); return; }
+    if (c.err) { p.err = c.err; refresh(); return; }
+    bankSheet({ pid: p.pid, amount: c.a, intent: lend ? 'lend' : 'repay', loanId: p.loanId, note: p.d.note.trim() });
   },
-  fullamt: () => { const p = top().p; p.d.amt = String(left(loan(p.loanId))); p.err = ''; refresh(); },
+  fullamt: () => { const p = top().p; p.d.amt = String(left(loan(p.loanId))); p.d.raw = null; p.err = ''; refresh(); },
   flowdone: () => popWhile(FLOW),
   retry: b => { const t = S.txns.find(x => x.id === b.dataset.id); replace('amount', { mode: t.intent === 'repay' ? 'repay' : 'lend', pid: t.pid, loanId: t.loanId, amt: t.amount, d: { amt: String(t.amount), note: t.note } }); },
   checkstatus: b => {
@@ -1463,11 +1628,12 @@ const A = {
   chooseloan: b => {
     const pid = b.dataset.pid, side = b.dataset.side, next = b.dataset.next, ls = openLoans(pid, side), n = first(pid);
     const cur = top().p.id || top().p.loanId;
-    openSheet(`<h3>Which loan is this for?</h3><p class="p">${side === 'lent' ? `${esc(n)} has` : 'You have'} ${ls.length} open loans. A repayment applies to one loan, so pick the one it's for. Oldest is first.</p>
-      <div class="menu" style="margin-top:8px">${ls.map(l => `<button data-s="pick" data-id="${l.id}"><i style="background:${l.id === cur ? 'var(--purple-tint)' : '#F4F4F4'};color:var(--purple-ink)">${l.id === cur ? I('check', 16, 2.4) : I('book', 15, 2)}</i><span style="flex:1">${esc(loanTitle(l))} · ${fDs(l.at)}<small>${inr(l.amount)} ${side === 'lent' ? 'lent' : 'borrowed'}${repaid(l) ? ` · ${inr(repaid(l))} repaid` : ''}</small></span><b class="${side === 'lent' ? 'g' : 'rd'}" style="font-size:14.6px">${inr(left(l))} left</b></button>`).join('')}</div>`, {
+    if (!ls.length) { closeSheet(); return toast(`No open loans with ${n}`); }
+    openSheet(`<h3>Which loan is this for?</h3><p class="p">${side === 'lent' ? `${esc(n)} has` : 'You have'} ${ls.length} open loans. Choose the one this repayment is for. Only that loan will be updated.</p>
+      <div class="menu" style="margin-top:8px">${ls.slice().reverse().map(l => `<button data-s="pick" data-id="${l.id}" aria-pressed="${l.id === cur}"><i style="background:${l.id === cur ? 'var(--purple-tint)' : '#F4F4F4'};color:var(--purple-ink)">${l.id === cur ? I('check', 16, 2.4) : I('book', 15, 2)}</i><span style="flex:1">${esc(loanTitle(l))} · ${fDs(l.at)}<small>${inr(l.amount)} ${side === 'lent' ? 'lent' : 'borrowed'} · ${inr(repaid(l))} repaid</small></span><b class="${side === 'lent' ? 'g' : 'rd'}" style="font-size:14.6px;text-align:right">${inr(left(l))}<small style="display:block;font-size:11.4px;font-weight:400;color:var(--ink-3)">outstanding</small></b></button>`).join('')}</div>`, {
       pick: x => {
         closeSheet(); const id = x.dataset.id;
-        if (top().name === 'amount' || top().name === 'record') { if (next === 'repay') { const p = top().p; p.loanId = id; p.d.amt = ''; p.err = ''; } else { const p = top().p; p.id = id; p.f.amt = ''; p.err = {}; } refresh(); return; }
+        if (top().name === 'amount' || top().name === 'record') { if (next === 'repay') { const p = top().p; p.loanId = id; p.d.amt = ''; p.d.raw = null; p.err = ''; } else { const p = top().p; p.id = id; p.f.amt = ''; p.err = {}; } refresh(); return; }
         if (next === 'repay') A.repayloan({ dataset: { id } }); else push('record', { id });
       },
     });
@@ -1483,9 +1649,18 @@ const A = {
     if (a > lf) return toast(`Can't be more than the ${inr(lf)} left`);
     if (f.date > TODAY) { p.err = { date: "Date can't be in the future" }; refresh(); return; }
     if (f.date < l.at.slice(0, 10)) { p.err = { date: `Can't be before the loan date (${fD(l.at)})` }; refresh(); return; }
-    S.repays.push({ id: nid('rp'), loanId: l.id, amount: a, at: `${f.date}T${f.date === TODAY ? String(Math.floor(clock / 60)).padStart(2, '0') + ':' + String(clock % 60).padStart(2, '0') : '12:00'}`, method: f.method, by: 'you', note: f.note.trim() });
-    save(); pop();
-    toast(left(l) ? `${inr(a)} recorded. ${inr(left(l))} left · ${first(l.pid)} has been notified` : `Loan settled. ${first(l.pid)} has been notified`);
+    const n = first(l.pid);
+    openSheet(`<h3>Record ${inr(a)} as received?</h3><p class="p">This updates the loan record only. <b>No money is sent or requested.</b> ${esc(n)} will be notified that you recorded it.</p>
+      <div class="prev" style="margin-top:14px"><div><span>Loan</span><b>${esc(loanTitle(l))} · ${fDs(l.at)}</b></div><div><span>Outstanding</span><b>${inr(lf)}</b></div><div><span>Received (${METHOD[f.method]})</span><b>− ${inr(a)}</b></div><div class="tot"><span>Outstanding after recording</span><b class="${a === lf ? 'g' : ''}">${a === lf ? 'Settled ✓' : inr(lf - a)}</b></div></div>
+      <div class="sb"><button class="btn ghost" data-s="n">Edit</button><button class="btn" data-s="y">Record</button></div>`, {
+      n: () => closeSheet(),
+      y: () => {
+        if (left(l) < a) { closeSheet(); return toast(`This loan now has ${inr(left(l))} outstanding`); }
+        S.repays.push({ id: nid('rp'), loanId: l.id, amount: a, at: `${f.date}T${f.date === TODAY ? String(Math.floor(clock / 60)).padStart(2, '0') + ':' + String(clock % 60).padStart(2, '0') : '12:00'}`, method: f.method, by: 'you', note: f.note.trim() });
+        save(); closeSheet(); pop();
+        toast(left(l) ? `${inr(a)} recorded. ${inr(left(l))} outstanding · ${n} has been notified` : `Loan settled. ${n} has been notified`);
+      },
+    });
   },
   remind: b => {
     const pid = b.dataset.id, n = first(pid), out = pBal(pid, 'lent').out;
@@ -1495,7 +1670,7 @@ const A = {
       <p class="p" style="font-size:12.6px">${esc(n)} gets one notification that opens the loan. You can send one reminder a day.</p>
       <div class="sb"><button class="btn ghost" data-s="n">Cancel</button><button class="btn" data-s="y">Send</button></div>`, {
       n: () => closeSheet(),
-      y: () => { S.reminders.push({ pid, amount: out, at: nowAt() }); save(); closeSheet(); refresh(); toast(`Reminder sent to ${n}`); },
+      y: () => { S.reminders.push({ pid, amount: out, at: nowAt(), loanIds: openLoans(pid, 'lent').map(l => l.id) }); save(); closeSheet(); refresh(); toast(`Reminder sent to ${n}`); },
     });
   },
   opennotif: b => {
@@ -1587,7 +1762,7 @@ function fit() {
 addEventListener('resize', fit); fit();
 if (start) start[3](); else resetTo([['home']]);
 window.__ppBack = () => { if (device.classList.contains('sheet-on')) { closeSheet(); return true; } if (stack.length > 1 || top().name !== 'home') { A.back(); return true; } return false; };
-window.__pp = { S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
+window.__pp = { go: list => resetTo(list), S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
 })();
 </script>
 </body>

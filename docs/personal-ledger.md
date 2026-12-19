@@ -60,9 +60,9 @@ The Split Expense Summary, including its People tab, is unchanged.
    - *Failed:* "Payment Failed. No loan was recorded." Retry starts a new attempt.
 3. **Borrower is notified.** The alert reads "Meera Nair lent you ₹1,500. Recorded as borrowed money in your Personal Ledger. Repay anytime, in parts or in full." It opens the loan, with a one-time explainer of what Lend means.
 4. **View borrowed money.** Borrowed tab → person → loans → loan history.
-5. **Repay (borrower).** From a loan, choose Repay (or from the person, picking the loan if there's more than one). Enter the amount, partial or *Full amount*, which can't exceed what's left. Then pay and see the result. A successful repayment updates the loan for both people.
-6. **Record an external repayment (lender).** Loan → *Record repayment* → amount, method (Cash / Other UPI app / Bank transfer), date, note → Save. The loan updates, the entry is marked "Recorded by you · Cash", and the borrower is notified. No extra confirmation step.
-7. **Remind.** Person or loan → *Send reminder* → preview of the message with the outstanding amount → Send. The borrower gets one notification that opens the loan. You can send one reminder per person per day; after that the button says "Reminded today".
+5. **Repay (borrower).** From a loan, choose Repay (or from the person, picking the loan if there's more than one). The repay screen shows the loan, Borrowed − Repaid = Outstanding, the amount (or *Full amount*), and the balance after repayment as you type. Empty, zero, negative, non-numeric and too-large amounts get inline messages. The confirmation names the loan, the account and the balance after. A successful repayment updates only that loan, for both people.
+6. **Record an external repayment (lender).** Loan → *Record repayment* → amount, method (Cash / Other UPI app / Bank transfer), date, note → a confirmation showing the loan, outstanding, amount received and outstanding after, with "No money is sent or requested". It updates the loan record only (no payment transaction), is marked "Recorded by you · Cash", and the borrower is notified.
+7. **Remind.** Person or loan → *Send reminder* → preview of the message with the outstanding amount → Send. The borrower gets one notification that opens their loans and shows the current balance, never a stale one. In chat, the reminder card shows the current status ("Now ₹X outstanding" or "Repaid since") and links to the loan. A reminder never starts a payment. One reminder per person per day.
 8. **History.** Each loan shows its original amount and date, then every repayment in order with the running balance and its source (PhonePe-confirmed, recorded by you, or recorded by the lender). History and chat label every transaction as Pay, Lend or Repayment.
 
 ## 4. Edge cases and decisions
@@ -74,7 +74,7 @@ The Split Expense Summary, including its People tab, is unchanged.
 | Payment fails | No record is created. Retry makes a new attempt with a new reference. |
 | Double tap / repeated confirmation | The pay button locks on first tap. Records are keyed by transaction reference, so replaying a confirmation creates nothing new. |
 | Repayment larger than what's left | Blocked inline ("Can't be more than the ₹500 left on this loan"). |
-| Several open loans with one person | The user picks the loan (oldest first, each showing what's left). Nothing is applied silently. A repayment pays one loan; to clear two, repay each. |
+| Several open loans with one person | There is no oldest-first rule. The user explicitly picks the loan; each option shows its description, original amount, amount repaid and outstanding. The chosen loan is carried into the repay screen and the confirmation, and only that loan is updated. With one open loan the picker is skipped. If the loan is settled or changes before payment, the user is asked to check the amount or pick again. |
 | Both directions with one person | Two separate balances in two tabs, each linking to the other. Never netted. |
 | Cash repayment | Recorded by the lender against one loan and labelled as recorded, not PhonePe-confirmed. The borrower is notified and can message the lender if it's wrong. |
 | Borrower doesn't understand Lend | Notification copy explains it, plus a one-time explainer on first open. |
