@@ -65,7 +65,14 @@ The Split Expense Summary, including its People tab, is unchanged.
 7. **Remind.** Person or loan → *Send reminder* → preview of the message with the outstanding amount → Send. The borrower gets one notification that opens their loans and shows the current balance, never a stale one. In chat, the reminder card shows the current status ("Now ₹X outstanding" or "Repaid since") and links to the loan. A reminder never starts a payment. One reminder per person per day.
 8. **History.** Each loan shows its original amount and date, then every repayment in order with the running balance and its source (PhonePe-confirmed, recorded by you, or recorded by the lender). History and chat label every transaction as Pay, Lend or Repayment.
 
-## 4. Edge cases and decisions
+## 4. Wording and long lists
+
+- Inside Personal Ledger, balances read **To receive** (money you lent) and **To pay** (money you borrowed). The tabs stay **Lent** and **Borrowed**. Split Expenses keeps PhonePe's own "You get back" and "You need to pay".
+- The summary shows the two totals side by side in equal columns, never netted.
+- Each tab has a search box (name, or 3+ digits of a phone number) and a sort (Recent, Highest amount). Rows are compact contact rows: name first, open loans and last activity below, the amount on the right. Settled people sit in a collapsed "Settled" card, expanded by tapping View, and appear in search results.
+- A payment that was still processing when the app closed comes back as pending. It is never shown as paid.
+
+## 5. Edge cases and decisions
 
 | Case | Behaviour |
 |---|---|

@@ -665,6 +665,26 @@ svg{display:block;flex:none}
 .x-prow .nm2 span{display:block;font-size:14.9px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .x-prow .nm2 small{display:block;font-size:12.4px;line-height:16px;color:#8A8A8A;margin-top:1px}
 .x-ch + .x-prow::before{display:none}
+
+/* ───────── Personal Ledger summary, tools and compact rows ───────── */
+.lsum{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;height:59px;background:#fff;border-top:1px solid #EEE;border-bottom:1px solid #E4E4E4;flex:none}
+.lsum button{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.lsum button span{font-size:12.8px;color:#666;line-height:17px}
+.lsum button b{font-size:16px;font-weight:600;line-height:21px;color:#1F1F1F}
+.lsum .vr{height:30px;background:#E6E6E6}
+.x-tools{display:flex;align-items:center;gap:8px;margin:8px 7px 0}
+.x-search{flex:1;height:40px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px #E6E6E6;display:flex;align-items:center;gap:10px;padding:0 14px;color:#555}
+.x-search input{flex:1;height:100%;font-size:14px}
+.x-search input::placeholder{color:#9C99A3}
+.x-tools .x-dd{height:40px;border-radius:20px;background:#fff;font-size:13.4px;padding:0 12px!important}
+.x-sum{font-size:12.6px;color:#8A8A8A}
+.x-lrow{display:flex;align-items:center;gap:14px;width:100%;height:60px;padding:0 16px 0 13px;text-align:left;position:relative}
+.x-lrow + .x-lrow::before{content:"";position:absolute;left:61px;right:0;top:0;height:1px;background:#EFEFEF}
+.x-lrow:active{background:#FAFAFA}
+.x-lrow .who{flex:1;min-width:0}
+.x-lrow .nm{display:block;font-size:14.9px;line-height:19px;color:#1F1F1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-lrow .sub{display:block;font-size:12.4px;line-height:16px;color:#8A8A8A;margin-top:2px}
+.x-lrow .amt{flex:none;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -745,6 +765,12 @@ const PEOPLE = {
   sneha:   { name:'Sneha Iyer',    phone:'95130 66204', upi:'snehaiyer@okhdfcbank', color:'#2E7D32' },
   vikram:  { name:'Vikram Rao',    phone:'98451 77310', upi:'vikramrao@ybl',        color:'#546E7A' },
   anjali:  { name:'Anjali Desai',  phone:'90190 22871', upi:'anjalid@okaxis',       color:'#AD1457' },
+  rohit:   { name:'Rohit Malhotra', phone:'98100 44562', upi:'rohitm@okaxis',        color:'#3949AB' },
+  neha:    { name:'Neha Kulkarni', phone:'97690 21458', upi:'nehak@ybl',             color:'#D81B60' },
+  aditya:  { name:'Aditya Joshi',  phone:'99201 66734', upi:'adityaj@okicici',       color:'#00838F' },
+  kavya:   { name:'Kavya Reddy',   phone:'90000 58123', upi:'kavyareddy@ybl',        color:'#8E24AA' },
+  suresh:  { name:'Suresh Pillai', phone:'94470 31209', upi:'sureshp@oksbi',         color:'#6D4C41' },
+  pooja:   { name:'Pooja Agarwal', phone:'98300 77415', upi:'poojaa@okhdfcbank',     color:'#E64A19' },
   unkillll:{ name:'Unkillll😜',    phone:'90036 11823', upi:'unkillll@ybl',         color:'#8A8A8A', photo:'assets/img/avatar-unkillll.svg' },
 };
 const BANK = 'HDFC Bank ••4521';
@@ -753,7 +779,7 @@ const mkRef = at => 'T' + at.replace(/\D/g, '').slice(2, 12) + String(4100 + (++
 
 function seed(empty) {
   refN = 0;
-  const S = { v: 3, fit1: true, fit2: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
+  const S = { v: 3, fit1: true, fit2: true, fit3: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
     split: { ds: { dharani: -2, unkillll: 3 }, ge: { dharani: 5 } } };
   const tx = (pid, dir, amount, at, intent, extra = {}) => { const t = { id: 't' + (++S.seq), ref: mkRef(at), pid, dir, amount, at, intent, status: 'success', synced: true, note: '', ...extra }; S.txns.push(t); return t; };
   // Regular payments (Pay) — never loans
@@ -783,6 +809,13 @@ function seed(empty) {
   loan('b2', 'priya', 'borrowed', 1000, '2026-10-28T21:15', 'Flight to Kochi');
   loan('b3', 'karthik', 'borrowed', 500, '2026-12-01T14:20', 'Lunch & cab');
   loan('b4', 'divya', 'borrowed', 300, '2026-09-14T08:40', 'Auto fare');
+  loan('l5', 'anjali', 'lent', 1200, '2026-11-24T19:30', 'Birthday gift share');
+  loan('l6', 'rohit', 'lent', 3000, '2026-12-03T11:15', 'Bike EMI');
+  loan('l7', 'neha', 'lent', 650, '2026-10-19T13:05', 'Lunch');
+  loan('l8', 'aditya', 'lent', 2500, '2026-11-11T21:40', 'Goa hotel');
+  loan('l9', 'suresh', 'lent', 800, '2026-07-28T10:20', 'Books');
+  loan('b5', 'kavya', 'borrowed', 1500, '2026-12-09T18:25', 'Concert tickets');
+  loan('b6', 'pooja', 'borrowed', 400, '2026-11-02T08:55', 'Cab');
   rep('l1', 500, '2026-11-20T09:12', 'phonepe', 'phonepe');
   rep('l3', 500, '2026-10-02T10:00', 'phonepe', 'phonepe');
   rep('l3', 1000, '2026-11-08T18:30', 'cash', 'you');
@@ -790,6 +823,11 @@ function seed(empty) {
   rep('b1', 500, '2026-11-15T20:30', 'phonepe', 'phonepe');
   rep('b1', 500, '2026-12-05T12:00', 'cash', 'them');
   rep('b4', 300, '2026-09-20T09:00', 'upi', 'them');
+  rep('l5', 400, '2026-12-12T20:10', 'phonepe', 'phonepe');
+  rep('l7', 650, '2026-10-30T09:30', 'cash', 'you');
+  rep('l8', 1000, '2026-12-15T17:45', 'phonepe', 'phonepe');
+  rep('l9', 800, '2026-08-20T12:00', 'upi', 'you');
+  rep('b6', 400, '2026-11-20T19:05', 'phonepe', 'phonepe');
   // A Lend that is still waiting for the bank, and one that failed: neither is a loan.
   tx('sneha', 'out', 600, '2026-12-17T09:58', 'lend', { status: 'pending', synced: false, note: 'Phone repair' });
   tx('vikram', 'out', 400, '2026-12-16T19:20', 'lend', { status: 'failed', synced: false, note: 'Cab' });
@@ -799,8 +837,9 @@ function seed(empty) {
 const KEY = 'pp-lend-v3';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
-if (!S || S.v !== 3 || !S.fit2) { S = seed(false); }
+if (!S || S.v !== 3 || !S.fit3) { S = seed(false); }
 refN = 500 + S.txns.length;
+S.txns.forEach(t => { if (t.status === 'processing') { t.status = 'pending'; t.interrupted = true; } });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const person = id => PEOPLE[id] || { name: 'Unknown', phone: '', upi: '', color: '#888' };
@@ -921,9 +960,9 @@ const RECEIPT = kind => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">
 const avGrey = (pid, s = 34) => `<span class="av" style="width:${s}px;height:${s}px;background:#9E9E9E;font-size:${Math.round(s * .42)}px">${esc([...person(pid).name][0].toUpperCase())}</span>`;
 const gav = s => `<span class="av g" style="width:${s}px;height:${s}px">${GROUP_SVG(Math.round(s * .9))}</span>`;
 const merchAv = (name, s = 34) => `<span class="av" style="width:${s}px;height:${s}px;background:#F2F2F2;color:#666">${I(name === 'BESCOM Electricity' ? 'bulb' : 'wallet', 17, 2)}</span>`;
-const hd = (title, right = '', cls = 'line') => `<div class="hd ${cls}"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><h1>${title}</h1>${right}</div>`;
+const hd = (title, right = '', cls = 'line') => `<div class="hd ${cls}"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 1.8)}</button><h1>${title}</h1>${right}</div>`;
 const hd2 = (title, sub) => `<div class="hd line"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button><div style="flex:1;text-align:center;margin-right:36px"><div style="font-size:16px;line-height:20px">${title}</div><div style="font-size:13px;color:var(--ink-2)">${sub}</div></div></div>`;
-const helpBtn = `<button class="ib" data-a="help" aria-label="Help">${I('help', 23, 1.7)}</button>`;
+const helpBtn = `<button class="ib" data-a="help" aria-label="Help">${I('help', 20, 1.6)}</button>`;
 const masked = ph => `+91 ••••• •${ph.replace(/\D/g, '').slice(-4)}`;
 const unread = () => S.notifs.filter(n => !n.read).length;
 function navbar(active) {
@@ -990,7 +1029,7 @@ SCR.send = {
       <span class="tx"><b>Split summary</b>${st ? `<span>${st > 0 ? 'You get back' : 'You need to pay'}</span>` : ''}</span>
       <span class="amt ${st > 0 ? 'g' : st < 0 ? 'r' : 'z'}">${st ? inr(Math.abs(st)) : 'All settled!🎉'}</span><span class="chev">${I('right', 20, 1.6)}</span></button>
     <button class="ssum" data-a="go" data-s="ledger" data-tab="lent">${RECEIPT('ledger')}
-      <span class="tx"><b>Personal Ledger</b><span>${L || B ? `Lent <em class="g">${inr(L)}</em> · Borrowed <em class="rd">${inr(B)}</em>` : 'Lend money, track repayments'}</span></span>
+      <span class="tx"><b>Personal Ledger</b><span>${L || B ? `To receive <em class="g">${inr(L)}</em> · To pay <em class="rd">${inr(B)}</em>` : 'Lend money, track repayments'}</span></span>
       ${S.loans.length ? '' : '<span class="amt z" style="background:#F1E6FD;color:var(--purple-ink)">New</span>'}<span class="chev">${I('right', 20, 1.6)}</span></button>
     </div>
     <div class="sec-t">Payments &amp; Chat</div>
@@ -1067,7 +1106,7 @@ SCR.chat = {
   <div class="chat-hd"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button>${av(p.id, 28, 13)}
     <div class="who"><div class="nm">${esc(pr.name)}</div><div class="ph2">${masked(pr.phone)}</div></div>
     <button class="ib" data-a="toast" data-m="Reminders for bills aren't part of this prototype">${I('alarm', 22, 1.7)}</button>${helpBtn}</div>
-  ${lOut || bOut ? `<button class="lstrip" data-a="go" data-s="lperson" data-id="${p.id}" data-side="${lOut ? 'lent' : 'borrowed'}">${I('book', 14, 2)}<span>${lOut ? `<span class="g">${esc(first(p.id))} owes you ${inr(lOut)}</span>` : ''}${lOut && bOut ? ' · ' : ''}${bOut ? `<span class="rd">You owe ${inr(bOut)}</span>` : ''}</span><b>View</b></button>` : ''}
+  ${lOut || bOut ? `<button class="lstrip" data-a="go" data-s="lperson" data-id="${p.id}" data-side="${lOut ? 'lent' : 'borrowed'}">${I('book', 14, 2)}<span>${lOut ? `To receive <span class="g">${inr(lOut)}</span>` : ''}${lOut && bOut ? ' · ' : ''}${bOut ? `To pay <span class="rd">${inr(bOut)}</span>` : ''}</span><b>View</b></button>` : ''}
   <div class="body" id="chatBody"><div class="chat"><div class="enc">Your messages are secured with 256-bit encryption</div>${body}</div></div>
   ${!S.seenLendTip ? `<div class="tip">${I('hand', 15, 2)}<span><b>New:</b> type an amount and choose <b>Lend</b> to track it until it's repaid.</span><button data-a="tipx" aria-label="Dismiss">${I('x', 14, 2.4)}</button></div>` : ''}
   <div class="cbar" id="cbar"><input id="cin" data-f="cin" placeholder="Enter amount or chat" inputmode="text" aria-label="Enter amount or chat" autocomplete="off">
@@ -1187,7 +1226,7 @@ SCR.result = {
     let lc = '';
     if (t.status === 'success' && t.intent !== 'pay') {
       if (!t.synced) lc = `<div class="lcard done"><span class="spin sm"></span><div class="h" style="flex:1"><span>${t.intent === 'repay' ? 'Updating your loan record…' : 'Updating your Personal Ledger…'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">Your payment is complete, so there's no need to pay again. ${t.intent === 'repay' && loan(t.loanId) ? `“${esc(loanTitle(loan(t.loanId)))}” will update` : 'It will be added'} using reference ${t.ref}.</small></span></div></div>`;
-      else { const l = loan(t.loanId); lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.intent === 'lend' ? 'Added to Personal Ledger' : 'Loan updated'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.intent === 'lend' ? `${esc(n)} owes you ${inr(pBal(t.pid, 'lent').out)} in total` : `${esc(loanTitle(l))} · ${left(l) ? `${inr(left(l))} outstanding of ${inr(l.amount)}` : `fully repaid ${inr(l.amount)}`}`}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View loan</button></div>`; }
+      else { const l = loan(t.loanId); lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.intent === 'lend' ? 'Added to Personal Ledger' : 'Loan updated'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.intent === 'lend' ? `${inr(pBal(t.pid, 'lent').out)} to receive from ${esc(n)} in total` : `${esc(loanTitle(l))} · ${left(l) ? `${inr(left(l))} outstanding of ${inr(l.amount)}` : `fully repaid ${inr(l.amount)}`}`}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View loan</button></div>`; }
     }
     if (t.status === 'pending') lc = `<div class="lcard"><div class="h"><i style="background:#FFF4E0;color:#B26A00">${I('clock', 16, 2)}</i>Waiting for your bank</div><p>${t.intent === 'pay' ? 'We’ll update you once your bank confirms.' : `This won't show as ${t.intent === 'lend' ? 'money lent' : 'a repayment'} until your bank confirms it. Most payments confirm within a few minutes.`}</p></div>`;
     if (t.status === 'failed') lc = `<div class="lcard"><div class="h"><i style="background:var(--red-bg);color:var(--red)">${I('alert', 16, 2)}</i>No money was debited</div><p>If any amount was debited, it'll be refunded within 3–5 working days.${t.intent !== 'pay' ? ` ${t.intent === 'lend' ? 'No loan was recorded.' : 'Your loan balance is unchanged.'}` : ''}</p></div>`;
@@ -1340,29 +1379,44 @@ SCR.settle = {
 SCR.splitframe = { html: () => `<iframe class="frame" src="split.html?font=${root.dataset.font}" title="Split expense"></iframe>` };
 
 // ═════════════ Personal Ledger ═════════════
+// Wording inside Personal Ledger: "To receive" (money lent to others) and "To pay" (money you borrowed).
+const SIDE = { lent: { tab: 'Lent', due: 'To receive', cls: 'g' }, borrowed: { tab: 'Borrowed', due: 'To pay', cls: 'rd' } };
 SCR.ledger = {
   grey: true,
   enter: () => { const n = syncLedger(); if (n) setTimeout(() => toast(`Synced ${n} payment${n > 1 ? 's' : ''} to your ledger`), 350); },
   html: p => {
-    const tab = p.tab || 'lent', L = sideTotal('lent'), B = sideTotal('borrowed');
-    const rows = sidePeople(tab).map(id => ({ id, b: pBal(id, tab), last: loansOf(id, tab).map(l => l.at).sort().pop() }));
-    const active = rows.filter(r => r.b.out > 0).sort((a, b) => b.b.out - a.b.out), done = rows.filter(r => !r.b.out);
-    const pend = tab === 'lent' ? pendingLends() : [];
-    const row = (r, i, settled) => `<button class="x-prow ${i ? 'sep' : ''}" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}<span class="nm2"><span>${esc(person(r.id).name)}</span><small>${r.b.n} loan${r.b.n > 1 ? 's' : ''}${settled ? ` · last ${fDs(r.last)}` : r.b.open > 1 ? ` · ${r.b.open} open` : ''}</small></span>
-      ${settled ? '<span class="pill">Settled</span>' : `<span class="x-ra p"><small class="${tab === 'lent' ? 'g' : 'rd'}">${tab === 'lent' ? 'You get back' : 'You need to pay'}</small><b class="${tab === 'lent' ? 'g' : 'rd'}">${inr(r.b.out)}</b></span>`}<span class="x-chev">${I('right', 16, 1.5)}</span></button>`;
+    const tab = p.tab || 'lent', L = sideTotal('lent'), B = sideTotal('borrowed'), sd = SIDE[tab];
+    const q = (p.q || '').trim().toLowerCase(), qd = q.replace(/\D/g, ''), sort = p.sort || 'recent';
+    const all = sidePeople(tab).map(id => ({ id, b: pBal(id, tab), last: [...loansOf(id, tab).map(l => l.at), ...loansOf(id, tab).flatMap(l => repsOf(l.id).map(r => r.at))].sort().pop() }));
+    const match = r => !q || person(r.id).name.toLowerCase().includes(q) || (qd.length >= 3 && person(r.id).phone.replace(/\D/g, '').includes(qd));
+    const rows = all.filter(match);
+    const order = (a, b) => sort === 'amount' ? b.b.out - a.b.out || b.last.localeCompare(a.last) : b.last.localeCompare(a.last);
+    const active = rows.filter(r => r.b.out > 0).sort(order), done = rows.filter(r => !r.b.out).sort((a, b) => b.last.localeCompare(a.last));
+    const pend = tab === 'lent' && !q ? pendingLends() : [];
+    const showDone = q ? true : p.showDone;
+    const row = (r, settled) => `<button class="x-lrow" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}
+      <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${settled ? `Settled · ${fDs(r.last)}` : `${r.b.open} open loan${r.b.open > 1 ? 's' : ''} · ${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}`}</span></span>
+      ${settled ? '' : `<span class="amt ${sd.cls}">${inr(r.b.out)}</span>`}</button>`;
     let body = '';
-    if (pend.length) body += `<div class="x-card"><div class="x-ch"><b>Awaiting bank confirmation</b></div>${pend.map(t => `<div class="x-prow">${av(t.pid, 34)}<span class="nm2"><span>${inr(t.amount)} to ${esc(first(t.pid))}</span><small>Not counted until it succeeds</small></span><button class="x-paynow" style="width:auto;padding:0 10px" data-a="checkstatus" data-id="${t.id}">Check status</button></div>`).join('')}</div>`;
-    if (active.length) body += `<div class="x-card">${active.map((r, i) => row(r, i)).join('')}</div>`;
-    if (done.length) body += `<div class="x-card"><div class="x-ch"><b>${done.length} Settled</b><button class="link" data-a="lhide">${p.hide ? 'View' : 'Hide'}</button></div>${p.hide ? '' : done.map((r, i) => row(r, i, true)).join('')}</div>`;
-    if (!rows.length && !pend.length) body = `<div class="card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 32, 1.8)}</div>
+    if (pend.length) body += `<div class="x-card"><div class="x-ch"><b>Awaiting bank confirmation</b></div>${pend.map(t => `<div class="x-lrow">${av(t.pid, 34)}<span class="who"><span class="nm">${inr(t.amount)} to ${esc(first(t.pid))}</span><span class="sub">Not counted until it succeeds</span></span><button class="x-paynow" style="width:auto;padding:0 10px" data-a="checkstatus" data-id="${t.id}">Check status</button></div>`).join('')}</div>`;
+    if (!all.length && !pend.length) body = `<div class="x-card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 30, 1.8)}</div>
       <b>${tab === 'lent' ? 'No money lent yet' : 'Nothing borrowed'}</b>
-      <p>${tab === 'lent' ? 'When you lend with <b>Lend</b>, the person and amount are tracked here until it’s repaid. Regular payments are never added.' : 'When someone lends you money on PhonePe, it shows up here with what’s left to repay.'}</p></div></div>`;
+      <p>${tab === 'lent' ? 'When you lend with <b>Lend</b>, the person and amount are tracked here until it’s repaid. Regular payments are never added.' : 'When someone lends you money on PhonePe, it shows up here with what’s left to pay.'}</p></div></div>`;
+    else if (q && !rows.length) body += `<div class="x-card"><div class="empty" style="padding:26px 24px"><p>No one in ${sd.tab} matches “${esc(p.q.trim())}”.</p><button class="link" style="margin-top:8px;font-size:14px" data-a="lclear">Clear search</button></div></div>`;
+    else {
+      if (active.length) body += `<div class="x-card"><div class="x-ch"><b>${sd.due}</b><span class="x-sum">${active.length} ${active.length === 1 ? 'person' : 'people'}</span></div>${active.map(r => row(r)).join('')}</div>`;
+      else if (!q) body += `<div class="x-card"><div class="empty" style="padding:22px 24px"><p>Nothing ${tab === 'lent' ? 'to receive' : 'to pay'} right now.</p></div></div>`;
+      if (done.length) body += `<div class="x-card"><div class="x-ch"><b>${done.length} Settled</b><button class="link" data-a="lsettled">${showDone ? 'Hide' : 'View'}</button></div>${showDone ? done.map(r => row(r, true)).join('') : ''}</div>`;
+    }
+    const tools = all.length > 0 ? `<div class="x-tools"><label class="x-search">${I('search', 17, 1.8)}<input data-f="q" value="${esc(p.q || '')}" placeholder="Search name or number" aria-label="Search people in ${sd.tab}"></label>
+      <button class="x-dd" style="width:auto;padding:0 10px;margin:0" data-a="lsort">${sort === 'amount' ? 'Highest' : 'Recent'} ${I('down', 12, 2)}</button></div>` : '';
     return `${hd('Personal Ledger', helpBtn, '')}
-  <div class="lbal"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent"><span>You lent</span><b class="g">${inr(L)}</b><small>outstanding</small></button><span class="vr"></span><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed"><span>You borrowed</span><b class="rd">${inr(B)}</b><small>outstanding</small></button></div>
+  <div class="lsum"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent"><span>To receive</span><b>${inr(L)}</b></button><span class="vr"></span><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed"><span>To pay</span><b>${inr(B)}</b></button></div>
   <div class="tabs" role="tablist"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent" role="tab">Lent</button><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed" role="tab">Borrowed</button></div>
-  <div class="body">${body}<p class="note" style="padding:14px 20px;display:flex;gap:6px">${I('info', 14, 2)}<span>Lent and borrowed are shown separately and never cancel each other out.</span></p></div>
+  <div class="body">${tools}${body}<p class="note" style="padding:14px 20px;display:flex;gap:6px">${I('info', 14, 2)}<span>To receive and To pay are kept separate and never cancel each other out.</span></p></div>
   ${tab === 'lent' ? `<div class="foot"><button class="btn" data-a="go" data-s="pickp" data-mode="lend">Lend Money</button></div>` : ''}`;
   },
+  input: (k, el, p) => { p.q = el.value; const pos = el.selectionStart; paint(top()); const i = top().el.querySelector('[data-f=q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } },
 };
 
 // A person, one direction
@@ -1383,12 +1437,12 @@ SCR.lperson = {
   <div class="body">
     <div class="x-gh">${av(id, 48, 20)}<div class="nm">${esc(person(id).name)}</div><div class="sub">+91 ${esc(person(id).phone)}</div>
       <div class="x-chips"><button data-a="chat" data-id="${id}">Chat</button><button data-a="lendto" data-id="${id}">Lend</button></div></div>
-    <div class="x-gcard" style="padding-bottom:20px"><div class="x-gtot"><b>${lentSide ? `${esc(n)} owes you` : `You owe ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}">${inr(b.out)}</span></div>
-      <div class="x-lbl first">${lentSide ? 'You get back · Lent' : 'You need to pay · Borrowed'}</div>
+    <div class="x-gcard" style="padding-bottom:20px"><div class="x-gtot"><b>${lentSide ? `To receive from ${esc(n)}` : `To pay ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}">${inr(b.out)}</span></div>
+      <div class="x-lbl first">${lentSide ? 'Lent' : 'Borrowed'}</div>
       ${b.out ? `<div class="calcbar" style="margin:16px 0 0"><div>${lentSide ? 'Lent' : 'Borrowed'}<b>${inr(b.amt)}</b></div><i>−</i><div>Repaid<b>${inr(b.rep)}</b></div><i>=</i><div>Outstanding<b class="${lentSide ? 'g' : 'rd'}">${inr(b.out)}</b></div></div>
         <div class="note mt8">${b.open} open loan${b.open > 1 ? 's' : ''}. Each loan is tracked and repaid on its own.</div>` : `<div class="mt12"><span class="settled">${I('check', 13, 2.6)}All settled</span></div>`}
     </div>
-    ${ob.n ? `<button class="xlink" data-a="go" data-s="lperson" data-id="${id}" data-side="${other}">${I('info', 14, 2)}<span>Separately, ${other === 'lent' ? `${esc(n)} owes you <b class="g">${inr(ob.out)}</b>` : `you owe ${esc(n)} <b class="rd">${inr(ob.out)}</b>`}${ob.out ? '' : ' (settled)'}</span><b>View</b></button>` : ''}
+    ${ob.n ? `<button class="xlink" data-a="go" data-s="lperson" data-id="${id}" data-side="${other}">${I('info', 14, 2)}<span>Separately, ${other === 'lent' ? `to receive from ${esc(n)}: <b class="g">${inr(ob.out)}</b>` : `to pay ${esc(n)}: <b class="rd">${inr(ob.out)}</b>`}${ob.out ? '' : ' (settled)'}</span><b>View</b></button>` : ''}
     <div class="x-hh"><div><b>Loans</b><span>Each loan with what's outstanding</span></div></div>
     ${list}
     <div style="height:20px"></div>
@@ -1584,7 +1638,13 @@ const A = {
   tab: b => { const k = b.dataset.k; if (k === 'search') return toast("Search isn't part of this prototype"); resetTo([[k]]); },
   stab: b => { top().p.tab = b.dataset.k; refresh(); },
   ltab: b => { top().p.tab = b.dataset.k; refresh(); },
-  lhide: () => { top().p.hide = !top().p.hide; refresh(); },
+  lsettled: () => { top().p.showDone = !top().p.showDone; refresh(); },
+  lclear: () => { top().p.q = ''; refresh(); },
+  lsort: () => {
+    const cur = top().p.sort || 'recent';
+    const opt = (k, l, d) => `<button data-s="f" data-k="${k}"><i style="background:${cur === k ? 'var(--purple-tint)' : '#F4F4F4'};color:var(--purple-ink)">${cur === k ? I('check', 16, 2.4) : ''}</i><span>${l}<small>${d}</small></span></button>`;
+    openSheet(`<h3>Sort by</h3><div class="menu" style="margin-top:6px">${opt('recent', 'Recent', 'Latest loan or repayment first')}${opt('amount', 'Highest amount', 'Largest outstanding first')}</div>`, { f: x => { closeSheet(); top().p.sort = x.dataset.k; refresh(); } });
+  },
   tipx: () => { S.seenLendTip = true; save(); refresh(); },
   picked: b => { const mode = top().p.mode; if (mode === 'lend') replace('amount', { mode: 'lend', pid: b.dataset.id }); else replace('chat', { id: b.dataset.id }); },
   lendto: b => push('amount', { mode: 'lend', pid: b.dataset.id }),
@@ -1734,7 +1794,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 5 (loan choice + fidelity audit)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 6 (search, compact list, To receive / To pay)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
