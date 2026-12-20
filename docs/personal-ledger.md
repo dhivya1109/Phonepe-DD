@@ -72,7 +72,13 @@ The Split Expense Summary, including its People tab, is unchanged.
 - Each tab has a search box (name, or 3+ digits of a phone number) and a sort (Recent, Highest amount). Rows are compact contact rows: name first, open loans and last activity below, the amount on the right. Settled people sit in a collapsed "Settled" card, expanded by tapping View, and appear in search results.
 - A payment that was still processing when the app closed comes back as pending. It is never shown as paid.
 
-## 5. Edge cases and decisions
+## 5. Friendly wording and paying back the total
+
+- User-facing text avoids "loan": records are **money records**, the detail screen is **Payment details**, actions are **Pay back** / **Repay this amount**, and balances are **remaining** (To receive / To pay). Code and data keep their internal names.
+- When you owe one person several amounts, their page shows **Pay back total ₹X** (one payment that settles every listed amount) and, on each amount, **Repay this amount** (that amount only, in part or in full). With one amount left, the button reads **Pay back ₹X**.
+- A total payment is one PhonePe transaction carrying the exact list of amounts it settles. Its confirmation lists each amount, the total, and "₹0 · all settled". All amounts are re-checked before paying; if any changed, the user is asked to review the new total. After success, each listed amount gets its own repayment entry with the same reference, so nothing is duplicated. Partial total payments are not offered, so nothing is ever allocated implicitly.
+
+## 6. Edge cases and decisions
 
 | Case | Behaviour |
 |---|---|
