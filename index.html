@@ -702,6 +702,73 @@ svg.dir{display:block;flex:none}
 .x-total{margin-top:16px;height:40px;font-size:14px}
 .x-scope{margin-top:8px;line-height:16px}
 .x-scope b{font-weight:600;color:#555}
+
+/* ───────── Chat: measured from the PhonePe chat capture (dp) ───────── */
+.chat-hd2{height:48px;flex:none;display:flex;align-items:center;gap:0;padding:0 8px 0 7px;background:#fff}
+.chat-hd2 .av{margin-left:6px}
+.chat-hd2 .who{flex:1;min-width:0;margin-left:14px}
+.chat-hd2 .nm{font-size:16.4px;font-weight:600;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1F1F1F}
+.chat-hd2 .ph2{font-size:13.4px;line-height:17px;color:#666;margin-top:0}
+.ls{flex:none;margin:0 7.5px;border-radius:12px;background:#E2F9E9;padding:8px 10px 8px 10px;box-shadow:0 13px 0 -12px #E7E7E7}
+.ls.r{background:#FDECEC}
+.ls.both{background:#F4F4F4}
+.ls-k{font-size:13.6px;line-height:18px;color:#666;padding-left:0.5px}
+.ls-row{display:flex;align-items:center;width:100%;height:22px;text-align:left;margin-top:2px}
+.ls-row b{flex:1;font-size:15.8px;font-weight:700;line-height:20px}
+.ls-amt{font-size:19px;font-weight:700;margin-right:6.5px}
+.ls-go{width:17px;height:17px;border-radius:50%;background:#1A1A1A;color:#fff;display:grid;place-items:center}
+.ls.g .ls-row b,.ls.g .ls-amt,.ls.both .ls-row:first-of-type b,.ls.both .ls-row:first-of-type .ls-amt{color:#1E7A35}
+.ls.r .ls-row b,.ls.r .ls-amt,.ls.both .ls-row:last-of-type b,.ls.both .ls-row:last-of-type .ls-amt{color:#C62828}
+.ls.both .ls-row{height:24px}
+.ls + .body{border-top:1px solid #E7E7E7;margin-top:12.5px}
+.chat-hd2 + .body{border-top:1px solid #E7E7E7}
+.enc{font-size:12.6px;color:#C9C9C9;margin-top:24px}
+.dsep{font-size:14.2px;color:#777;margin:8px 0 14px}
+.cb-wrap{display:flex;align-items:flex-end;margin-bottom:12px;position:relative}
+.cb-wrap.me{justify-content:flex-end;padding-right:20px}
+.cb-wrap.them{justify-content:flex-start;margin-left:-7px}
+.cb-av{flex:none;margin-right:7px;margin-bottom:6px}
+.cb{width:191px;border-radius:12px;padding:0 3.5px 9px;text-align:left}
+.cb.me{background:#EADFFD}
+.cb.them{background:#F1EFF0}
+.cb.done{opacity:.85}
+.cb-from{font-size:14.6px;font-weight:700;color:#555;line-height:18px;padding:12px 6.5px 0}
+.cb-h{font-size:14.6px;font-weight:700;color:#555;line-height:18px;padding:12px 6.5px 11px}
+.cb-from + .cb-h{padding-top:3px}
+.cb-card{position:relative;display:block;width:100%;background:#fff;border-radius:8px 8px 0 0;padding:9px 30px 18px 6.5px;text-align:left;
+  -webkit-mask:radial-gradient(circle 2.6px at 3.25px 100%,transparent 98%,#000) 0 0/6.5px 100% repeat-x;mask:radial-gradient(circle 2.6px at 3.25px 100%,transparent 98%,#000) 0 0/6.5px 100% repeat-x}
+.cb-t{display:block;font-size:15.8px;line-height:20px;color:#1F1F1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-s{display:block;font-size:13.8px;line-height:18px;color:#999;margin-top:1px}
+.cb-s em{font-style:normal;font-weight:500}
+.cb-s em.rd{color:var(--red)} .cb-s em.pe{color:#B26A00}
+.cb-chev{position:absolute;right:9px;top:50%;margin-top:-10px;color:#888}
+.cb-tm{text-align:right;font-size:10.3px;color:#9A9A9A;padding:7px 7px 0 0;line-height:12px}
+.cb-dot{right:0;bottom:3px;width:20px;height:20px}
+
+/* Chat font sizes fitted to measured text widths in the PhonePe capture (Inter) */
+.chat-hd2 .nm{font-size:16.1px}
+.chat-hd2 .ph2{font-size:12.6px;line-height:16px}
+.ls{padding:9px 10px 9px 10px}
+.ls-k{font-size:11.6px;line-height:15px}
+.ls-row{height:20px;margin-top:3px}
+.ls-row b{font-size:13.7px;line-height:18px}
+.ls-amt{font-size:17px;margin-right:7px}
+.enc{font-size:11.55px;margin-top:22px}
+.dsep{font-size:11.6px;margin:7px 0 16px}
+.cb-from{font-size:11.7px;line-height:15px}
+.cb-h{font-size:11.7px;line-height:15px;padding:12px 6.5px 9px}
+.cb-t{font-size:13.7px;line-height:18px}
+.cb-s{font-size:11.7px;line-height:15px;margin-top:3px}
+.cb-card{padding:11px 30px 17px 6.5px}
+.cb-tm{font-size:9.6px;padding-top:6px}
+.cbar input{font-size:13.3px}
+
+.ls{padding:9px 10px 7px 10px}
+.ls-row{margin-top:0}
+.enc{margin-top:15px}
+.cb-h{padding-bottom:6px}
+.cb-card{padding:8px 30px 13px 6.5px}
+.cb-dot{right:-7px!important;bottom:-1px!important}
 </style>
 </head>
 <body>
@@ -1097,41 +1164,58 @@ function chatItems(pid) {
 // Chat: Pay and Lend side by side once an amount is typed
 SCR.chat = {
   html: p => {
-    const pr = person(p.id), items = chatItems(p.id);
+    const pr = person(p.id), items = chatItems(p.id), n = first(p.id);
+    const fullDay = d => { const r = relDay(d); if (r === 'Today' || r === 'Yesterday') return r; const x = pd(d); return `${MONL[x.m - 1]} ${x.d}, ${x.y}`; };
+    // Feature card bubble (same pattern as PhonePe's "Split an expense" message)
+    const cardBubble = (me, head, title, sub, at, act, extraCls = '') => `<div class="cb-wrap ${me ? 'me' : 'them'}">${me ? '' : `<span class="cb-av">${av(p.id, 20, 11)}</span>`}
+      <div class="cb ${me ? 'me' : 'them'} ${extraCls}">${me ? '' : `<div class="cb-from">${esc(pr.name)}</div>`}<div class="cb-h">${head}</div>
+        <button class="cb-card" ${act}><span class="cb-t">${title}</span><span class="cb-s">${sub}</span><span class="cb-chev">${I('right', 16, 1.6)}</span></button>
+        <div class="cb-tm">${fT(at)}</div></div>${me ? '<span class="me-dot cb-dot">*</span>' : ''}</div>`;
     let lastDay = '', body = '';
     for (const it of items) {
       const day = it.at.slice(0, 10);
-      if (day !== lastDay) { body += `<div class="dsep">${relDay(day)}</div>`; lastDay = day; }
+      if (day !== lastDay) { body += `<div class="dsep">${fullDay(day)}</div>`; lastDay = day; }
       const x = it.x;
-      if (it.type === 'txn') {
+      if (it.type === 'txn' && x.intent === 'pay') {
         const me = x.dir === 'out';
-        const st = x.status === 'failed' ? 'FAILED' : x.status === 'pending' ? 'PENDING' : x.intent === 'lend' ? (me ? 'LENT' : 'LENT TO YOU') : x.intent === 'repay' ? (me ? 'REPAID' : 'REPAYMENT RECEIVED') : me ? 'PAID' : 'RECEIVED';
+        const st = x.status === 'failed' ? 'FAILED' : x.status === 'pending' ? 'PENDING' : me ? 'PAID' : 'RECEIVED';
         const dot = x.status === 'failed' ? '#C62828' : x.status === 'pending' ? '#E08A00' : '#1E8E3E';
-        body += `<button class="bub ${me ? 'me' : 'them'} ${x.intent !== 'pay' && x.status === 'success' ? 'lendb' : ''}" data-a="go" data-s="payment" data-id="${x.id}">
-          ${x.intent !== 'pay' ? `<div class="bk">${x.intent === 'lend' ? 'Lend' : 'Repayment'}</div>` : ''}
+        body += `<button class="bub ${me ? 'me' : 'them'}" data-a="go" data-s="payment" data-id="${x.id}">
           <div class="a">${inr(x.amount)}</div>${x.note ? `<div class="nt">${esc(x.note)}</div>` : ''}
           <div class="st"><i style="background:${dot}">${I(x.status === 'failed' ? 'x' : x.status === 'pending' ? 'clock' : 'check', 8, 4, 'style="color:#fff"')}</i>${st}</div>
           <span class="go">${I('back', 15, 2, 'style="transform:rotate(180deg)"')}</span><span class="tm">${fT(x.at)}</span>${me ? '<span class="me-dot">*</span>' : ''}</button>`;
-        if (x.alloc && x.status === 'success') body += `<button class="ltag ${me ? '' : 'them'}" data-a="go" data-s="lperson" data-id="${x.pid}" data-side="borrowed">${I('book', 12, 2.2)}Paid back total · ${x.alloc.length} amounts</button>`;
-        else if (x.loanId && x.status === 'success' && loan(x.loanId)) body += `<button class="ltag ${me ? '' : 'them'}" data-a="go" data-s="loan" data-id="${x.loanId}">${I('book', 12, 2.2)}View details · ${left(loan(x.loanId)) ? inr(left(loan(x.loanId))) + ' left' : 'Settled'}</button>`;
+      } else if (it.type === 'txn') {
+        const me = x.dir === 'out', ok = x.status === 'success';
+        const stat = x.status === 'failed' ? ' · <em class="rd">Failed, not debited</em>' : x.status === 'pending' ? ' · <em class="pe">Pending</em>' : '';
+        const goTx = `data-a="go" data-s="payment" data-id="${x.id}"`;
+        if (x.intent === 'lend') {
+          const l = ok && x.loanId && loan(x.loanId), lf = l ? left(l) : 0;
+          const sub = l ? (lf ? `${inr(x.amount)} · ${inr(lf)} ${me ? 'to receive' : 'to pay'}` : `${inr(x.amount)} · Settled`) : `${inr(x.amount)}${stat}`;
+          body += cardBubble(me, me ? 'Lent money' : 'Lent you money', esc(x.note || (me ? 'Money lent' : 'Money borrowed')), sub, x.at, l ? `data-a="go" data-s="loan" data-id="${l.id}"` : goTx);
+        } else {
+          const recs = x.alloc ? x.alloc.map(a => loan(a.loanId)).filter(Boolean) : [loan(x.loanId)].filter(Boolean);
+          const sub = (recs.length > 1 ? `For ${recs.length} amounts` : recs.length ? `For: ${esc(loanTitle(recs[0]))}` : 'Repayment') + stat;
+          const act = ok ? (x.alloc ? `data-a="go" data-s="lperson" data-id="${x.pid}" data-side="borrowed"` : recs.length ? `data-a="go" data-s="loan" data-id="${recs[0].id}"` : goTx) : goTx;
+          body += cardBubble(me, 'Paid back', `${inr(x.amount)} ${me ? 'paid back' : 'paid back to you'}`, sub, x.at, act);
+        }
       } else if (it.type === 'req') {
-        body += `<div class="req"><div class="s">${esc(first(p.id))} requested</div><div class="a">${inr(x.amount)}</div><div class="s">${esc(x.note)} · ${fT(x.at)}</div>
+        body += `<div class="req"><div class="s">${esc(n)} requested</div><div class="a">${inr(x.amount)}</div><div class="s">${esc(x.note)} · ${fT(x.at)}</div>
           ${x.status === 'pending' ? `<div class="b"><button class="btn ghost" style="height:30px;font-size:13px;text-transform:none;letter-spacing:0" data-a="go" data-s="request" data-id="${x.id}">View</button><button class="btn" style="height:30px;font-size:13px;text-transform:none;letter-spacing:0" data-a="payreq" data-id="${x.id}">Pay</button></div>` : `<div class="s" style="margin-top:8px;font-weight:600;color:${x.status === 'paid' ? 'var(--green)' : '#777'}">${x.status === 'paid' ? 'Paid' : 'Declined'}</div>`}</div>`;
       } else if (it.type === 'remind') {
         const now = pBal(p.id, 'lent').out;
-        const status = !now ? `<span class="g" style="font-weight:600">Repaid since · nothing remaining</span>` : now !== x.amount ? `Now <b>${inr(now)}</b> remaining` : `Still <b>${inr(now)}</b> remaining`;
-        body += `<div class="remc"><div class="s">${I('bell', 12, 2.2)} Repayment reminder · ${fT(x.at)}</div><div class="t">Hi ${esc(first(p.id))}, a reminder that <b ${!now ? 'style="text-decoration:line-through;color:#999"' : ''}>${inr(x.amount)}</b> is still to be repaid. You can repay on PhonePe, in parts or in full.</div>
-          <div class="rs">${status}<button class="link" data-a="go" data-s="lperson" data-id="${p.id}" data-side="lent">View details</button></div></div>`;
+        const sub = !now ? 'Paid back since · nothing remaining' : now !== x.amount ? `Now ${inr(now)} remaining` : `Still ${inr(now)} remaining`;
+        body += cardBubble(true, 'Reminder sent', `${inr(x.amount)} to receive`, sub, x.at, `data-a="go" data-s="lperson" data-id="${p.id}" data-side="lent"`, !now ? 'done' : '');
       } else body += `<div class="txtb ${x.me ? 'me' : 'them'}">${esc(x.text)}</div>`;
     }
     const lOut = pBal(p.id, 'lent').out, bOut = pBal(p.id, 'borrowed').out;
+    const sumRow = (side, amt) => `<button class="ls-row" data-a="go" data-s="lperson" data-id="${p.id}" data-side="${side}"><b>${side === 'lent' ? 'Total to receive' : 'Total to pay'}</b><span class="ls-amt">${inr(amt)}</span><span class="ls-go">${I('right', 12, 2.6)}</span></button>`;
+    const banner = lOut || bOut ? `<div class="ls ${lOut && !bOut ? 'g' : !lOut ? 'r' : 'both'}"><div class="ls-k">Personal ledger summary</div>${lOut ? sumRow('lent', lOut) : ''}${bOut ? sumRow('borrowed', bOut) : ''}</div>` : '';
     return `
-  <div class="chat-hd"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 2)}</button>${av(p.id, 28, 13)}
+  <div class="chat-hd2"><button class="ib" data-a="back" aria-label="Back">${I('back', 22, 1.8)}</button>${av(p.id, 28, 13)}
     <div class="who"><div class="nm">${esc(pr.name)}</div><div class="ph2">${masked(pr.phone)}</div></div>
-    <button class="ib" data-a="toast" data-m="Reminders for bills aren't part of this prototype">${I('alarm', 22, 1.7)}</button>${helpBtn}</div>
-  ${lOut || bOut ? `<button class="lstrip" data-a="go" data-s="lperson" data-id="${p.id}" data-side="${lOut ? 'lent' : 'borrowed'}">${I('book', 14, 2)}<span>${lOut ? `To receive <span class="g">${inr(lOut)}</span>` : ''}${lOut && bOut ? ' · ' : ''}${bOut ? `To pay <span class="rd">${inr(bOut)}</span>` : ''}</span><b>View</b></button>` : ''}
+    <button class="ib" data-a="toast" data-m="Reminders for bills aren't part of this prototype">${I('alarm', 21, 1.6)}</button><button class="ib" data-a="help" aria-label="Help">${I('help', 20, 1.6)}</button></div>
+  ${banner}
   <div class="body" id="chatBody"><div class="chat"><div class="enc">Your messages are secured with 256-bit encryption</div>${body}</div></div>
-  ${!S.seenLendTip ? `<div class="tip">${I('hand', 15, 2)}<span><b>New:</b> type an amount and choose <b>Lend</b> to track it until it's repaid.</span><button data-a="tipx" aria-label="Dismiss">${I('x', 14, 2.4)}</button></div>` : ''}
   <div class="cbar" id="cbar"><input id="cin" data-f="cin" placeholder="Enter amount or chat" inputmode="text" aria-label="Enter amount or chat" autocomplete="off">
     <button class="ib extra" data-a="toast" data-m="Split calculator isn't part of this prototype" style="color:#333">${I('calc', 21, 1.7)}</button>
     <button class="ib extra" data-a="toast" data-m="Attachments aren't part of this prototype" style="color:#333">${I('plusc', 22, 1.7)}</button>
@@ -1839,7 +1923,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 10 (pay back total, friendlier wording)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 11 (chat matched to PhonePe)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
