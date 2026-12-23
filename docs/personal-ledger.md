@@ -78,6 +78,13 @@ The Split Expense Summary, including its People tab, is unchanged.
 - When you owe one person several amounts, their page shows **Pay back total ₹X** (one payment that settles every listed amount) and, on each amount, **Repay this amount** (that amount only, in part or in full). With one amount left, the button reads **Pay back ₹X**.
 - A total payment is one PhonePe transaction carrying the exact list of amounts it settles. Its confirmation lists each amount, the total, and "₹0 · all settled". All amounts are re-checked before paying; if any changed, the user is asked to review the new total. After success, each listed amount gets its own repayment entry with the same reference, so nothing is duplicated. Partial total payments are not offered, so nothing is ever allocated implicitly.
 
+### Person page: one summary, then the records
+
+- The person's overall amount ("To receive from Arun ₹1,000" / "To pay Priya ₹2,000") is shown once, in the top card. The card holds no breakdown (no Lent − Repaid = Remaining bar, no "N amounts remaining" note); on the To pay side it also carries the one person-level action, **Pay back total**.
+- **Money records** follows directly as a plain heading (no subtitle, no card) and lists each record in PhonePe's Split History row: date tile, purpose, then the record's own figures: "₹500 lent", or "₹500 of ₹1,000 repaid" when part is paid. On the right is that record's **Remaining ₹X** in green or red, or a grey **Settled**.
+- The whole row is tappable (with a chevron, Enter/Space works too) and opens Payment details. **Repay this amount** inside a To pay row is a separate tap target and opens repayment for that record only.
+- Settled records stay in the list. The header total always equals the sum of the records' remaining amounts.
+
 ## 6. Edge cases and decisions
 
 | Case | Behaviour |

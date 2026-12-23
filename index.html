@@ -695,10 +695,20 @@ svg.dir{display:block;flex:none}
 .x-ch b.dirh{display:flex;align-items:center;gap:8px}
 .x-gtot .dirg{margin-left:8px;display:grid}
 
-.x-rec{padding-right:20px}
-.x-rec .x-hl{display:flex;align-items:center;flex:1;min-width:0;text-align:left;height:100%}
-.x-rec.open{height:84px}
-.x-rep{display:block;margin-top:5px;font-size:12.8px;font-weight:600;color:var(--purple-ink);padding:2px 0}
+.x-pcard{padding:23px 20px 20px}
+.x-pcard.only{padding:22px 20px}
+.x-rech{padding:24px 20px 0}
+.x-rech + .x-mon{padding-top:12px}
+.x-rec + .x-mon{padding-top:12px}
+.x-rec{height:75px;padding:0 12px 0 20px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.x-rec.open{height:88px}
+.x-rec:active{background:#F5F5F5}
+.x-rec:focus-visible{outline:2px solid var(--purple-ink);outline-offset:-2px}
+.x-rec .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x-rec .r{margin-left:10px}
+.x-rec .r small.x-done{color:#999}
+.x-rec .x-chev{margin-left:8px}
+.x-rep{display:inline-block;margin-top:6px;font-size:12.8px;font-weight:600;color:var(--purple-ink);padding:2px 0;line-height:16px}
 .x-total{margin-top:16px;height:40px;font-size:14px}
 .x-scope{margin-top:8px;line-height:16px}
 .x-scope b{font-weight:600;color:#555}
@@ -1547,23 +1557,21 @@ SCR.lperson = {
       const x = pd(l.at), m = `${MON[x.m - 1]} ${x.y}`, lf = left(l);
       if (m !== lastM) { list += `<div class="x-mon">${m}</div>`; lastM = m; }
       const open = !lentSide && lf;
-      list += `<div class="x-hrow x-rec ${open ? 'open' : ''}"><button class="x-hl" data-a="go" data-s="loan" data-id="${l.id}" aria-label="${esc(loanTitle(l))} details"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'} · ${inr(repaid(l))} repaid</span></span></button>
-        <span class="r">${lf ? `<small class="${lentSide ? 'g' : 'rd'}">Remaining</small><b class="${lentSide ? 'g' : 'rd'}">${inr(lf)}</b>${open ? `<button class="x-rep" data-a="repayloan" data-id="${l.id}">Repay this amount</button>` : ''}` : '<span class="pill">Settled</span>'}</span></div>`;
+      const rp = repaid(l);
+      list += `<div class="x-hrow x-rec ${open ? 'open' : ''} ${lf ? '' : 'done'}" role="button" tabindex="0" data-a="go" data-s="loan" data-id="${l.id}" aria-label="${esc(loanTitle(l))}, ${lf ? `${inr(lf)} remaining` : 'settled'}. Open details"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${lf && rp ? `${inr(rp)} of ${inr(l.amount)} repaid` : `${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'}`}</span>${open ? `<button class="x-rep" data-a="repayloan" data-id="${l.id}">Repay this amount</button>` : ''}</span>
+        <span class="r">${lf ? `<small class="${lentSide ? 'g' : 'rd'}">Remaining</small><b class="${lentSide ? 'g' : 'rd'}">${inr(lf)}</b>` : '<small class="x-done">Settled</small>'}</span><span class="x-chev">${I('right', 16, 1.5)}</span></div>`;
     }
     const reminded = remindedToday(id);
     return `<div class="hd"><button class="ib" data-a="back">${I('back', 22, 1.8)}</button><span class="tl"></span><button class="ib" data-a="help" aria-label="Help">${I('help', 20, 1.6)}</button></div>
   <div class="body">
     <div class="x-gh">${av(id, 48, 20)}<div class="nm">${esc(person(id).name)}</div><div class="sub">+91 ${esc(person(id).phone)}</div>
       <div class="x-chips"><button data-a="chat" data-id="${id}">Chat</button><button data-a="lendto" data-id="${id}">Lend</button></div></div>
-    <div class="x-gcard" style="padding-bottom:20px"><div class="x-gtot"><b>${lentSide ? `To receive from ${esc(n)}` : `To pay ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}">${inr(b.out)}</span><span class="dirg">${dirIcon(lentSide ? 'in' : 'out')}</span></div>
-      <div class="x-lbl first">${lentSide ? 'Lent' : 'Borrowed'}</div>
-      ${b.out ? `<div class="calcbar" style="margin:16px 0 0"><div>${lentSide ? 'Lent' : 'Borrowed'}<b>${inr(b.amt)}</b></div><i>−</i><div>Repaid<b>${inr(b.rep)}</b></div><i>=</i><div>Remaining<b class="${lentSide ? 'g' : 'rd'}">${inr(b.out)}</b></div></div>
-        ${lentSide ? `<div class="note mt8">${b.open} amount${b.open > 1 ? 's' : ''} remaining. Each is tracked on its own.</div>` : ''}
-        ${!lentSide ? `<button class="btn x-total" data-a="payall" data-id="${id}">${b.open > 1 ? `Pay back total ${inr(b.out)}` : `Pay back ${inr(b.out)}`}</button>
-        <div class="note x-scope">${b.open > 1 ? `Settles all ${b.open} amounts below in one payment. To pay just one, use <b>Repay this amount</b> on it.` : 'Settles the amount below.'}</div>` : ''}` : `<div class="mt12"><span class="settled">${I('check', 13, 2.6)}All settled</span></div>`}
+    <div class="x-gcard x-pcard ${lentSide || !b.out ? 'only' : ''}"><div class="x-gtot"><b>${lentSide ? `To receive from ${esc(n)}` : `To pay ${esc(n)}`}</b><span class="${b.out ? (lentSide ? 'g' : 'rd') : ''}">${inr(b.out)}</span><span class="dirg">${dirIcon(lentSide ? 'in' : 'out')}</span></div>
+      ${b.out ? (!lentSide ? `<button class="btn x-total" data-a="payall" data-id="${id}">${b.open > 1 ? `Pay back total ${inr(b.out)}` : `Pay back ${inr(b.out)}`}</button>
+        <div class="note x-scope">${b.open > 1 ? `Settles all ${b.open} amounts below in one payment. To pay just one, use <b>Repay this amount</b> on it.` : 'Settles the amount below.'}</div>` : '') : `<div class="mt12"><span class="settled">${I('check', 13, 2.6)}All settled</span></div>`}
     </div>
-    ${ob.n ? `<button class="xlink" data-a="go" data-s="lperson" data-id="${id}" data-side="${other}">${I('info', 14, 2)}<span>Separately, ${other === 'lent' ? `to receive from ${esc(n)}: <b class="g">${inr(ob.out)}</b>` : `to pay ${esc(n)}: <b class="rd">${inr(ob.out)}</b>`}${ob.out ? '' : ' (settled)'}</span><b>View</b></button>` : ''}
-    <div class="x-hh"><div><b>Money records</b><span>Each amount and what's remaining</span></div></div>
+    ${ob.n ? `<button class="xlink" data-a="go" data-s="lperson" data-id="${id}" data-side="${other}">${I('info', 14, 2)}<span>Separately, ${other === 'lent' ? `to receive from ${esc(n)}: <b class="${ob.out ? 'g' : ''}">${inr(ob.out)}</b>` : `to pay ${esc(n)}: <b class="${ob.out ? 'rd' : ''}">${inr(ob.out)}</b>`}${ob.out ? '' : ' (settled)'}</span><b>View</b></button>` : ''}
+    <div class="x-hh x-rech"><b>Money records</b></div>
     ${list}
     <div style="height:20px"></div>
   </div>
@@ -1884,6 +1892,7 @@ device.addEventListener('click', e => { const b = e.target.closest('[data-a]'); 
 app.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.f; if (!k) return; const s = top(); SCR[s.name].input && SCR[s.name].input(k, t, s.p); });
 app.addEventListener('change', e => { const t = e.target; if (t.type !== 'date') return; if (t.value > TODAY) { toast("Date can't be in the future"); t.value = TODAY; } const s = top(); SCR[s.name].input && SCR[s.name].input(t.dataset.f, t, s.p); });
 app.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'cin') { e.preventDefault(); A.chatsend(); } });
+app.addEventListener('keydown', e => { const r = e.target; if ((e.key === 'Enter' || e.key === ' ') && r.getAttribute && r.getAttribute('role') === 'button' && r.dataset.a) { e.preventDefault(); r.click(); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (device.classList.contains('sheet-on')) closeSheet(); else A.back(); } });
 
 // ═════════════ Prototype menu ═════════════
@@ -1923,7 +1932,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 11 (chat matched to PhonePe)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 12 (money records list)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
