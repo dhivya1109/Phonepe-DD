@@ -1359,8 +1359,8 @@ SCR.result = {
     ${lc}
     <div style="height:20px"></div>
   </div>
-  ${t.status === 'success' ? `<div class="done-bar"><button data-a="flowdone">Done</button></div>`
-    : `<div class="foot row" style="background:#fff;border-top:1px solid #EEE"><button class="btn ghost" data-a="flowdone">Done</button>${t.status === 'failed' ? `<button class="btn" data-a="retry" data-id="${t.id}">Retry</button>` : `<button class="btn" data-a="checkstatus" data-id="${t.id}">Check status</button>`}</div>`}`;
+  ${t.status !== 'failed' ? `<div class="done-bar"><button data-a="flowdone">Done</button></div>`
+    : `<div class="foot row" style="background:#fff;border-top:1px solid #EEE"><button class="btn ghost" data-a="flowdone">Done</button><button class="btn" data-a="retry" data-id="${t.id}">Retry</button></div>`}`;
   },
   after: (el, p) => {
     const t = S.txns.find(x => x.id === p.tid);
@@ -1525,7 +1525,7 @@ SCR.ledger = {
       <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${settled ? `Settled · ${fDs(r.last)}` : `${r.b.open} amount${r.b.open > 1 ? 's' : ''} remaining · ${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}`}</span></span>
       ${settled ? '' : `<span class="amt ${sd.cls}">${inr(r.b.out)}</span>`}</button>`;
     let body = '';
-    if (pend.length) body += `<div class="x-card"><div class="x-ch"><b>Awaiting bank confirmation</b></div>${pend.map(t => `<div class="x-lrow">${av(t.pid, 34)}<span class="who"><span class="nm">${inr(t.amount)} to ${esc(first(t.pid))}</span><span class="sub">Not counted until it succeeds</span></span><button class="x-paynow" style="width:auto;padding:0 10px" data-a="checkstatus" data-id="${t.id}">Check status</button></div>`).join('')}</div>`;
+    if (pend.length) body += `<div class="x-card"><div class="x-ch"><b>Awaiting bank confirmation</b></div>${pend.map(t => `<div class="x-lrow">${av(t.pid, 34)}<span class="who"><span class="nm">${inr(t.amount)} to ${esc(first(t.pid))}</span><span class="sub">Not counted until it succeeds</span></span><span class="pill" style="background:#FFF4E0;color:#B26A00">Pending</span></div>`).join('')}</div>`;
     if (!all.length && !pend.length) body = `<div class="x-card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 30, 1.8)}</div>
       <b>${tab === 'lent' ? 'No money lent yet' : 'Nothing borrowed'}</b>
       <p>${tab === 'lent' ? 'When you lend with <b>Lend</b>, the person and amount are tracked here until it’s repaid. Regular payments are never added.' : 'When someone lends you money on PhonePe, it shows up here with what’s left to pay.'}</p></div></div>`;
@@ -1788,11 +1788,6 @@ const A = {
   fullamt: () => { const p = top().p; p.d.amt = String(left(loan(p.loanId))); p.d.raw = null; p.err = ''; refresh(); },
   flowdone: () => popWhile(FLOW),
   retry: b => { const t = S.txns.find(x => x.id === b.dataset.id); if (t.alloc) { popWhile(FLOW); return A.payall({ dataset: { id: t.pid } }); } replace('amount', { mode: t.intent === 'repay' ? 'repay' : 'lend', pid: t.pid, loanId: t.loanId, amt: t.amount, d: { amt: String(t.amount), note: t.note } }); },
-  checkstatus: b => {
-    const t = S.txns.find(x => x.id === b.dataset.id);
-    toast('Checking with your bank…');
-    setTimeout(() => { t.status = 'success'; applyTxn(t); save(); if (top().name === 'result') refresh(); else refresh(); toast(t.intent === 'lend' ? `Confirmed. ${inr(t.amount)} added as money lent to ${first(t.pid)}` : 'Payment confirmed'); }, 900);
-  },
   // chat composer
   chatsend: () => { const el = $('#cin', top().el), v = el.value.trim(); if (!v) return; if (/^₹?\s*\d+$/.test(v)) return A.chatpay(); S.msgs.push({ pid: top().p.id, me: true, text: v, at: nowAt() }); save(); refresh(); },
   chatpay: () => { const a = parseAmt($('#cin', top().el).value); if (!a) return; if (a > 100000) return toast('UPI limit is ₹1,00,000 per payment'); bankSheet({ pid: top().p.id, amount: a, intent: 'pay' }); },
@@ -1932,7 +1927,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 12 (money records list)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 13 (no check status)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
