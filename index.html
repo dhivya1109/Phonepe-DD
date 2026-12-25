@@ -1305,9 +1305,8 @@ SCR.amount = {
       ${lend ? `<input class="memo" data-f="note" maxlength="40" placeholder="What's it for? (optional)" value="${esc(d.note)}" aria-label="Note">` : ''}</div>
     ${l ? `<div class="prev" id="prev"><div><span>Remaining now</span><b>${inr(lf)}</b></div><div><span>This repayment</span><b>− ${inr(ok ? a : 0)}</b></div><div class="tot"><span>Balance after repayment</span><b class="${ok && a === lf ? 'g' : ''}">${ok ? (a === lf ? 'Settled ✓' : inr(lf - a)) : inr(lf)}</b></div></div>` : ''}
     <div class="dirbox ${lend ? 'g' : 'r'}" style="margin-top:${l ? 14 : 22}px">${I('info', 16, 2)}<span>${lend
-      ? `<b>This is money you’re lending, not a payment.</b> ${esc(n)} will be told you lent this money, and you'll both see it in Personal Ledger until it's repaid.`
+      ? 'This amount will be recorded as money lent in your Personal Ledger, where you can track it and keep an eye on repayments.'
       : `<b>This repays “${esc(loanTitle(l))}” only.</b> Once the payment succeeds, this amount updates for both of you. Your other amounts are not changed.`}</span></div>
-    ${lend ? `<p class="note" style="padding:12px 20px 0">Just paying ${esc(n)}? Use Pay instead — it won't be tracked as lent money.</p>` : ''}
     <div style="height:24px"></div>
   </div>
   <div class="cta-wrap"><button class="cta ${ok ? '' : 'soft'}" id="amtCta" data-a="amtgo">${lend ? 'Lend' : 'Pay back'}${ok ? ' ' + inr(a) : ''}</button></div>`;
@@ -1735,7 +1734,7 @@ function bankSheet(o) {
   const loanBox = l ? `<div class="prev" style="margin-top:14px"><div><span>For</span><b>${esc(loanTitle(l))} · ${fDs(l.at)}</b></div><div><span>Remaining</span><b>${inr(left(l))}</b></div><div><span>Repayment</span><b>− ${inr(o.amount)}</b></div><div class="tot"><span>Balance after repayment</span><b class="${left(l) === o.amount ? 'g' : ''}">${left(l) === o.amount ? 'Settled ✓' : inr(left(l) - o.amount)}</b></div></div>` : '';
   openSheet(`<div style="display:flex;align-items:center;gap:12px;padding:4px 20px 0">${av(o.pid, 40)}<div style="flex:1;min-width:0"><div class="note" style="font-size:12.6px">${o.alloc ? 'Pay back total to' : kind + ' to'}</div><div style="font-size:16px;font-weight:600">${esc(pr.name)}</div><div class="note" style="font-size:12.6px">${esc(pr.upi)}</div></div><b style="font-size:22px">${inr(o.amount)}</b></div>${loanBox}${totalBox}
     <div style="display:flex;align-items:center;gap:12px;margin:${l ? 12 : 16}px 20px 0;padding:12px;border-radius:10px;box-shadow:inset 0 0 0 1px #EEE"><span class="av" style="width:32px;height:32px;background:#EEF3FB;color:#2A5DB0">${I('bank', 17, 2)}</span><div style="flex:1"><div style="font-size:14.4px;font-weight:600">${BANK}</div><div class="note">Savings account</div></div>${I('check', 18, 2.4, 'style="color:var(--green)"')}</div>
-    <p class="p" style="font-size:12.4px">Prototype: no money moves and no PIN is asked.</p>
+    ${o.intent === 'lend' ? '' : '<p class="p" style="font-size:12.4px">Prototype: no money moves and no PIN is asked.</p>'}
     <div class="sb"><button class="btn" data-s="y">${o.alloc ? 'Pay back total' : o.intent === 'lend' ? 'Lend' : o.intent === 'repay' ? 'Pay back' : 'Pay'} ${inr(o.amount)}</button></div>`, {
     y: b => {
       if (busy) return;
@@ -1934,7 +1933,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 15 (no pending states)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 16 (Lend copy)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
