@@ -17,7 +17,7 @@ or how much is still owed. Personal Ledger fixes this by giving lending its **ow
 
 The rules that follow from this:
 - A loan exists only because a **Lend payment succeeded**. There is no "add a loan" form, so nobody can claim they lent money they didn't send.
-- Failed payments create nothing. Pending payments are not shown in the ledger and not counted until the bank confirms them.
+- Failed payments create nothing. Only final outcomes (successful or failed) are shown. A payment the bank hasn't confirmed yet stays internal: not shown anywhere, not counted.
 - Each loan is created from its transaction reference, so a refresh or a repeated bank callback can't create a second copy. If the ledger missed a successful payment, it resyncs from that reference the next time it opens.
 - Repayments always belong to one loan. They can come through PhonePe (confirmed by PhonePe) or be recorded by the lender for cash and other off-app payments (marked "Recorded by you", never shown as a PhonePe payment).
 - **Lent and Borrowed are never netted.** If you owe Arun ₹1,000 and Arun owes you ₹500, both amounts show separately.
@@ -56,7 +56,7 @@ The Split Expense Summary, including its People tab, is unchanged.
 2. **Lend.** Choose a person → Lend screen (amount, optional note, a line saying the person will see this as a loan) → choose bank account → processing → result.
    - *Success:* "Payment Successful" with a **Lend** tag, then "Added to Personal Ledger · View loan".
    - *Success, ledger delayed:* "Updating your Personal Ledger…" until it resyncs by transaction reference.
-   - *Pending:* "Payment Pending". Not listed in the ledger and not counted; it is added only once the bank confirms it.
+   - *Bank slow:* no "Payment Pending" screen. The user stays on "Processing payment" until the bank answers, then sees Payment Successful or Payment Failed.
    - *Failed:* "Payment Failed. No loan was recorded." Retry starts a new attempt.
 3. **Borrower is notified.** The alert reads "Meera Nair lent you ₹1,500. Recorded as borrowed money in your Personal Ledger. Repay anytime, in parts or in full." It opens the loan, with a one-time explainer of what Lend means.
 4. **View borrowed money.** Borrowed tab → person → loans → loan history.
@@ -70,7 +70,7 @@ The Split Expense Summary, including its People tab, is unchanged.
 - Inside Personal Ledger, balances read **To receive** (money you lent) and **To pay** (money you borrowed). The tabs stay **Lent** and **Borrowed**. Split Expenses keeps PhonePe's own "You get back" and "You need to pay".
 - The summary shows the two totals side by side in equal columns, never netted.
 - Each tab has a search box (name, or 3+ digits of a phone number) and a sort (Recent, Highest amount). Rows are compact contact rows: name first, open loans and last activity below, the amount on the right. Settled people sit in a collapsed "Settled" card, expanded by tapping View, and appear in search results.
-- A payment that was still processing when the app closed comes back as pending. It is never shown as paid.
+- A payment that was still processing when the app closed is kept internally as pending and not shown or counted. When the bank answers, it resolves in the background and a toast reports the outcome.
 
 ## 5. Friendly wording and paying back the total
 
@@ -90,7 +90,7 @@ The Split Expense Summary, including its People tab, is unchanged.
 | Case | Behaviour |
 |---|---|
 | Payment succeeds, ledger lags | The result screen shows "Updating…". The ledger resyncs from successful transactions without records every time it opens. |
-| Payment pending | Not shown in the ledger and not in totals (no status card or manual check). Becomes a money record only when it succeeds. |
+| Payment pending | Never shown: no Pending screen, label, card or manual check. Not counted. Becomes a money record only when it succeeds. |
 | Payment fails | No record is created. Retry makes a new attempt with a new reference. |
 | Double tap / repeated confirmation | The pay button locks on first tap. Records are keyed by transaction reference, so replaying a confirmation creates nothing new. |
 | Repayment larger than what's left | Blocked inline ("Can't be more than the ₹500 left on this loan"). |

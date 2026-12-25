@@ -934,6 +934,7 @@ try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
 if (!S || S.v !== 3 || !S.fit3) { S = seed(false); }
 refN = 500 + S.txns.length;
 S.txns.forEach(t => { if (t.status === 'processing') { t.status = 'pending'; t.interrupted = true; } });
+setTimeout(() => S.txns.forEach(t => { if (t.status === 'pending' && t.interrupted && t.outcome) confirmTxn(t, t.outcome === 'failed' ? 'failed' : 'success', null, t.outcome === 'delayed'); }), 3000);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 const person = id => PEOPLE[id] || { name: 'Unknown', phone: '', upi: '', color: '#888' };
@@ -969,6 +970,8 @@ const sideTotal = side => S.loans.filter(l => l.side === side).reduce((a, l) => 
 const sidePeople = side => [...new Set(S.loans.filter(l => l.side === side).map(l => l.pid))];
 const loan = id => S.loans.find(l => l.id === id);
 const txnByRef = ref => S.txns.find(t => t.ref === ref);
+// Only final outcomes are shown; pending/processing stay internal until the bank confirms
+const shownTxn = t => t.status === 'success' || t.status === 'failed';
 
 // Turn a successful Lend / Repayment transaction into ledger records. Idempotent by transaction reference.
 function applyTxn(t) {
@@ -1069,7 +1072,7 @@ function navbar(active) {
   return `<nav class="bn">${b('home', active === 'home' ? HOME_FILL : I('home', 23, 1.8), 'Home')}${b('search', I('search', 23, 1.8), 'Search')}<button class="scan" data-a="toast" data-m="Scan & Pay isn't part of this prototype"><i>${SCAN_SVG}</i></button>${b('alerts', I('bell', 23, 1.8), 'Alerts')}${b('history', I('clock', 23, 1.8), 'History')}</nav>`;
 }
 const intentTag = t => t.intent === 'lend' ? `<span class="itag lend">${I('hand', 11, 2.2)}Lend</span>` : t.intent === 'repay' ? `<span class="itag rep">${I('undo', 11, 2.2)}Repayment</span>` : '';
-const statusTag = t => t.status === 'failed' ? '<span class="itag fail">Failed</span>' : t.status === 'pending' ? '<span class="itag pend">Pending</span>' : '';
+const statusTag = t => t.status === 'failed' ? '<span class="itag fail">Failed</span>' : '';
 const loanTitle = l => l.note || (l.side === 'lent' ? 'Money lent' : 'Money borrowed');
 
 // ═════════════ Screens ═════════════
@@ -1152,7 +1155,7 @@ function chatThreads() {
       at = last.at; const x = last.x;
       if (last.type === 'txn') {
         const verb = x.intent === 'lend' ? (x.dir === 'out' ? 'Lent' : 'Lent to you') : x.intent === 'repay' ? 'Repaid' : x.dir === 'out' ? 'Sent Securely' : 'Received Instantly';
-        sub = x.status === 'failed' ? `${inr(x.amount)} - Failed` : x.status === 'pending' ? `${inr(x.amount)} - Pending` : x.dir === 'out' ? `You : ${inr(x.amount)} - ${verb}` : `${inr(x.amount)} - ${verb}`;
+        sub = x.status === 'failed' ? `${inr(x.amount)} - Failed` : x.dir === 'out' ? `You : ${inr(x.amount)} - ${verb}` : `${inr(x.amount)} - ${verb}`;
       } else if (last.type === 'req') sub = `Requested ${inr(x.amount)}`;
       else if (last.type === 'remind') sub = `You : Reminder for ${inr(x.amount)}`;
       else sub = (x.me ? 'You : ' : '') + x.text;
@@ -1163,7 +1166,7 @@ function chatThreads() {
 }
 function chatItems(pid) {
   return [
-    ...S.txns.filter(x => x.pid === pid).map(x => ({ type:'txn', at:x.at, x })),
+    ...S.txns.filter(x => x.pid === pid && shownTxn(x)).map(x => ({ type:'txn', at:x.at, x })),
     ...S.requests.filter(x => x.pid === pid).map(x => ({ type:'req', at:x.at, x })),
     ...S.reminders.filter(x => x.pid === pid).map(x => ({ type:'remind', at:x.at, x })),
     ...S.msgs.filter(x => x.pid === pid).map(x => ({ type:'msg', at:x.at, x })),
@@ -1187,15 +1190,15 @@ SCR.chat = {
       const x = it.x;
       if (it.type === 'txn' && x.intent === 'pay') {
         const me = x.dir === 'out';
-        const st = x.status === 'failed' ? 'FAILED' : x.status === 'pending' ? 'PENDING' : me ? 'PAID' : 'RECEIVED';
-        const dot = x.status === 'failed' ? '#C62828' : x.status === 'pending' ? '#E08A00' : '#1E8E3E';
+        const st = x.status === 'failed' ? 'FAILED' : me ? 'PAID' : 'RECEIVED';
+        const dot = x.status === 'failed' ? '#C62828' : '#1E8E3E';
         body += `<button class="bub ${me ? 'me' : 'them'}" data-a="go" data-s="payment" data-id="${x.id}">
           <div class="a">${inr(x.amount)}</div>${x.note ? `<div class="nt">${esc(x.note)}</div>` : ''}
-          <div class="st"><i style="background:${dot}">${I(x.status === 'failed' ? 'x' : x.status === 'pending' ? 'clock' : 'check', 8, 4, 'style="color:#fff"')}</i>${st}</div>
+          <div class="st"><i style="background:${dot}">${I(x.status === 'failed' ? 'x' : 'check', 8, 4, 'style="color:#fff"')}</i>${st}</div>
           <span class="go">${I('back', 15, 2, 'style="transform:rotate(180deg)"')}</span><span class="tm">${fT(x.at)}</span>${me ? '<span class="me-dot">*</span>' : ''}</button>`;
       } else if (it.type === 'txn') {
         const me = x.dir === 'out', ok = x.status === 'success';
-        const stat = x.status === 'failed' ? ' · <em class="rd">Failed, not debited</em>' : x.status === 'pending' ? ' · <em class="pe">Pending</em>' : '';
+        const stat = x.status === 'failed' ? ' · <em class="rd">Failed, not debited</em>' : '';
         const goTx = `data-a="go" data-s="payment" data-id="${x.id}"`;
         if (x.intent === 'lend') {
           const l = ok && x.loanId && loan(x.loanId), lf = l ? left(l) : 0;
@@ -1337,19 +1340,18 @@ SCR.result = {
   html: p => {
     const t = S.txns.find(x => x.id === p.tid), pr = person(t.pid), d = pd(t.at), n = first(t.pid);
     const kind = t.intent === 'lend' ? 'Lend' : t.intent === 'repay' ? 'Repayment' : '';
-    const band = t.status === 'success' ? 'ok' : t.status === 'pending' ? 'pend' : 'fail';
-    const title = t.status === 'success' ? (t.intent === 'repay' ? 'Repayment Successful' : 'Payment Successful') : t.status === 'pending' ? 'Payment Pending' : 'Payment Failed';
+    const band = t.status === 'success' ? 'ok' : 'fail';
+    const title = t.status === 'success' ? (t.intent === 'repay' ? 'Repayment Successful' : 'Payment Successful') : 'Payment Failed';
     let lc = '';
     if (t.status === 'success' && t.intent !== 'pay') {
       if (!t.synced) lc = `<div class="lcard done"><span class="spin sm"></span><div class="h" style="flex:1"><span>${t.intent === 'repay' ? 'Updating your money record…' : 'Updating your Personal Ledger…'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">Your payment is complete, so there's no need to pay again. ${t.alloc ? `Your ${t.alloc.length} amounts will update` : t.intent === 'repay' && loan(t.loanId) ? `“${esc(loanTitle(loan(t.loanId)))}” will update` : 'It will be added'} using reference ${t.ref}.</small></span></div></div>`;
       else if (t.alloc) lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.alloc.length} amounts paid back<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.alloc.map(a => esc(loanTitle(loan(a.loanId)))).join(', ')} · To pay ${esc(n)}: ${inr(pBal(t.pid, 'borrowed').out)}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="lperson" data-id="${t.pid}" data-side="borrowed">View details</button></div>`;
       else { const l = loan(t.loanId); lc = `<div class="lcard done"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${t.intent === 'lend' ? 'Added to Personal Ledger' : 'Money record updated'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${t.intent === 'lend' ? `${inr(pBal(t.pid, 'lent').out)} to receive from ${esc(n)} in total` : `${esc(loanTitle(l))} · ${left(l) ? `${inr(left(l))} remaining of ${inr(l.amount)}` : `fully repaid ${inr(l.amount)}`}`}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View details</button></div>`; }
     }
-    if (t.status === 'pending') lc = `<div class="lcard"><div class="h"><i style="background:#FFF4E0;color:#B26A00">${I('clock', 16, 2)}</i>Waiting for your bank</div><p>${t.intent === 'pay' ? 'We’ll update you once your bank confirms.' : `This won't show as ${t.intent === 'lend' ? 'money lent' : 'a repayment'} until your bank confirms it. Most payments confirm within a few minutes.`}</p></div>`;
     if (t.status === 'failed') lc = `<div class="lcard"><div class="h"><i style="background:var(--red-bg);color:var(--red)">${I('alert', 16, 2)}</i>No money was debited</div><p>If any amount was debited, it'll be refunded within 3–5 working days.${t.intent !== 'pay' ? ` ${t.intent === 'lend' ? 'Nothing was added to your ledger.' : 'The remaining amount is unchanged.'}` : ''}</p></div>`;
     return `
   <div class="body" style="background:#F4F4F4">
-    <div class="ok-band ${band}"><div class="tick">${I(band === 'ok' ? 'check' : band === 'pend' ? 'clock' : 'x', 32, 3)}</div><b>${title}</b><span>${d.d} ${MONL[d.m - 1]} ${d.y} at ${fT(t.at)}</span></div>
+    <div class="ok-band ${band}"><div class="tick">${I(band === 'ok' ? 'check' : 'x', 32, 3)}</div><b>${title}</b><span>${d.d} ${MONL[d.m - 1]} ${d.y} at ${fT(t.at)}</span></div>
     <div class="okcard">
       <div class="top"><span class="pav">${I('user', 30, 2)}</span><div style="flex:1;min-width:0"><div class="nm">${esc(pr.name)}</div><div class="id">${esc(pr.upi)}</div>
         <div class="am"><b>${inr(t.amount)}</b>${kind ? `<span class="itag ${t.intent === 'lend' ? 'lend' : 'rep'}" style="font-size:12px;height:22px;padding:0 9px">${I(t.intent === 'lend' ? 'hand' : 'undo', 12, 2.2)}${kind}</span>` : t.status === 'success' ? `<button data-a="go" data-s="splitframe">Split Expense</button>` : ''}</div></div></div>
@@ -1374,7 +1376,7 @@ SCR.payment = {
     const x = S.txns.find(y => y.id === p.id), me = x.dir === 'out', l = x.loanId && loan(x.loanId);
     const nm = x.merchant || person(x.pid).name;
     const typ = x.intent === 'lend' ? (me ? `Lend · money you lent` : `Lend · money lent to you`) : x.intent === 'repay' ? (me ? 'Repayment · you paid back' : 'Repayment · paid back to you') : 'Payment';
-    const st = x.status === 'success' ? ['ok', 'Transaction Successful', 'check'] : x.status === 'pending' ? ['pend', 'Transaction Pending', 'clock'] : ['fail', 'Transaction Failed', 'x'];
+    const st = x.status === 'success' ? ['ok', 'Transaction Successful', 'check'] : ['fail', 'Transaction Failed', 'x'];
     return `${hd('Transaction Details', helpBtn)}
   <div class="body">
     <div class="tx-top"><span class="ok ${st[0]}">${I(st[2], 18, 3)}</span><div><b>${st[1]}</b><span>${fT(x.at)} on ${fD(x.at)}</span></div></div>
@@ -1392,7 +1394,7 @@ SCR.payment = {
     </div>
     ${x.alloc && x.status === 'success' ? `<div class="lcard" style="margin:8px 0 0;border-radius:0"><div class="h"><i>${I('book', 16, 2)}</i>Paid back total · ${x.alloc.length} amounts</div>${x.alloc.map(a => { const r = loan(a.loanId); return `<div class="kv"><span>${esc(loanTitle(r))} · ${fDs(r.at)}</span><b>${inr(a.amount)}</b></div>`; }).join('')}<button class="link" style="font-size:14px;margin-top:6px" data-a="go" data-s="lperson" data-id="${x.pid}" data-side="borrowed">View details</button></div>` : ''}
     ${l ? `<div class="lcard done" style="margin:8px 0 0;border-radius:0"><div class="h" style="flex:1"><i>${I('book', 16, 2)}</i><span>${x.intent === 'lend' ? 'In Personal Ledger' : 'Linked money record'}<small style="display:block;font-size:12.6px;font-weight:400;color:var(--ink-2);margin-top:2px">${esc(loanTitle(l))} · ${left(l) ? `${inr(left(l))} left of ${inr(l.amount)}` : 'Settled'}</small></span></div><button class="link" style="font-size:14px" data-a="go" data-s="loan" data-id="${l.id}">View details</button></div>` : ''}
-    ${x.intent === 'lend' && x.status !== 'success' ? `<div class="lcard" style="margin:8px 0 0;border-radius:0"><p style="margin:0">${x.status === 'pending' ? 'This Lend is waiting for bank confirmation. It will be added to your ledger once it succeeds.' : 'This Lend failed, so nothing was added to your ledger.'}</p></div>` : ''}
+    ${x.intent === 'lend' && x.status !== 'success' ? `<div class="lcard" style="margin:8px 0 0;border-radius:0"><p style="margin:0">This Lend failed, so nothing was added to your ledger.</p></div>` : ''}
     <div style="background:#fff;margin-top:8px;padding:12px 20px">
       <div style="font-size:14.6px;font-weight:600;padding:4px 0 6px">Transfer Details</div>
       <div class="kv"><span>Transaction ID</span><b>${x.ref}</b></div>
@@ -1660,7 +1662,7 @@ SCR.record = {
 // History tab
 SCR.history = {
   html: () => {
-    const list = [...S.txns].sort((a, b) => b.at.localeCompare(a.at));
+    const list = S.txns.filter(shownTxn).sort((a, b) => b.at.localeCompare(a.at));
     let lastM = '', body = '';
     for (const x of list) {
       const d = pd(x.at), m = `${MONL[d.m - 1]} ${d.y}`;
@@ -1745,13 +1747,21 @@ function bankSheet(o) {
       S.txns.push(t); save(); closeSheet();
       push('processing', { tid: t.id });
       setTimeout(() => {
-        t.status = outcome === 'failed' ? 'failed' : outcome === 'pending' ? 'pending' : 'success';
-        if (t.status === 'success') { if (outcome !== 'delayed') applyTxn(t); o.onDone && o.onDone(t); }
-        save();
-        if (top() && top().name === 'processing') replace('result', { tid: t.id });
+        if (outcome === 'pending') { t.status = 'pending'; save(); return setTimeout(() => confirmTxn(t, 'success', o.onDone), 2600); } // bank slow: keep processing
+        confirmTxn(t, outcome === 'failed' ? 'failed' : 'success', o.onDone, outcome === 'delayed');
       }, 1500);
     },
   });
+}
+
+// Bank confirmation: the only point where a payment's outcome becomes visible
+function confirmTxn(t, status, onDone, delaySync) {
+  if (t.status === 'success' || t.status === 'failed') return;
+  t.status = status;
+  if (status === 'success') { if (!delaySync) applyTxn(t); onDone && onDone(t); }
+  save();
+  if (top() && top().name === 'processing' && top().p.tid === t.id) replace('result', { tid: t.id });
+  else if (t.interrupted) { refresh(); toast(status === 'success' ? `Payment of ${inr(t.amount)} to ${first(t.pid)} successful` : `Payment of ${inr(t.amount)} to ${first(t.pid)} failed. No money was debited`); }
 }
 
 // ═════════════ Actions ═════════════
@@ -1911,7 +1921,7 @@ const FLOWS = [
   ['priya', 'Borrowed: repay Priya', 'Pay back one amount or the total', () => resetTo([['home'], ['send'], ['ledger', { tab: 'borrowed' }], ['lperson', { id: 'priya', side: 'borrowed' }]])],
   ['notify', 'Someone lends you money', 'Notification → details → explainer', () => { resetTo([['home']]); setTimeout(simLendIn, 400); }],
   ['remind-in', 'You get a reminder', 'From Priya', () => { resetTo([['home']]); setTimeout(simRemindIn, 400); }],
-  ['history', 'History', 'Pay vs Lend vs Repayment, failed, pending', () => resetTo([['history']])],
+  ['history', 'History', 'Pay vs Lend vs Repayment, failed', () => resetTo([['history']])],
   ['split', 'Split Expenses (unchanged)', 'Groups | People', () => resetTo([['home'], ['send'], ['summary', { tab: 'people' }]])],
 ];
 function openMenu() {
@@ -1919,12 +1929,12 @@ function openMenu() {
   const opt = (k, l) => `<button class="${nx === k ? 'on' : ''}" data-s="next" data-v="${k}">${l}</button>`;
   openSheet(`<div class="pmenu"><h4>Flows</h4>${FLOWS.map((x, i) => `<button class="fl2" data-s="flow" data-i="${i}"><span class="n">${i + 1}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}
     <h4>Next payment result</h4>
-    <div class="row2" style="padding-top:2px"><div class="seg3" style="flex-wrap:wrap">${opt('success', 'Success')}${opt('delayed', 'Ledger delayed')}${opt('pending', 'Pending')}${opt('failed', 'Failed')}</div></div>
+    <div class="row2" style="padding-top:2px"><div class="seg3" style="flex-wrap:wrap">${opt('success', 'Success')}${opt('delayed', 'Ledger delayed')}${opt('pending', 'Bank slow')}${opt('failed', 'Failed')}</div></div>
     <h4>Test</h4>
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 14 (no awaiting card)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 15 (no pending states)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
