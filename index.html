@@ -1520,20 +1520,18 @@ SCR.ledger = {
     const match = r => !q || person(r.id).name.toLowerCase().includes(q) || (qd.length >= 3 && person(r.id).phone.replace(/\D/g, '').includes(qd));
     const rows = all.filter(match);
     const order = (a, b) => sort === 'amount' ? b.b.out - a.b.out || b.last.localeCompare(a.last) : b.last.localeCompare(a.last);
-    const active = rows.filter(r => r.b.out > 0).sort(order), done = rows.filter(r => !r.b.out).sort((a, b) => b.last.localeCompare(a.last));
-    const showDone = q ? true : p.showDone;
-    const row = (r, settled) => `<button class="x-lrow" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}
-      <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${settled ? `Settled · ${fDs(r.last)}` : `${r.b.open} amount${r.b.open > 1 ? 's' : ''} remaining · ${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}`}</span></span>
-      ${settled ? '' : `<span class="amt ${sd.cls}">${inr(r.b.out)}</span>`}</button>`;
+    const active = rows.filter(r => r.b.out > 0).sort(order);
+    const row = r => `<button class="x-lrow" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}
+      <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${r.b.open} amount${r.b.open > 1 ? 's' : ''} remaining · ${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}</span></span>
+      <span class="amt ${sd.cls}">${inr(r.b.out)}</span></button>`;
     let body = '';
     if (!all.length) body = `<div class="x-card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 30, 1.8)}</div>
       <b>${tab === 'lent' ? 'No money lent yet' : 'Nothing borrowed'}</b>
       <p>${tab === 'lent' ? 'When you lend with <b>Lend</b>, the person and amount are tracked here until it’s repaid. Regular payments are never added.' : 'When someone lends you money on PhonePe, it shows up here with what’s left to pay.'}</p></div></div>`;
-    else if (q && !rows.length) body += `<div class="x-card"><div class="empty" style="padding:26px 24px"><p>No one in ${sd.tab} matches “${esc(p.q.trim())}”.</p><button class="link" style="margin-top:8px;font-size:14px" data-a="lclear">Clear search</button></div></div>`;
+    else if (q && !active.length) body += `<div class="x-card"><div class="empty" style="padding:26px 24px"><p>No one in ${sd.tab} matches “${esc(p.q.trim())}”.</p><button class="link" style="margin-top:8px;font-size:14px" data-a="lclear">Clear search</button></div></div>`;
     else {
       if (active.length) body += `<div class="x-card"><div class="x-ch"><b class="dirh">${dirIcon(tab === 'lent' ? 'in' : 'out')}${sd.due}</b><span class="x-sum">${active.length} ${active.length === 1 ? 'person' : 'people'}</span></div>${active.map(r => row(r)).join('')}</div>`;
       else if (!q) body += `<div class="x-card"><div class="empty" style="padding:22px 24px"><p>Nothing ${tab === 'lent' ? 'to receive' : 'to pay'} right now.</p></div></div>`;
-      if (done.length) body += `<div class="x-card"><div class="x-ch"><b>${done.length} Settled</b><button class="link" data-a="lsettled">${showDone ? 'Hide' : 'View'}</button></div>${showDone ? done.map(r => row(r, true)).join('') : ''}</div>`;
     }
     const tools = all.length > 0 ? `<div class="x-tools"><label class="x-search">${I('search', 17, 1.8)}<input data-f="q" value="${esc(p.q || '')}" placeholder="Search name or number" aria-label="Search people in ${sd.tab}"></label>
       <button class="x-dd" style="width:auto;padding:0 10px;margin:0" data-a="lsort">${sort === 'amount' ? 'Highest' : 'Recent'} ${I('down', 12, 2)}</button></div>` : '';
@@ -1776,7 +1774,6 @@ const A = {
   tab: b => { const k = b.dataset.k; if (k === 'search') return toast("Search isn't part of this prototype"); resetTo([[k]]); },
   stab: b => { top().p.tab = b.dataset.k; refresh(); },
   ltab: b => { top().p.tab = b.dataset.k; refresh(); },
-  lsettled: () => { top().p.showDone = !top().p.showDone; refresh(); },
   lclear: () => { top().p.q = ''; refresh(); },
   lsort: () => {
     const cur = top().p.sort || 'recent';
@@ -1935,7 +1932,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 17 (Pay back prefill)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 18 (no settled card)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
