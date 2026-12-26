@@ -1935,7 +1935,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 19 Dec · build 17 (Pay back prefill)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 17 (Pay back prefill)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
