@@ -703,14 +703,15 @@ svg.dir{display:block;flex:none}
 .x-rech + .x-mon{padding-top:12px}
 .x-rec + .x-mon{padding-top:12px}
 .x-rec{height:75px;padding:0 12px 0 20px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s}
-.x-rec.open{height:88px}
+.x-rec.open{height:100px}
 .x-rec:active{background:#F5F5F5}
 .x-rec:focus-visible{outline:2px solid var(--purple-ink);outline-offset:-2px}
 .x-rec .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .x-rec .r{margin-left:10px}
 .x-rec .r small.x-done{color:#999}
 .x-rec .x-chev{margin-left:8px}
-.x-rep{display:inline-block;margin-top:6px;font-size:12.8px;font-weight:600;color:var(--purple-ink);padding:2px 0;line-height:16px}
+.x-rep{position:relative;display:inline-grid;width:auto;height:30px;margin-top:8px;padding:0 12px;font-size:13px;text-transform:none;letter-spacing:0}
+.x-rep::before{content:"";position:absolute;inset:-7px -4px}
 .x-total{margin-top:16px;height:40px;font-size:14px}
 .x-scope{margin-top:8px;line-height:16px}
 .x-scope b{font-weight:600;color:#555}
@@ -1555,7 +1556,7 @@ SCR.lperson = {
       if (m !== lastM) { list += `<div class="x-mon">${m}</div>`; lastM = m; }
       const open = !lentSide && lf;
       const rp = repaid(l);
-      list += `<div class="x-hrow x-rec ${open ? 'open' : ''} ${lf ? '' : 'done'}" role="button" tabindex="0" data-a="go" data-s="loan" data-id="${l.id}" aria-label="${esc(loanTitle(l))}, ${lf ? `${inr(lf)} remaining` : 'settled'}. Open details"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${lf && rp ? `${inr(rp)} of ${inr(l.amount)} repaid` : `${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'}`}</span>${open ? `<button class="x-rep" data-a="repayloan" data-id="${l.id}" data-amt="${lf}">Repay this amount</button>` : ''}</span>
+      list += `<div class="x-hrow x-rec ${open ? 'open' : ''} ${lf ? '' : 'done'}" role="button" tabindex="0" data-a="go" data-s="loan" data-id="${l.id}" aria-label="${esc(loanTitle(l))}, ${lf ? `${inr(lf)} remaining` : 'settled'}. Open details"><span class="x-dt"><b>${x.d}</b><span>${MON[x.m - 1]}</span></span><span class="who"><span class="t">${esc(loanTitle(l))}</span><span class="s">${lf && rp ? `${inr(rp)} of ${inr(l.amount)} repaid` : `${inr(l.amount)} ${lentSide ? 'lent' : 'borrowed'}`}</span>${open ? `<button class="btn ghost x-rep" data-a="repayloan" data-id="${l.id}" data-amt="${lf}">Repay this amount</button>` : ''}</span>
         <span class="r">${lf ? `<small class="${lentSide ? 'g' : 'rd'}">Remaining</small><b class="${lentSide ? 'g' : 'rd'}">${inr(lf)}</b>` : '<small class="x-done">Settled</small>'}</span><span class="x-chev">${I('right', 16, 1.5)}</span></div>`;
     }
     const reminded = remindedToday(id);
@@ -1927,7 +1928,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 22 (dates only in ledger list)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 23 (Repay this amount button)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
