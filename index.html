@@ -1398,7 +1398,6 @@ SCR.payment = {
     ${x.intent === 'lend' && x.status !== 'success' ? `<div class="lcard" style="margin:8px 0 0;border-radius:0"><p style="margin:0">This Lend failed, so nothing was added to your ledger.</p></div>` : ''}
     <div style="background:#fff;margin-top:8px;padding:12px 20px">
       <div style="font-size:14.6px;font-weight:600;padding:4px 0 6px">Transfer Details</div>
-      <div class="kv"><span>Transaction ID</span><b>${x.ref}</b></div>
       <div class="kv"><span>${me ? 'Debited from' : 'Credited to'}</span><b>${BANK}</b></div>
     </div>
     <div style="height:24px"></div>
@@ -1586,14 +1585,12 @@ SCR.loan = {
     const l = loan(p.id);
     if (!l) return `${hd('Payment details')}<div class="body"><p class="note" style="padding:20px">This record no longer exists.</p></div>`;
     const lentSide = l.side === 'lent', n = first(l.pid), lf = left(l), rp = repaid(l), pct = Math.round(rp / l.amount * 100);
-    const t0 = txnByRef(l.txnRef);
     let run = l.amount;
-    const steps = [`<div class="tl-i"><span class="tl-d ${lentSide ? 'up' : 'dn'}">${I(lentSide ? 'up' : 'dn', 12, 2.6)}</span><div class="tl-b"><div class="tl-r"><b>${lentSide ? `Lent to ${esc(n)}` : `${esc(n)} lent you`}</b><b>${inr(l.amount)}</b></div><div class="tl-s">${fD(l.at)}, ${fT(l.at)} · via PhonePe <span class="vfy">${I('shield', 11, 2.2)}Confirmed</span></div>${t0 ? `<button class="link tl-l" data-a="go" data-s="payment" data-id="${t0.id}">${t0.ref}</button>` : ''}</div></div>`];
+    const steps = [`<div class="tl-i"><span class="tl-d ${lentSide ? 'up' : 'dn'}">${I(lentSide ? 'up' : 'dn', 12, 2.6)}</span><div class="tl-b"><div class="tl-r"><b>${lentSide ? `Lent to ${esc(n)}` : `${esc(n)} lent you`}</b><b>${inr(l.amount)}</b></div><div class="tl-s">${fD(l.at)}, ${fT(l.at)} · via PhonePe <span class="vfy">${I('shield', 11, 2.2)}Confirmed</span></div></div></div>`];
     for (const r of repsOf(l.id)) {
       run -= r.amount;
-      const t = r.txnRef && txnByRef(r.txnRef);
       const src = r.by === 'phonepe' ? `via PhonePe <span class="vfy">${I('shield', 11, 2.2)}Confirmed</span>` : r.by === 'you' ? `<span class="rec">${I('pen', 11, 2.2)}Recorded by you · ${METHOD[r.method]}</span>` : `<span class="rec">${I('pen', 11, 2.2)}Recorded by ${esc(n)} · ${METHOD[r.method]}</span>`;
-      steps.push(`<div class="tl-i"><span class="tl-d rp">${I('undo', 12, 2.4)}</span><div class="tl-b"><div class="tl-r"><b>${lentSide ? `${esc(n)} repaid` : 'You repaid'}</b><b>−${inr(r.amount)}</b></div><div class="tl-s">${fD(r.at)}${r.by === 'phonepe' ? ', ' + fT(r.at) : ''} · ${src}</div>${r.note ? `<div class="tl-s">“${esc(r.note)}”</div>` : ''}<div class="tl-s">Left after: <b>${run ? inr(run) : 'Settled'}</b></div>${t ? `<button class="link tl-l" data-a="go" data-s="payment" data-id="${t.id}">${t.ref}</button>` : ''}</div></div>`);
+      steps.push(`<div class="tl-i"><span class="tl-d rp">${I('undo', 12, 2.4)}</span><div class="tl-b"><div class="tl-r"><b>${lentSide ? `${esc(n)} repaid` : 'You repaid'}</b><b>−${inr(r.amount)}</b></div><div class="tl-s">${fD(r.at)}${r.by === 'phonepe' ? ', ' + fT(r.at) : ''} · ${src}</div>${r.note ? `<div class="tl-s">“${esc(r.note)}”</div>` : ''}<div class="tl-s">Left after: <b>${run ? inr(run) : 'Settled'}</b></div></div></div>`);
     }
     if (lentSide) S.reminders.filter(r => r.pid === l.pid && r.at >= l.at).forEach(r => steps.push(`<div class="tl-i"><span class="tl-d rm">${I('bell', 12, 2.2)}</span><div class="tl-b"><div class="tl-r"><b style="font-weight:500">Reminder sent</b></div><div class="tl-s">${fD(r.at)}, ${fT(r.at)} · ${inr(r.amount)} remaining then</div></div></div>`));
     const lastRep = repsOf(l.id).pop();
@@ -1932,14 +1929,14 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 18 (no settled card)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 20 (no transaction IDs)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
       const t = [...S.txns].reverse().find(x => x.status === 'success' && (x.intent === 'lend' || x.intent === 'repay') && x.dir === 'out');
       if (!t) return toast('Make a Lend or repayment first');
       const before = S.loans.length + S.repays.length, r = applyTxn(t); save(); closeSheet(); refresh();
-      toast(r === 'dup' && S.loans.length + S.repays.length === before ? `Confirmation for ${t.ref} replayed. Already recorded, nothing duplicated.` : 'Synced');
+      toast(r === 'dup' && S.loans.length + S.repays.length === before ? 'Confirmation replayed. Already recorded, nothing duplicated.' : 'Synced');
     },
     reset: () => { S = seed(false); save(); closeSheet(); resetTo([['home'], ['send'], ['ledger', { tab: 'lent' }]]); toast('Sample data restored'); },
     empty: () => { S = seed(true); save(); closeSheet(); resetTo([['home'], ['send'], ['ledger', { tab: 'lent' }]]); toast('Started as a new user'); },
