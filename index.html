@@ -1521,7 +1521,7 @@ SCR.ledger = {
     const order = (a, b) => sort === 'amount' ? b.b.out - a.b.out || b.last.localeCompare(a.last) : b.last.localeCompare(a.last);
     const active = rows.filter(r => r.b.out > 0).sort(order);
     const row = r => `<button class="x-lrow" data-a="go" data-s="lperson" data-id="${r.id}" data-side="${tab}">${av(r.id, 34)}
-      <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${r.b.open} amount${r.b.open > 1 ? 's' : ''} remaining · ${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}</span></span>
+      <span class="who"><span class="nm">${esc(person(r.id).name)}</span><span class="sub">${relDay(r.last) === 'Today' || relDay(r.last) === 'Yesterday' ? relDay(r.last) : fDs(r.last)}</span></span>
       <span class="amt ${sd.cls}">${inr(r.b.out)}</span></button>`;
     let body = '';
     if (!all.length) body = `<div class="x-card"><div class="empty"><div class="ill">${I(tab === 'lent' ? 'hand' : 'book', 30, 1.8)}</div>
@@ -1927,7 +1927,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 21 (no Left after)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 22 (dates only in ledger list)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
