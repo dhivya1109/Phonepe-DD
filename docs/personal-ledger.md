@@ -83,6 +83,7 @@ The Split Expense Summary, including its People tab, is unchanged.
 - The person's overall amount ("To receive from Arun ₹1,000" / "To pay Priya ₹2,000") is shown once, in the top card. The card holds no breakdown (no Lent − Repaid = Remaining bar, no "N amounts remaining" note); on the To pay side it also carries the one person-level action, **Pay back total**.
 - **Money records** follows directly as a plain heading (no subtitle, no card) and lists each record in PhonePe's Split History row: date tile, purpose, then the record's own figures: "₹500 lent", or "₹500 of ₹1,000 repaid" when part is paid. On the right is that record's **Remaining ₹X** in green or red, or a grey **Settled**.
 - The whole row is tappable (with a chevron, Enter/Space works too) and opens Payment details. **Repay** inside a To pay row is a separate tap target and opens repayment for that record only.
+- Borrowed records in the list show only the name and "₹X remaining" (neutral colour), with **Repay** on the right; the original amount and history live on Payment details. Fully repaid records read "Fully repaid" and have no button.
 - Settled records stay in the list. The header total always equals the sum of the records' remaining amounts.
 
 ## 6. Edge cases and decisions
