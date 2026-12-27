@@ -696,11 +696,11 @@ svg.dir{display:block;flex:none}
 .lsum button b{display:flex;align-items:center;gap:12px}
 .x-ch b.dirh{display:flex;align-items:center;gap:8px}
 /* Personal Ledger hierarchy: summary → tabs → name & amount → supporting text */
-.lsum{height:62px}
+.lsum{height:58px}
 .lsum button{gap:3px}
 .lsum button span{font-size:13px;font-weight:400;line-height:16px}
-.lsum button b{font-size:21px;font-weight:600;line-height:26px;gap:8px}
-.lsum .vr{height:32px}
+.lsum button b{font-size:18px;font-weight:600;line-height:23px;gap:7px}
+.lsum .vr{height:30px}
 .ltabs{height:40px}
 .ltabs button{font-size:15px;font-weight:500}
 .ltabs button.on::after{height:2px;border-radius:1px}
@@ -1560,7 +1560,7 @@ SCR.ledger = {
     const tools = all.length > 0 ? `<div class="x-tools"><label class="x-search">${I('search', 16, 1.8)}<input data-f="q" value="${esc(p.q || '')}" placeholder="Search name or number" aria-label="Search people in ${sd.tab}"></label>
       <button class="x-dd" style="width:auto;padding:0 10px;margin:0" data-a="lsort">${sort === 'amount' ? 'Highest' : 'Recent'} ${I('down', 12, 2)}</button></div>` : '';
     return `${hd('Personal Ledger', helpBtn, '')}
-  <div class="lsum"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent"><span>To receive</span><b>${inr(L)}${dirIcon('in', 12)}</b></button><span class="vr"></span><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed"><span>To pay</span><b>${inr(B)}${dirIcon('out', 12)}</b></button></div>
+  <div class="lsum"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent"><span>To receive</span><b>${inr(L)}${dirIcon('in', 13)}</b></button><span class="vr"></span><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed"><span>To pay</span><b>${inr(B)}${dirIcon('out', 13)}</b></button></div>
   <div class="tabs ltabs" role="tablist"><button class="${tab === 'lent' ? 'on' : ''}" data-a="ltab" data-k="lent" role="tab">Lent</button><button class="${tab === 'borrowed' ? 'on' : ''}" data-a="ltab" data-k="borrowed" role="tab">Borrowed</button></div>
   <div class="body led">${tools}${body}<p class="note" style="padding:14px 20px;display:flex;gap:6px">${I('info', 14, 2)}<span>To receive and To pay are kept separate and never cancel each other out.</span></p></div>
   ${tab === 'lent' ? `<div class="foot"><button class="btn" data-a="go" data-s="pickp" data-mode="lend">Lend Money</button></div>` : ''}`;
@@ -1955,7 +1955,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 27 (ledger hierarchy refined)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 28 (18px summary)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
