@@ -6,12 +6,28 @@ These are the working notes behind `case-study/index.html`: what evidence the ca
 
 | Source | Status | Used for |
 |---|---|---|
-| Your six ChatGPT share links | **Not readable from this environment** (chatgpt.com was unreachable), so nothing from them is quoted | The `todo` boxes in the case study mark where an excerpt would strengthen a turning point |
+| Your six ChatGPT share links | Read after you allowed chatgpt.com (images inside them weren't loaded) | 12 quotes, and correct credit for who proposed and who rejected each idea |
 | Your briefs in the Claude session (Lend intent, no oldest-first, no manual loans, wording, hierarchy, pixel fidelity, and so on) | Read | Rules, the reasons behind them, and what was rejected |
 | Git history of the prototype (41 commits, 17 Dec to 27 Dec 2026) | Read | Dates and what changed in each version |
 | Past builds rendered from git | Rendered | Every "Before" and "Rejected" screen, and the iteration archive, is a real past build rather than a mock-up |
 | Final prototype (build 29) | Rendered | The journey screens |
 | Your Split Expense Summary screenshot | Measured | Type and spacing values in the UI system section |
+
+### ChatGPT conversations (what each one contains)
+| Share | Started | Contents used |
+|---|---|---|
+| …6eb4 "PhonePe User Flow" | 17 Dec, 11:43 | Your four starting ideas, including the lending question. The no-survey caveat. Your early choice "Adding transactions: both". ChatGPT's first IA (Split → Individual / People) |
+| …f968 "PhonePe User Flow (1)" | 17 Dec, 16:19 | ChatGPT recommends the People section. Your "list is big, like 10 numbers" concern. "Separate by purpose, not by people". The payment-linked reframe. The critique ("a successful payment doesn't automatically mean a loan") and its reversal. The explanatory (not acknowledgement) notification. Oldest-first suggested as an allocation rule. Your "No, that can't be made" reply |
+| …2f2e "PhonePe User Flow (2)" | 17 Dec, 17:20 | ChatGPT's "You're right… manual loan creation"; trust score 7 → 8.5. The Lend-intent brief sent to Claude ("Do not blindly assume… People tab") |
+| …d39c "Review PhonePe UI Designs" | 19 Dec, 15:36 | Design review of the built screens. "Oldest is first" flagged. Your "there is no proper rule like the oldest loan must be repaid first" |
+| …ca88 "Review PhonePe UI Designs (1)" | 19 Dec, 16:37 | Direction icons. Pay back total (raised by you). "Loan" sounds formal. Your critiques: pending, settled counts, affordance, "₹700 left" rows, transaction IDs, the Pay back control. ChatGPT advising against a bare "Repay" |
+| …83ec "Review PhonePe UI Designs (2)" | Fri 25 Dec, 14:40 | The Lend copy: you rejected the "You're sending real money" suggestion |
+
+### Credit, corrected after reading the conversations
+- **Manual record creation and the People placement** were ChatGPT's early recommendations, and you initially chose "both" too. You reversed both decisions the same day.
+- **Oldest-first** was suggested by ChatGPT, built by Claude, and rejected by you on 19 Dec.
+- **Pay back total, the move away from "loan" wording, and most of Story 5** started with your critiques.
+- **Accepted from ChatGPT:** "separate by purpose, not by people"; "Record repayment" naming; an explainer for first-time borrowers; "simplify visible statuses, not the underlying validation".
 
 ### How the journey images were made
 - The prototype runs on one device as "you". Arun's phone and Kavya's phone were rendered as two separate sessions.
@@ -66,7 +82,7 @@ The others are cut from the main narrative:
 
 ## 3. What you still need to provide
 
-1. **ChatGPT excerpts** for the two `todo` boxes (Story 2, and the "Who did what" card). Short quotes that show you challenging an idea work best. Paste the text here and I'll place it.
+1. ~~ChatGPT excerpts~~: done, 12 quotes placed.
 2. **Your name, email, LinkedIn and portfolio link** for the footer placeholder.
 3. **Optional:** a screenshot of the real PhonePe Pay / Split entry points. Story 1 currently uses the prototype's Split screen, which reproduces PhonePe's.
 4. **Optional:** a cover image or project thumbnail for your portfolio grid. The hero preview strip already works as one.
@@ -96,7 +112,7 @@ The others are cut from the main narrative:
 | Alternatives and trade-offs | ✓ | Tables in Stories 1, 2 and 4; IA options in Story 3 |
 | Each story reveals reasoning | ✓ | Every story has a Turning point block |
 | The archive explains rejections | ✓ | Each version has a "what was wrong" line |
-| My decisions vs AI execution | ✓ | "Who did what" section; AI proposals I rejected are named |
+| My decisions vs AI execution | ✓ | "Who did what" section and dated quotes, labelled "Me" or "ChatGPT"; accepted and rejected AI proposals are both named |
 | Claims honest and supported | ✓, with caveats | Value framed as hypotheses; the open issue (calculation bar on Pay back) left visible; simulated sides of the journey disclosed; the reason for the revert isn't invented |
 
 **Fixed during the audit:**
