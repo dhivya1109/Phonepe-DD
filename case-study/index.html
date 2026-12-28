@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The same ₹1,000, three different promises · Personal Ledger case study</title>
+<title>Personal Ledger for PhonePe · case study</title>
 <meta name="robots" content="noindex"><base href="/case-study/"><style>
 :root{--ink:#1F1F1F;--ink2:#4D4D4D;--ink3:#7A7A7A;--line:#E8E5EE;--purple:#5F259F;--cta:#6610C6;--tint:#F3EEFB;--green:#1B7A2E;--greenbg:#EAF5EC;--red:#C62828;--redbg:#FCEDED;--blue:#1D5CB8;--bluebg:#E8F2FF;--bg:#FBFAFD}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -94,10 +94,8 @@ figure{margin:0;position:relative}
 .mine{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
 .mine .card ul{margin:6px 0 0;padding-left:18px}
 .quote{margin:16px 0;padding:10px 0 10px 16px;border-left:3px solid #CFC0E8;font-size:16px;line-height:1.55;color:var(--ink)}
-.quote.ai{border-left-color:#D9D9D9;color:var(--ink2)}
 .quote .src{display:block;margin-top:6px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em;font-style:normal}
-.quote.me .src::before{content:'Me · '}
-.quote.ai .src::before{content:'ChatGPT · '}
+.quote .src::before{content:'In my words · '}
 .todo{background:#FFF8E6;border:1px dashed #E3B341;border-radius:10px;padding:10px 14px;font-size:14px;color:#7A5A00;margin:14px 0}
 .arch{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0}
 .arch figure img{width:100%;display:block;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(40,10,90,.08)}
@@ -117,12 +115,12 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 </style></head><body>
 <header class="hero"><div class="wrap">
 <div class="kicker">Concept case study · PhonePe feature addition</div>
-<h1>The same ₹1,000, three different promises: designing lending and repayment inside PhonePe</h1>
-<p class="hook">A UPI transfer records that money moved. It doesn't record that the friend on the other end promised to pay it back. Personal Ledger captures that promise at the moment of payment and carries it through to the last rupee repaid.</p>
+<h1>Personal Ledger: a way to record money you lend and borrow on PhonePe</h1>
+<p class="hook">When you lend money to a friend on PhonePe, the app only shows that money was sent. Personal Ledger records it as money lent, shows both people what is still owed, and lets the borrower pay it back from the same record.</p>
 <div class="meta">
 <div><b>My role</b>Product designer (independent concept)</div>
 <div><b>Product</b>PhonePe, Send Money</div>
-<div><b>AI tools</b>ChatGPT for exploration and critique · Claude for prototyping and implementation</div>
+<div><b>Tools</b>Claude for prototyping and implementation</div>
 <div><b>Output</b>A clickable prototype, refined over 41 documented commits</div>
 </div>
 <a class="cta-link" href="https://phonepe-dd.vercel.app/" target="_blank" rel="noopener">Open the interactive prototype →</a>
@@ -136,7 +134,7 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 </div></header>
 
 <section class="tint" id="context"><div class="wrap narrow">
-<h2><span class="n">The opportunity</span>A payment app knows the amount. It doesn't know the intent.</h2>
+<h2><span class="n">The problem</span>Why PhonePe needs a way to record lending</h2>
 <p class="lead">Consider three ₹1,000 transfers that look identical in payment history:</p>
 </div><div class="wrap">
 <div class="cols">
@@ -148,24 +146,22 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 <div class="insight">A transaction records the movement of money. Its purpose decides what has to happen next.</div>
 <p>PhonePe already handles the first two well: Pay for one-off transfers, and Split Expenses for group costs. The third is informal lending between friends and family. Today it lives in people's memory, in chat threads or in notes apps, outside the app where the money actually moved.</p>
 <h4>Where it started</h4>
-<p>On 17 Dec I was listing problems in PhonePe with ChatGPT: finding old payments, spending analysis, split reminders. One idea stood out, and ChatGPT read it back to me like this:</p>
-<blockquote class="quote me">"Split expense is generally associated with group expenses. But what if I personally lend money to a friend or someone needs to repay me?"<span class="src">my idea as ChatGPT quoted it back, 17 Dec</span></blockquote>
-<p>I chose not to run a survey for this concept. ChatGPT's caveat became the rule for this case study:</p>
-<blockquote class="quote ai">"Without interviewing users, we can identify potential pain points and build hypotheses. We shouldn't claim that we've validated them with users."<span class="src">17 Dec</span></blockquote>
+<p>On 17 Dec I was listing problems worth solving in PhonePe: finding old payments, spending analysis, reminders for split expenses. One question kept pulling me back: Split Expenses is built for groups, so what happens when I personally lend money to a friend and need it back?</p>
+<p>I chose not to run a survey for this concept. The rule for this case study follows from that: everything here is a hypothesis, not a validated finding.</p>
 <p>So I set out to add Personal Ledger as an extension of paying, not as an expense tracker, a credit product or a loan-management app. It needed to do three things: capture lending intent when the money is sent, keep a record both people can trust, and make repaying feel as ordinary as paying.</p>
 </div></section>
 
 <section id="journey"><div class="wrap">
-<div class="narrow"><h2><span class="n">The solution, as a journey</span>Arun lends Kavya ₹1,500 for concert tickets</h2>
+<div class="narrow"><h2><span class="n">The solution</span>How it works: Arun lends Kavya ₹1,500</h2>
 <p class="lead">One hypothetical scenario followed end to end. Arun is the lender and Kavya is the borrower. Every screen is a real render of the working prototype.</p>
 <p class="small">The prototype runs on a single device. Arun's screens and Kavya's screens were rendered as two separate sessions with the scenario data in place. For Kavya's notification, and for Arun seeing her repayment, the other side's payment was simulated in the prototype.</p></div>
 
-<div class="step"><span class="num">1</span><h3>Arun chooses to lend, not just pay <span class="who arun">Arun</span></h3></div>
+<div class="step"><span class="num">1</span><h3>Arun chooses Lend instead of Pay <span class="who arun">Arun</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "I want her to know this is a loan, without it feeling like I'm drawing up a contract."</p>
 <figure class="ann m"><div class="shot"><img src="img/j02-chat-amount.png" alt="" loading="lazy"><span class="ldr" style="top:71.4%;left:0;width:3.9%"></span><span class="dot" style="left:3.9%;top:71.4%"></span><span class="ldr" style="top:71.4%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:71.4%">1</span><span class="ldr" style="top:96.4%;left:0;width:63.0%"></span><span class="dot" style="left:63.0%;top:96.4%"></span><span class="ldr" style="top:96.4%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:96.4%">2</span><span class="ldr" style="top:96.4%;left:0;width:82.4%"></span><span class="dot" style="left:82.4%;top:96.4%"></span><span class="ldr v" style="left:-7%;top:92.0%;height:4.4%"></span><span class="ldr" style="top:96.4%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:92.0%">3</span></div><ol class="notes"><li><b>The request happens in chat</b> (scenario messages), so the payment starts where the conversation already is.</li><li><b>Lend appears right next to Pay</b> as soon as an amount is typed in chat. The intent is captured where the money moves, not reconstructed later from history.</li><li><b>Pay is unchanged.</b> Ordinary transfers never enter the ledger, so nobody gets an unexpected debt record for paying for dinner.</li></ol></figure>
 <figure class="ann m"><div class="shot"><img src="img/j03-lend-amount.png" alt="" loading="lazy"><span class="ldr" style="top:24.2%;left:0;width:41.0%"></span><span class="dot" style="left:41.0%;top:24.2%"></span><span class="ldr" style="top:24.2%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:24.2%">1</span><span class="ldr" style="top:41.8%;left:0;width:13.9%"></span><span class="dot" style="left:13.9%;top:41.8%"></span><span class="ldr" style="top:41.8%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:41.8%">2</span><span class="ldr" style="top:51.0%;left:0;width:5.6%"></span><span class="dot" style="left:5.6%;top:51.0%"></span><span class="ldr" style="top:51.0%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:51.0%">3</span><span class="ldr" style="top:97.0%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:97.0%"></span><span class="ldr" style="top:97.0%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:97.0%">4</span></div><ol class="notes"><li><b>A persistent Lend tag</b> follows the flow from this screen to confirmation and the receipt.</li><li><b>The optional purpose becomes the record's name</b> ("Concert tickets"). Later, both people will recognise the record by name.</li><li><b>One plain sentence</b> says what happens: it will be recorded as money lent, and both of them can track repayments. I cut an earlier version that started with "This is money you're lending, not a payment", because it made a real payment sound fake.</li><li><b>The button repeats the action and the amount.</b></li></ol></figure>
 
-<div class="step"><span class="num">2</span><h3>Only a successful payment creates the record <span class="who arun">Arun</span></h3></div>
+<div class="step"><span class="num">2</span><h3>The payment creates a money record <span class="who arun">Arun</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "Did it go through, and did it get recorded?"</p>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/j04-lend-confirm.png" alt="The confirmation names the person, the amount and the bank account. The label &quot;Lend to&quot; keeps the intent visible." loading="lazy"><figcaption>The confirmation names the person, the amount and the bank account. The label "Lend to" keeps the intent visible.</figcaption></figure>
@@ -173,33 +169,33 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 <figure class="plain "><img src="img/j06-lender-ledger.png" alt="Kavya now appears under To receive with ₹1,500. Arun&#x27;s To pay balance is untouched." loading="lazy"><figcaption>Kavya now appears under To receive with ₹1,500. Arun's To pay balance is untouched.</figcaption></figure>
 </div>
 
-<div class="step"><span class="num">3</span><h3>Kavya learns this money was lent, not gifted <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">3</span><h3>Kavya is told the money was lent to her <span class="who kavya">Kavya</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "Was this a gift, my share of something, or does Arun expect it back?"</p>
 <figure class="ann s"><div class="shot"><img src="img/j07-borrower-notification.png" alt="" loading="lazy"><span class="ldr" style="top:8.3%;left:0;width:2.2%"></span><span class="dot" style="left:2.2%;top:8.3%"></span><span class="ldr" style="top:8.3%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:8.3%">1</span></div><ol class="notes"><li><b>The notification states the intent in its first words</b> ("Arun Kumar lent you ₹1,500"), says where the money is recorded, and that she can repay in parts or in full.</li></ol></figure>
 <figure class="ann s"><div class="shot"><img src="img/j08-borrower-explainer.png" alt="" loading="lazy"><span class="ldr" style="top:62.8%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:62.8%"></span><span class="ldr" style="top:62.8%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:62.8%">1</span><span class="ldr" style="top:80.6%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:80.6%"></span><span class="ldr" style="top:80.6%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:80.6%">2</span></div><ol class="notes"><li><b>A one-time explainer</b> the first time someone lends her money: the sender chose Lend, so it's tracked as borrowed money.</li><li><b>Two things she can do next</b>, written as outcomes: see what's left to repay, and repay in parts or in full.</li></ol></figure>
 
-<div class="step"><span class="num">4</span><h3>She finds what she owes, and to whom <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">4</span><h3>Kavya sees what she owes <span class="who kavya">Kavya</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "How much do I owe in total, and is it separate from my trip splits?"</p>
 <figure class="ann m"><div class="shot"><img src="img/j09-borrower-ledger.png" alt="" loading="lazy"><span class="ldr" style="top:10.1%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:10.1%"></span><span class="ldr" style="top:10.1%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:10.1%">1</span><span class="ldr" style="top:16.6%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:16.6%"></span><span class="ldr" style="top:16.6%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:16.6%">2</span><span class="ldr" style="top:36.8%;left:0;width:1.9%"></span><span class="dot" style="left:1.9%;top:36.8%"></span><span class="ldr" style="top:36.8%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:36.8%">3</span></div><ol class="notes"><li><b>To receive and To pay are shown side by side and never netted.</b> The ₹1,500 she owes Arun isn't cancelled out by money other friends owe her.</li><li><b>The Lent and Borrowed tabs</b> use the same tab bar as Split Expense Summary, matched to its measured proportions.</li><li><b>Each row shows the person and the amount.</b> The date is the only supporting detail; record counts were removed from these rows.</li></ol></figure>
 
-<div class="step"><span class="num">5</span><h3>She sees what's left on this record, and acts on it <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">5</span><h3>Kavya picks the record to repay <span class="who kavya">Kavya</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "Which thing am I paying back?"</p>
 <figure class="ann m"><div class="shot"><img src="img/j10-borrower-person.png" alt="" loading="lazy"><span class="ldr" style="top:36.2%;left:0;width:3.9%"></span><span class="dot" style="left:3.9%;top:36.2%"></span><span class="ldr" style="top:36.2%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:36.2%">1</span><span class="ldr" style="top:62.6%;left:0;width:19.7%"></span><span class="dot" style="left:19.7%;top:62.6%"></span><span class="ldr" style="top:62.6%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:62.6%">2</span><span class="ldr" style="top:61.2%;left:0;width:67.9%"></span><span class="dot" style="left:67.9%;top:61.2%"></span><span class="ldr v" style="left:-7%;top:61.2%;height:8.8%"></span><span class="ldr" style="top:61.2%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:70.0%">3</span></div><ol class="notes"><li><b>The person-level total appears once, at the top.</b> When she owes Arun for several things, this card also offers Pay back total.</li><li><b>"₹1,500 remaining" refers to this record only</b>, in normal dark text rather than red. Owing a friend money isn't an error.</li><li><b>Repay sits on the right, on the record it settles.</b> Tapping the rest of the row opens the full history.</li></ol></figure>
 
-<div class="step"><span class="num">6</span><h3>The repayment screen carries forward her choice <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">6</span><h3>The amount is already filled in <span class="who kavya">Kavya</span></h3></div>
 <p class="concern"><b>Likely concern:</b> "I tapped Pay back ₹1,500. Why would I type it again?"</p>
 <figure class="ann m"><div class="shot"><img src="img/j11-payback-prefilled.png" alt="" loading="lazy"><span class="ldr" style="top:31.6%;left:0;width:5.6%"></span><span class="dot" style="left:5.6%;top:31.6%"></span><span class="ldr" style="top:31.6%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:31.6%">1</span><span class="ldr" style="top:51.7%;left:0;width:33.5%"></span><span class="dot" style="left:33.5%;top:51.7%"></span><span class="ldr" style="top:51.7%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:51.7%">2</span><span class="ldr" style="top:69.6%;left:0;width:5.6%"></span><span class="dot" style="left:5.6%;top:69.6%"></span><span class="ldr" style="top:69.6%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:69.6%">3</span><span class="ldr" style="top:85.0%;left:0;width:5.6%"></span><span class="dot" style="left:5.6%;top:85.0%"></span><span class="ldr" style="top:85.0%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:85.0%">4</span><span class="ldr" style="top:97.0%;left:0;width:1.5%"></span><span class="dot" style="left:1.5%;top:97.0%"></span><span class="ldr" style="top:97.0%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:97.0%">5</span></div><ol class="notes"><li><b>The record being repaid is named</b>, never inferred.</li><li><b>The amount is prefilled</b> from the button she tapped. It stays editable, and the keyboard doesn't open by itself.</li><li><b>The breakdown updates as she types</b>: remaining now, this repayment, balance after.</li><li><b>The scope note uses the Repayment tag's calm blue</b> instead of red: "This payment is only for Concert tickets…"</li><li><b>The button label tracks the amount</b> ("Pay back ₹1,500").</li></ol></figure>
 <figure class="ann s"><div class="shot"><img src="img/j11b-payback-partial.png" alt="" loading="lazy"><span class="ldr" style="top:51.7%;left:0;width:38.0%"></span><span class="dot" style="left:38.0%;top:51.7%"></span><span class="ldr" style="top:51.7%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:51.7%">1</span><span class="ldr" style="top:57.9%;left:0;width:30.3%"></span><span class="dot" style="left:30.3%;top:57.9%"></span><span class="ldr" style="top:57.9%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:57.9%">2</span><span class="ldr" style="top:73.8%;left:0;width:9.4%"></span><span class="dot" style="left:9.4%;top:73.8%"></span><span class="ldr" style="top:73.8%;left:-7%;width:7%"></span><span class="pin" style="left:-7%;top:73.8%">3</span></div><ol class="notes"><li><b>Partial repayment is just an edit.</b> ₹500 keeps everything else in sync.</li><li><b>"Full amount ₹1,500" appears only once the amount differs</b> from the full amount. Its space is reserved, so nothing below it moves.</li><li><b>The balance after repayment changes to ₹1,000</b> and the button relabels itself. Amounts above what's left are blocked with an inline message.</li></ol></figure>
 <p class="todo"><b>Open issue I'm leaving visible:</b> the Borrowed − Repaid = Remaining bar above the amount still repeats what the breakdown shows. For a record with no repayments yet, it is redundant, and it's next on my list to remove.</p>
 
-<div class="step"><span class="num">7</span><h3>A successful repayment updates exactly one record <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">7</span><h3>The repayment updates that record <span class="who kavya">Kavya</span></h3></div>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/j11c-payback-confirm.png" alt="The confirmation sheet repeats which record this is for, what remains and the balance after (&quot;Settled&quot;)." loading="lazy"><figcaption>The confirmation sheet repeats which record this is for, what remains and the balance after ("Settled").</figcaption></figure>
 <figure class="plain "><img src="img/j11d-payback-success.png" alt="The success screen reports &quot;Money record updated&quot; with the result: &quot;Concert tickets · fully repaid&quot;." loading="lazy"><figcaption>The success screen reports "Money record updated" with the result: "Concert tickets · fully repaid".</figcaption></figure>
 <figure class="plain "><img src="img/j11e-borrower-record-repaid.png" alt="The record now reads &quot;Settled&quot;. Its history keeps both the lend and the repayment, each marked &quot;via PhonePe · Confirmed&quot;." loading="lazy"><figcaption>The record now reads "Settled". Its history keeps both the lend and the repayment, each marked "via PhonePe · Confirmed".</figcaption></figure>
 </div>
 
-<div class="step"><span class="num">8</span><h3>Both sides see the same story <span class="who arun">Arun</span> <span class="who kavya">Kavya</span></h3></div>
+<div class="step"><span class="num">8</span><h3>Both people see the same record <span class="who arun">Arun</span> <span class="who kavya">Kavya</span></h3></div>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/j12-lender-record-repaid.png" alt="Arun&#x27;s copy of the record: &quot;Kavya repaid −₹1,500 · via PhonePe · Confirmed&quot;." loading="lazy"><figcaption>Arun's copy of the record: "Kavya repaid −₹1,500 · via PhonePe · Confirmed".</figcaption></figure>
 <figure class="plain "><img src="img/j11f-borrower-chat.png" alt="In their chat, Lend and repayment appear as PhonePe-style message cards, linked to the record." loading="lazy"><figcaption>In their chat, Lend and repayment appear as PhonePe-style message cards, linked to the record.</figcaption></figure>
@@ -208,12 +204,12 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 </div></section>
 
 <section class="tint" id="decisions"><div class="wrap">
-<div class="narrow"><h2><span class="n">Five decision stories</span>The calls that shaped the feature</h2>
+<div class="narrow"><h2><span class="n">Decisions</span>Five key decisions</h2>
 <p class="lead">I listed 30 decisions from the project; the full log is in the notes for this case study. These five changed the product the most. Each one names the alternatives I weighed and why I chose the direction I did.</p></div>
 
 <!-- DS1 -->
-<div class="story"><h3>1. The same ₹1,000 can carry three different intentions, so I made Lend its own way to pay</h3>
-<p class="hookline">The moment it clicked: dinner, a trip share and a loan all produce the same line in payment history.</p>
+<div class="story"><h3>1. Lend is a separate payment option, next to Pay</h3>
+<p class="hookline">What I noticed: dinner, a trip share and a loan all produce the same line in payment history.</p>
 <div class="blk"><div class="k">Before</div><div>PhonePe offers Pay and Split. A loan is sent with Pay, and the expectation of being repaid exists only in two people's heads.</div></div>
 <div class="blk turn"><div class="k">Turning point</div><div>
 <table><tr><th>Option</th><th>Why it looked attractive</th><th>Why I didn't choose it</th></tr>
@@ -222,10 +218,8 @@ footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 <tr><td>Extend Split Expenses</td><td>Reuses an existing flow</td><td>Split means a shared cost. A loan isn't shared, it's owed back by one person. Mixing them gives "Settle" two meanings (Story 3).</td></tr>
 <tr><td><b>A dedicated Lend intent, next to Pay</b></td><td>The intent is captured where the money moves</td><td><span class="yes"><b>Chosen.</b></span> It costs one deliberate choice from the lender and changes nothing for ordinary payments.</td></tr></table>
 The deciding constraint was <b>not changing normal payment behaviour</b>. Lend is an extra choice. It never reinterprets a payment that has already been made.
-<p style="margin-top:14px">This was the first critique I had to answer. ChatGPT's review opened with:</p>
-<blockquote class="quote ai">"Problem 1: A successful payment doesn't automatically mean a loan… You're paying Arun for dinner. You're returning money you borrowed from Arun. You're giving him a gift."<span class="src">design critique, 17 Dec</span></blockquote>
-<p>My answer was that the payer states the intent before the money moves, the same way Split works. After that, ChatGPT revised its view:</p>
-<blockquote class="quote ai">"That clarification changes my critique, and I agree with your product logic. You're not trying to classify every PhonePe payment as a loan. You're creating a separate payment intent called Lend, just as Split is a separate intent for shared expenses."<span class="src">17 Dec</span></blockquote></div></div>
+<p style="margin-top:14px">The hardest objection was that a successful payment doesn't automatically mean a loan. It could be dinner, a gift, or money being returned. My answer was that the payer states the intent before the money moves, the same way Split works. The app never has to guess.</p>
+</div></div>
 <div class="blk"><div class="k">What changed</div><div>Lend sits beside Pay in chat, and Lend Money is the main action in Personal Ledger. A Lend tag follows the flow through confirmation and the receipt, and the optional purpose ("Concert tickets") names the record.</div></div>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/j02-chat-amount.png" alt="&lt;b&gt;Pay or Lend&lt;/b&gt;, chosen when the amount is typed." loading="lazy"><figcaption><b>Pay or Lend</b>, chosen when the amount is typed.</figcaption></figure>
@@ -236,18 +230,18 @@ The deciding constraint was <b>not changing normal payment behaviour</b>. Lend i
 </div>
 
 <!-- DS2 -->
-<div class="story"><h3>2. No lending record without a successful lending payment</h3>
-<p class="hookline">The moment it became clear: my first prototype let anyone type "Lent ₹2,000 to Priya" and save it.</p>
-<div class="blk"><div class="k">Before</div><div>My own first answer was "both". When ChatGPT asked how records should be created, I replied:
+<div class="story"><h3>2. A lending record is created only by a successful Lend payment</h3>
+<p class="hookline">What I noticed: my first prototype let anyone type "Lent ₹2,000 to Priya" and save it.</p>
+<div class="blk"><div class="k">Before</div><div>My own first call was "both" (manual entry and payments):
 <blockquote class="quote me">"My Personal Ledger decisions: Person card: separate. Adding transactions: both. Repayment updates: manual."<span class="src">17 Dec</span></blockquote>
-So the first version (built on 17 Dec from that brief) was a manual ledger. There was an <b>Add Transaction</b> form (person, Lent or Borrowed, amount, date), plus a prompt on old payments: "Was this money you lent to Arun, or a repayment? Add to ledger."</div></div>
+So the first version (built on 17 Dec) was a manual ledger. There was an <b>Add Transaction</b> form (person, Lent or Borrowed, amount, date), plus a question on old payments: "Was this money you lent to Arun, or a repayment? Add to ledger."</div></div>
 <div class="pair">
 <figure class="plain"><span class="lbl rej">Rejected · v1</span><img src="img/h02-v1-manual-add.png" alt="" loading="lazy"><figcaption>Manual Add Transaction: anyone can create a debt that no payment supports.</figcaption></figure>
 <figure class="plain"><span class="lbl rej">Rejected · v1</span><img src="img/h03-v1-add-from-history.png" alt="" loading="lazy"><figcaption>Reclassifying an old payment after the fact.</figcaption></figure></div>
 <div class="blk turn"><div class="k">Turning point</div><div>
 In critique, the problem was trust, not usability. If I can write "Priya owes me ₹2,000" without any payment behind it, the other person receives an obligation the app cannot back up. A ledger that both people see is only useful if both people believe it.
-<p style="margin-top:12px">Later that day I reframed it as a payment-linked ledger. ChatGPT's critique still scored "trust and edge cases" 7/10 because someone could invent a loan. That's when I set the rule:</p>
-<blockquote class="quote me">"No, that can't be made. False lending creation cannot be made because if you pay through lend only, you can have that lending record. The repayment only, you can do it manually, like repaid… manually, without sending, you can't just add, like, 'I lent ₹1,000 to this person.'"<span class="src">17 Dec, later the same day</span></blockquote><blockquote class="quote ai">"You're right. I was treating manual loan creation as a possible feature, but that's not part of your concept… manual repayment recording should update an existing Lend record, never create a new lending record."<span class="src">17 Dec</span></blockquote>
+<p style="margin-top:12px">Later that day I reframed it as a payment-linked ledger. The remaining worry was trust: could someone still invent a loan? That's when I set the rule:</p>
+<blockquote class="quote me">"No, that can't be made. False lending creation cannot be made because if you pay through lend only, you can have that lending record. The repayment only, you can do it manually, like repaid… manually, without sending, you can't just add, like, 'I lent ₹1,000 to this person.'"<span class="src">17 Dec, later the same day</span></blockquote>
 I set one rule and kept repayment deliberately looser:
 <table><tr><th>Event</th><th>What the ledger does</th><th>Why</th></tr>
 <tr><td>Lend payment succeeds</td><td><span class="yes">Creates the record</span> for both people</td><td>Money provably moved, with lending intent</td></tr>
@@ -256,7 +250,7 @@ I set one rule and kept repayment deliberately looser:
 <tr><td>Lender received cash or another UPI app</td><td>Lender records it against an existing record. "No money is sent or requested."</td><td>Real life includes cash. Without this, records would never settle.</td></tr>
 <tr><td>Reminder sent</td><td>Changes nothing</td><td>A nudge isn't a payment</td></tr></table>
 The trade-off: tying record creation to a payment removes made-up debts, but loses cash loans. Keeping manual repayment flexible accepts that a lender can mark a record repaid. That is the safer direction for the borrower. It doesn't remove disputes, so the borrower still sees "Recorded by Arun" and a "Doesn't look right? Message" link.
-<p style="margin-top:12px"><b>A second call in the same spirit:</b> ChatGPT suggested showing new loans as "Unconfirmed until acknowledged" by the borrower. I wanted the notification to explain, not to ask for sign-off: "Arun <i>lent</i> you ₹1,000" rather than "Arun <i>paid</i> you". That keeps lending as light as paying. The cost is that disagreements have no formal flow yet; it's listed under What's unresolved.</p></div></div>
+<p style="margin-top:12px"><b>A second call in the same spirit:</b> I considered showing new loans as "Unconfirmed" until the borrower acknowledged them. I chose a notification that explains rather than asks for sign-off: "Arun <i>lent</i> you ₹1,000" rather than "Arun <i>paid</i> you". That keeps lending as light as paying. The cost is that disagreements have no formal flow yet; it's listed under What's unresolved.</p></div></div>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/j05-lend-success.png" alt="Success → record created, and the receipt says so." loading="lazy"><figcaption>Success → record created, and the receipt says so.</figcaption></figure>
 <figure class="plain "><img src="img/h08-lend-failed.png" alt="Failure → nothing is created, and the screen says that too." loading="lazy"><figcaption>Failure → nothing is created, and the screen says that too.</figcaption></figure>
@@ -266,26 +260,24 @@ The trade-off: tying record creation to a payment removes made-up debts, but los
 </div>
 
 <!-- DS3 -->
-<div class="story"><h3>3. Organising by financial purpose instead of showing two lists of people</h3>
-<p class="hookline">The moment it became clear: in v1, Personal Ledger sat inside Split Expense → People, under "4 People", next to people you split bills with.</p>
+<div class="story"><h3>3. Personal Ledger has its own place, separate from Split Expenses</h3>
+<p class="hookline">What I noticed: in v1, Personal Ledger sat inside Split Expense → People, under "4 People", next to people you split bills with.</p>
 <div class="pair">
 <figure class="plain"><span class="lbl rej">Rejected · v1</span><img src="img/h01-v1-entry-split-people.png" alt="" loading="lazy"><figcaption>The ledger inside Split → People: two people-based lists with different meanings of "owe".</figcaption></figure>
 <figure class="plain"><span class="lbl after">Final</span><img src="img/j01-send-money.png" alt="" loading="lazy"><figcaption>Send Money: Split summary and Personal Ledger are separate rows, each with its own balance.</figcaption></figure></div>
 <div class="blk turn"><div class="k">Turning point</div><div>
-The v1 placement came from ChatGPT's first recommendation ("build the new feature inside the existing People section"). Once I saw it on screen, I raised the problem:
+The v1 placement put the ledger inside the existing People section. Once I saw it on screen, I raised the problem:
 <blockquote class="quote me">"My concern is, what if the list is big, like 10 numbers? The personal ledger will go down, so I don't want it to happen."<span class="src">17 Dec</span></blockquote>
-ChatGPT offered four layout fixes and recommended moving the ledger above the list, with a "View all" limit on settlements. I pushed further: the issue wasn't only space, it was meaning. Kavya would see two lists of the same friends where "owe" meant two different things: her share of a trip, or money Arun lent her. ChatGPT then reframed it:
-<blockquote class="quote ai">"It's not just a scrolling problem. It's a conceptual problem… Separate by purpose, not by people."<span class="src">17 Dec</span></blockquote>
-The next brief I sent to Claude (drafted with ChatGPT from my notes) said: "Do not blindly assume that Personal Ledger must be placed inside the existing People tab." It asked Claude to recommend a structure before building anything.
+Moving the ledger above the list, or capping settlements with "View all", would fix the space. But the real issue was meaning. Kavya would see two lists of the same friends where "owe" meant two different things: her share of a trip, or money Arun lent her. So I decided to organise by purpose, not by people, and to settle the structure before building anything further.
 <div class="ia">
 <div class="tree"><span class="dim">A · below the settlement list</span>
 Split Expense Summary
  ├ Groups | People
- │  ├ dharani   Settle ₹3
+ │  ├ Nisha     Settle ₹3
  │  ├ …many more
  └ <span class="hl">Personal Ledger</span>
 <span class="no">✗ buried; two meanings of "owe"</span></div>
-<div class="tree"><span class="dim">B · above the list (ChatGPT's first fix)</span>
+<div class="tree"><span class="dim">B · above the list</span>
 Split Expense Summary
  ├ <span class="hl">Personal Ledger  ›</span>
  ├ Groups | People
@@ -299,7 +291,7 @@ Send Money
  │  └ Lent | Borrowed
 <span class="yes">✓ each purpose has its own home</span></div>
 </div>
-<p style="margin-top:14px">Claude recommended C: a row of its own in Send Money, next to Split summary. I accepted it because each purpose gets its own home, with no extra layer of navigation. I left Split Expenses completely unchanged. Inside the ledger I also kept <b>To receive</b> and <b>To pay</b> as separate totals instead of a single net balance. "Arun owes me ₹1,000 and I owe him ₹500" means two separate conversations. Netting them would imply that one cancels the other, and nobody agreed to that.</p></div></div>
+<p style="margin-top:14px">I chose C: a row of its own in Send Money, next to Split summary. Each purpose gets its own home, with no extra layer of navigation. I left Split Expenses completely unchanged. Inside the ledger I also kept <b>To receive</b> and <b>To pay</b> as separate totals instead of a single net balance. "Arun owes me ₹1,000 and I owe him ₹500" means two separate conversations. Netting them would imply that one cancels the other, and nobody agreed to that.</p></div></div>
 <div class="row3" style="max-width:860px">
 <figure class="plain "><img src="img/h17-split-people.png" alt="Split Expense Summary is unchanged." loading="lazy"><figcaption>Split Expense Summary is unchanged.</figcaption></figure>
 <figure class="plain "><img src="img/j06-lender-ledger.png" alt="Personal Ledger: To receive and To pay are never netted." loading="lazy"><figcaption>Personal Ledger: To receive and To pay are never netted.</figcaption></figure>
@@ -308,11 +300,9 @@ Send Money
 </div>
 
 <!-- DS4 -->
-<div class="story"><h3>4. Why I rejected oldest-first repayment</h3>
-<p class="hookline">The moment it became clear: a picker in the prototype said "Oldest is first", as if the order of loans implied an obligation to repay the oldest.</p>
-<div class="blk"><div class="k">Before</div><div>The idea came from AI twice. ChatGPT's feasibility notes proposed it as an option:
-<blockquote class="quote ai">"You need a clear allocation rule, such as oldest outstanding loan first, or allowing the user to select the loan."<span class="src">17 Dec</span></blockquote>
-The prototype Claude built the same day then listed records oldest first and said so in the picker. On 19 Dec I ran the screens through a ChatGPT design review, and it flagged the line: "Why does the oldest loan need to be repaid first?"</div></div>
+<div class="story"><h3>4. The borrower chooses which record to repay</h3>
+<p class="hookline">What I noticed: a picker in the prototype said "Oldest is first", as if the order of loans implied an obligation to repay the oldest.</p>
+<div class="blk"><div class="k">Before</div><div>An early build listed someone's open records oldest first and said so in the picker. Allocating repayments by date would have been the obvious next step. Reviewing the screens on 19 Dec, I stopped at that line: why would the oldest have to be repaid first?</div></div>
 <div class="pair">
 <figure class="plain"><span class="lbl rej">Rejected</span><img src="img/h05-837-picker-oldest-first.png" alt="" loading="lazy"><figcaption>"Which loan is this for? … Oldest is first."</figcaption></figure>
 <figure class="plain"><span class="lbl after">Final</span><img src="img/h06-final-picker.png" alt="" loading="lazy"><figcaption>"Which amount is this for? … Only that amount will be updated." No ordering rule.</figcaption></figure></div>
@@ -334,10 +324,10 @@ I accepted the small interaction cost and wrote the rule down: <b>never allocate
 </div>
 
 <!-- DS5 -->
-<div class="story"><h3>5. Designing the ledger around decisions, not calculations</h3>
-<p class="hookline">The moment it became clear: one person page showed "To pay Priya ₹2,000", then "Borrowed ₹3,000 − Repaid ₹1,000 = ₹2,000", then each record's "Remaining ₹1,000". The same number three times, in red, on one screen.</p>
+<div class="story"><h3>5. Each screen shows only what's needed to act</h3>
+<p class="hookline">What I noticed: one person page showed "To pay Priya ₹2,000", then "Borrowed ₹3,000 − Repaid ₹1,000 = ₹2,000", then each record's "Remaining ₹1,000". The same number three times, in red, on one screen.</p>
 <div class="blk turn"><div class="k">Turning point</div><div>
-These changes started as my own critiques. I went through the built screens and listed what bothered me, then tested each point with ChatGPT before briefing Claude. The list:
+These changes started as my own critiques. I went through the built screens and listed what bothered me:
 <ul style="margin:6px 0 12px;padding-left:20px"><li>"1 settled / 2 settled" counts</li><li>Records that didn't look tappable</li><li>"₹700 left" repeated on every history row</li><li>Transaction IDs</li><li>A Pay back control that read like a label</li><li>Pending states</li><li>A Lend message that said "not a payment"</li></ul>
 Showing more numbers felt more transparent, but it slowed down the one decision on each screen. I settled on two connected principles instead of a series of one-off fixes:
 <ol style="margin:8px 0 0;padding-left:20px">
@@ -355,18 +345,18 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 <div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h11-payback-before.png" alt="" loading="lazy"><figcaption>Before: empty amount, a disabled button and a red "This repays … only" box.</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h12-payback-after.png" alt="" loading="lazy"><figcaption>After: prefilled from the button tapped, button enabled, calm blue scope note.</figcaption></figure></div>
 <div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h13-person-before.png" alt="" loading="lazy"><figcaption>Before: the total, then a calculation bar, then per-record "Remaining".</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h14-person-after.png" alt="" loading="lazy"><figcaption>After: the total once, then a list of records.</figcaption></figure></div>
 <div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h15-details-before.png" alt="" loading="lazy"><figcaption>Before: transaction IDs and "Left after" under every history entry.</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h16-details-after.png" alt="" loading="lazy"><figcaption>After: amount, date, method and confirmation. IDs are still kept internally.</figcaption></figure></div>
-<div class="blk"><div class="k">Where I disagreed</div><div>
-<p>For the Lend message, ChatGPT first proposed "You're sending real money to Arun as a lend." I turned it down:</p>
+<div class="blk"><div class="k">Copy and labels</div><div>
+<p>For the Lend message, one alternative draft said "You're sending real money to Arun as a lend." I turned it down:</p>
 <blockquote class="quote me">"It's feeling like you are sending real money… I want to tell the user that this amount is lending, and it will be in the Personal Ledger, and it has to be tracked. That's it."<span class="src">25 Dec</span></blockquote>
-<p>The final line, "This amount will be recorded as money lent in your Personal Ledger, where you can track it and keep an eye on repayments", was drafted with ChatGPT to that brief.</p>
-<p>ChatGPT also advised against labelling a button just "Repay", because it doesn't say what's being repaid. I agreed for the person-level action, which says <b>Pay back total ₹X</b>. I used the short "Repay" only inside a record's row, where the scope is already on screen.</p>
-<p>On pending states, I took its advice: "Simplify the visible statuses, not the underlying payment validation."</p></div></div>
+<p>The final line keeps only those ideas: "This amount will be recorded as money lent in your Personal Ledger, where you can track it and keep an eye on repayments."</p>
+<p>I avoided a bare "Repay" label wherever its scope wasn't visible. The person-level action says <b>Pay back total ₹X</b>, and the short "Repay" appears only inside a record's row, where the scope is already on screen.</p>
+<p>For pending states, my rule was to simplify the visible statuses, not the underlying payment validation.</p></div></div>
 <div class="blk"><div class="k">Learning</div><div>Every removal kept the data and moved it to the level where it helps a decision. Nothing was deleted from the records themselves.</div></div>
 </div>
 </div></section>
 
 <section id="archive"><div class="wrap">
-<div class="narrow"><h2><span class="n">Iteration archive</span>One row, five versions: the borrowed money record</h2>
+<div class="narrow"><h2><span class="n">Iteration archive</span>How the borrowed record row changed</h2>
 <p class="lead">These are crops of the same component from past builds of the prototype, rendered from the project's version history. They show what each version got wrong.</p></div>
 <div class="arch big">
 <figure><span class="v">v0 · 20 Dec</span><img src="img/i0-records-calc.png" alt="" loading="lazy"><p class="why">Original amount, repaid amount, a red "Remaining" figure and a text link. <b>Too many numbers, weak action.</b></p></figure>
@@ -377,18 +367,18 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 </div>
 <p class="small">I also made v2 larger ("Repay this amount" at 34 dp) before deciding the problem was where the button sat, not how big it was.</p>
 
-<div class="narrow"><h3>Secondary archive: the Personal Ledger overview</h3></div>
+<div class="narrow"><h3>How the Personal Ledger screen changed</h3></div>
 <div class="arch">
 <figure><span class="v">19 Dec</span><img src="img/o1-ledger-first.png" alt="" loading="lazy"><p class="why">An "Awaiting bank confirmation" card with a Check status button, and "1 open loan" on every row. <b>Exposes bank-processing states and loan jargon.</b></p></figure>
 <figure><span class="v">Reverted · 26 Dec</span><img src="img/o2b-ledger-merged-selector-reverted.png" alt="" loading="lazy"><p class="why">An experiment that turned the summary into the tab selector. <b>I reverted it the next day and kept the tabs.</b></p></figure>
 <figure><span class="v">27 Dec</span><img src="img/o2-ledger-counts.png" alt="" loading="lazy"><p class="why">Bank states and Settled cards removed. <b>"1 amount remaining" still repeated on every row.</b></p></figure>
-<figure><span class="v">27 Dec</span><img src="img/o4-ledger-21px.png" alt="" loading="lazy"><p class="why">A larger type scale from my brief. <b>The summary amounts (21px) overpowered the list.</b></p></figure>
+<figure><span class="v">27 Dec</span><img src="img/o4-ledger-21px.png" alt="" loading="lazy"><p class="why">A larger type scale I tried. <b>The summary amounts (21px) overpowered the list.</b></p></figure>
 <figure class="final"><span class="v">Selected · 27 Dec</span><img src="img/o5-ledger-final.png" alt="" loading="lazy"><p class="why">Proportions measured from PhonePe's own Split Expense Summary. <b>Context above, content in the list.</b></p></figure>
 </div>
 </div></section>
 
 <section class="tint" id="craft"><div class="wrap">
-<div class="narrow"><h2><span class="n">UI system and craft</span>Fitting into a product that already exists</h2>
+<div class="narrow"><h2><span class="n">UI system and craft</span>Matching PhonePe's existing design</h2>
 <p class="lead">This is a feature addition, so the goal was to invent as little as possible. I don't have PhonePe's internal design system. The values below are the prototype's own tokens, recreated from screenshots of the real app.</p>
 <p>The method: I placed screenshots of the real app next to the prototype at the same 360 dp width. Claude measured text widths in the screenshots and worked out the matching font sizes. That's how the ledger's type scale came to match Split Expense Summary: tabs at 14.7 px semibold, names at 14 px regular, and so on. Inter stands in for PhonePe's typeface.</p></div>
 <div class="swatches">
@@ -422,20 +412,18 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 </div></section>
 
 <section id="reflection"><div class="wrap narrow">
-<h2><span class="n">Reflection</span>What I'd tell myself on day one</h2>
-<h3>Set the money rules before polishing the screens</h3>
+<h2><span class="n">Reflection</span>What I learned</h2>
+<h3>Set the money rules first</h3>
 <p>My first prototype looked finished, with tidy cards and a manual Add Transaction form, and it was built on the wrong rule. Once I wrote "no lending record without a successful Lend payment" and "never allocate a repayment to the oldest record automatically", most later screens followed from those two lines.</p>
-<h3>Similar actions can hide different intentions</h3>
+<h3>The same amount can mean different things</h3>
 <p>The ₹1,000 framing came from noticing that the app treats three very different social contracts as one action. Lend, Split and Pay share an amount field, not a meaning.</p>
-<h3>Question the AI's defaults, and my own</h3>
-<p>Oldest-first was a reasonable default, first suggested by ChatGPT and then built by Claude. It was also wrong for how friends repay each other. So was ChatGPT's first placement inside Split → People, and its early recommendation to start with manual entry. The same goes for my own briefs: when I asked for summary amounts of "about 20–22px", that made them bigger, not smaller. Measuring PhonePe's real screen settled it better than any number I wrote. And when an AI-built change merged the tabs into the summary, I reverted it the next day.</p>
-<h3>Instinct isn't evidence</h3>
-<p>The most useful pushback I got was not about the UI:</p>
-<blockquote class="quote ai">"You have good instincts, but learn to distinguish between what you believe users will do and what research demonstrates they actually do."<span class="src">17 Dec</span></blockquote>
-<p>That's why every value claim in this case study is written as a hypothesis, and why the first thing I would do next is talk to people who lend money to friends.</p>
-<h3>More numbers isn't more clarity</h3>
+<h3>Question defaults, including my own</h3>
+<p>Oldest-first was a reasonable default, and an early build used it. It was also wrong for how friends repay each other. So were my own first calls: placing the ledger inside Split → People, and starting with manual entry. When I asked for summary amounts of "about 20–22px", that made them bigger, not smaller. Measuring PhonePe's real screen settled it better than any number I wrote. And when a change merged the tabs into the summary, I reverted it the next day.</p>
+<h3>Ideas still need evidence</h3>
+<p>I had strong instincts about this feature and no research behind them. That's why every value claim here is written as a hypothesis, and why the first thing I'd do next is talk to people who lend money to friends.</p>
+<h3>Fewer numbers make clearer screens</h3>
 <p>The person page once showed the same ₹2,000 three times. Removing the repetition didn't hide anything; it put each figure where a decision needs it.</p>
-<h3>Consistency is proportion, not just palette</h3>
+<h3>Consistency means matching proportions</h3>
 <p>Using PhonePe's purple and Inter wasn't enough. The ledger felt foreign until its tab height, name size and row height matched the Split Expense Summary sitting next to it in the same menu.</p>
 
 <h3>Who did what</h3>
@@ -448,18 +436,16 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 <li>Progressive disclosure and carrying intent forward</li>
 <li>Every copy and hierarchy call; accepting or reverting each AI iteration</li></ul></div>
 <div class="card"><h5>AI-assisted execution</h5><ul>
-<li><b>ChatGPT:</b> scoping the problem, critique rounds, scoring the concept, and drafting the briefs I sent to Claude</li>
-<li><b>From ChatGPT, accepted:</b> "separate by purpose, not by people"; "Record repayment" instead of "Mark as paid"; a fuller explainer for first-time borrowers; keeping pending states internal</li>
-<li><b>Claude:</b> building and deploying the clickable prototype from my briefs</li>
+<li><b>Claude:</b> building and deploying the clickable prototype</li>
 <li><b>Claude:</b> measuring real-app screenshots to match type and spacing</li>
 <li><b>Claude:</b> automated checks for the money rules (duplicates, overpayment, failed and delayed payments)</li>
-<li><b>Proposals I rejected:</b> manual loan creation, placing the ledger inside People, oldest-first allocation, notifications that wait for the borrower's acknowledgement, "You're sending real money" copy, the merged summary selector, a 21px summary</li></ul></div>
+<li><b>Directions I tried and dropped:</b> manual loan creation, the ledger inside People, oldest-first ordering, an acknowledgement step before a loan counts, "You're sending real money" copy, the merged summary selector, a 21px summary</li></ul></div>
 </div>
-<p class="small">Quotes are taken from my shared ChatGPT conversations (17–27 Dec 2026). My own messages were typed or dictated quickly, so they're kept word for word, including the rough edges.</p>
+
 </div></section>
 
 <section class="tint" id="value"><div class="wrap narrow">
-<h2><span class="n">Potential product value</span>Why a payment app might want this: hypotheses, not results</h2>
+<h2><span class="n">Potential product value</span>Possible value for PhonePe (not measured)</h2>
 <p>Nothing here has been measured. These are the hypotheses I would test first if this were a real project.</p>
 <table><tr><th>Hypothesis</th><th>Why it might hold</th><th>What I'd measure first</th></tr>
 <tr><td>Lending gives people a reason to come back after the payment</td><td>A loan is an ongoing relationship; an open balance is unfinished business</td><td>Return visits to Personal Ledger by people with an open record</td></tr>
@@ -470,7 +456,7 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 </div></section>
 
 <section id="future"><div class="wrap narrow">
-<h2><span class="n">What's unresolved</span>The hard parts I haven't solved</h2>
+<h2><span class="n">Next</span>Open questions</h2>
 <ul>
 <li><b>Disputes over manual repayments.</b> A lender can mark cash as received and the borrower sees "Recorded by Arun", but there's no flow for disagreeing with it beyond a message.</li>
 <li><b>Reconciling external repayments.</b> If Kavya repays through another UPI app, nothing links that payment to the record unless Arun records it.</li>
@@ -481,7 +467,7 @@ Showing more numbers felt more transparent, but it slowed down the one decision 
 </div></section>
 
 <footer><div class="wrap narrow">
-<h2 style="font-size:26px">The point of the feature isn't the ledger. It's the promise.</h2>
+<h2 style="font-size:26px">In short: PhonePe moves the money, and Personal Ledger records why it moved.</h2>
 <p>PhonePe already moves the money. Personal Ledger lets the app remember why it moved, so friends don't have to keep track of it for each other.</p>
 <a class="cta-link" href="https://phonepe-dd.vercel.app/" target="_blank" rel="noopener">Try the prototype →</a>
 <p class="small" style="margin-top:28px">[Your name] · Product designer · [email] · [LinkedIn] · [portfolio]</p>

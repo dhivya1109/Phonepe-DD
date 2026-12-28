@@ -882,7 +882,7 @@ const PEOPLE = {
   divya:   { name:'Divya Menon',   phone:'98861 44321', upi:'divyamenon@ybl',       color:'#F55E06' },
   meera:   { name:'Meera Nair',    phone:'90080 77812', upi:'meeranair@oksbi',      color:'#7B1FA2' },
   rahul:   { name:'Rahul Verma',   phone:'99862 30419', upi:'rahulverma@ybl',       color:'#EF6C00' },
-  dharani: { name:'dharani😾',     phone:'98765 49240', upi:'dharani@okhdfcbank',   color:'#C2187F' },
+  nisha:   { name:'Nisha',          phone:'98450 77213', upi:'nisha@okhdfcbank',     color:'#C2187F' },
   sneha:   { name:'Sneha Iyer',    phone:'95130 66204', upi:'snehaiyer@okhdfcbank', color:'#2E7D32' },
   vikram:  { name:'Vikram Rao',    phone:'98451 77310', upi:'vikramrao@ybl',        color:'#546E7A' },
   anjali:  { name:'Anjali Desai',  phone:'90190 22871', upi:'anjalid@okaxis',       color:'#AD1457' },
@@ -892,7 +892,7 @@ const PEOPLE = {
   kavya:   { name:'Kavya Reddy',   phone:'90000 58123', upi:'kavyareddy@ybl',        color:'#8E24AA' },
   suresh:  { name:'Suresh Pillai', phone:'94470 31209', upi:'sureshp@oksbi',         color:'#6D4C41' },
   pooja:   { name:'Pooja Agarwal', phone:'98300 77415', upi:'poojaa@okhdfcbank',     color:'#E64A19' },
-  unkillll:{ name:'Unkillll😜',    phone:'90036 11823', upi:'unkillll@ybl',         color:'#8A8A8A', photo:'assets/img/avatar-unkillll.svg' },
+  vikas:   { name:'Vikas',          phone:'90036 54108', upi:'vikas@ybl',            color:'#00838F' },
 };
 const BANK = 'HDFC Bank ••4521';
 let refN = 0;
@@ -901,15 +901,15 @@ const mkRef = at => 'T' + at.replace(/\D/g, '').slice(2, 12) + String(4100 + (++
 function seed(empty) {
   refN = 0;
   const S = { v: 3, fit1: true, fit2: true, fit3: true, seq: 100, loans: [], repays: [], txns: [], requests: [], msgs: [], notifs: [], reminders: [], drafts: {}, seenIntro: false, next: 'success',
-    split: { ds: { dharani: -2, unkillll: 3 }, ge: { dharani: 5 } } };
+    split: { ds: { nisha: -2, vikas: 3 }, ge: { nisha: 5 } } };
   const tx = (pid, dir, amount, at, intent, extra = {}) => { const t = { id: 't' + (++S.seq), ref: mkRef(at), pid, dir, amount, at, intent, status: 'success', synced: true, note: '', ...extra }; S.txns.push(t); return t; };
   // Regular payments (Pay) — never loans
   tx(null, 'out', 386, '2026-12-13T21:18', 'pay', { merchant: 'Zomato' });
   tx(null, 'out', 642, '2026-12-06T18:02', 'pay', { merchant: 'Swiggy Instamart' });
   tx(null, 'out', 1240, '2026-11-01T11:00', 'pay', { merchant: 'BESCOM Electricity' });
-  tx('dharani', 'out', 1, '2026-12-16T22:01', 'pay');
-  tx('dharani', 'out', 1, '2026-12-16T22:44', 'pay');
-  tx('dharani', 'out', 1, '2026-12-17T10:29', 'pay');
+  tx('nisha', 'out', 1, '2026-12-16T22:01', 'pay');
+  tx('nisha', 'out', 1, '2026-12-16T22:44', 'pay');
+  tx('nisha', 'out', 1, '2026-12-17T10:29', 'pay');
   tx('arun', 'out', 750, '2026-12-14T19:05', 'pay', { note: 'Petrol' });
   S.requests = [
     { id:'req_p1', pid:'priya', amount:1200, note:'Concert tickets', at:'2026-12-16T20:12', status:'pending' },
@@ -955,7 +955,7 @@ function seed(empty) {
   S.notifs.push({ id: 'n1', type: 'recorded', loanId: 'b1', amount: 500, method: 'cash', at: '2026-12-05T12:01', read: true });
   return S;
 }
-const KEY = 'pp-lend-v3';
+const KEY = 'pp-lend-v4';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { S = null; }
 if (!S || S.v !== 3 || !S.fit3) { S = seed(false); }
@@ -1061,7 +1061,7 @@ const refresh = () => top() && paint(top());
 window.addEventListener('message', ev => {
   if (!ev.data || !ev.data.pp) return;
   if (ev.data.pp === 'back') pop();
-  if (ev.data.pp === 'split-done') { pop(); toast(`Split of ${inr(ev.data.total)} added to D's`); }
+  if (ev.data.pp === 'split-done') { pop(); toast(`Split of ${inr(ev.data.total)} added to Goa Trip`); }
 });
 
 // ═════════════ Toast / sheet / banner ═════════════
@@ -1173,8 +1173,8 @@ SCR.send = {
   input: (f, el, p) => { p.q = el.value; const pos = el.selectionStart; paint(top()); const i = top().el.querySelector('[data-f=q]'); i.focus(); i.setSelectionRange(pos, pos); },
 };
 function chatThreads() {
-  const ids = ['dharani', 'arun', 'priya', 'karthik', 'divya', 'meera', 'rahul', 'sneha', 'vikram'];
-  const out = [{ id:'ds', group:true, name:"D's", sub:'dharani😾 : Added an expense: fc', at:'2026-12-17T10:31' }, { id:'ge', group:true, name:'Group Expense', sub:'You : Added an expense: Split Request: 17 Dec', at:'2026-12-17T10:30' }];
+  const ids = ['nisha', 'arun', 'priya', 'karthik', 'divya', 'meera', 'rahul', 'sneha', 'vikram'];
+  const out = [{ id:'ds', group:true, name:"Goa Trip", sub:'Nisha : Added an expense: fc', at:'2026-12-17T10:31' }, { id:'ge', group:true, name:'Group Expense', sub:'You : Added an expense: Split Request: 17 Dec', at:'2026-12-17T10:30' }];
   ids.forEach(id => {
     const items = chatItems(id); const last = items[items.length - 1];
     let sub = 'Tap to chat', at = '2025-01-01T00:00';
@@ -1273,7 +1273,7 @@ SCR.chat = {
 SCR.pickp = {
   html: p => {
     const q = (p.q || '').trim().toLowerCase();
-    const ids = Object.keys(PEOPLE).filter(id => id !== 'unkillll' && (!q || PEOPLE[id].name.toLowerCase().includes(q) || PEOPLE[id].phone.replace(/\s/g, '').includes(q.replace(/\s/g, ''))));
+    const ids = Object.keys(PEOPLE).filter(id => id !== 'vikas' && (!q || PEOPLE[id].name.toLowerCase().includes(q) || PEOPLE[id].phone.replace(/\s/g, '').includes(q.replace(/\s/g, ''))));
     const recent = ids.filter(id => S.loans.some(l => l.pid === id));
     const rest = ids.filter(id => !recent.includes(id)).sort((a, b) => PEOPLE[a].name.localeCompare(PEOPLE[b].name));
     const row = id => `<button class="pc-row" style="height:62px" data-a="picked" data-id="${id}">${av(id, 34)}<span class="who"><span class="nm"><b>${esc(PEOPLE[id].name)}</b></span><span class="sub">+91 ${esc(PEOPLE[id].phone)}</span></span></button>`;
@@ -1432,11 +1432,11 @@ SCR.payment = {
 
 // Split Expense Summary (existing, unchanged structure)
 const GROUPS = {
-  ds: { name:"D's", members:['dharani', 'unkillll'], hist:[
-    { d:'2026-12-17', t:'fc', s:'dharani😾 Paid ₹10', k:'pay', a:5 },
+  ds: { name:"Goa Trip", members:['nisha', 'vikas'], hist:[
+    { d:'2026-12-17', t:'fc', s:'Nisha Paid ₹10', k:'pay', a:5 },
     { d:'2026-12-17', t:'Split Request: 17 Dec', s:'You Paid ₹10', k:'get', a:6 },
-    { d:'2026-12-16', t:'dharani😾', s:'You Paid ₹1', k:'share', a:0 } ] },
-  ge: { name:'Group Expense', members:['dharani'], hist:[ { d:'2026-12-17', t:'Groceries', s:'You Paid ₹10', k:'get', a:5 } ] },
+    { d:'2026-12-16', t:'Nisha', s:'You Paid ₹1', k:'share', a:0 } ] },
+  ge: { name:'Group Expense', members:['nisha'], hist:[ { d:'2026-12-17', t:'Groceries', s:'You Paid ₹10', k:'get', a:5 } ] },
 };
 const gBal = g => Object.values(S.split[g] || {}).reduce((a, b) => a + b, 0);
 const pSplit = pid => Object.keys(GROUPS).reduce((a, g) => a + ((S.split[g] || {})[pid] || 0), 0);
@@ -1955,7 +1955,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 29 (ledger matched to Split summary)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 30 (names anonymised)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
