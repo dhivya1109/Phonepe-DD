@@ -41,7 +41,7 @@ These are the working notes behind `case-study/index.html`: what evidence the ca
 | 16 | Show only final outcomes; remove the Pending screen, the Awaiting card and Check status | Tactical | 7e71d9d, 0da4ea3, 8419deb |
 | 17 | Lend copy no longer says "not a payment" | Micro | 692b137 |
 | 18 | Prefill Pay back from the button tapped; editable; no autofocus | Micro | 1ed5ee5 |
-| 19 | Hide "Full amount" at the full amount, with its space reserved | Micro | 1ed5ee5 |
+| 19 | "Full amount" chip hidden at the full amount (1ed5ee5), later removed along with the Borrowed − Repaid bar; remaining amount always filled in | Micro | 1ed5ee5, build 31 |
 | 20 | Red scope box changed to the Repayment tag's blue | Micro | 1ed5ee5 |
 | 21 | Person page shows the total once; calculation bar removed | Tactical | 7c55387 |
 | 22 | Money records rows are tappable, with a chevron | Micro | 7c55387 |
@@ -95,7 +95,7 @@ The others are cut from the main narrative:
 | Each story reveals reasoning | ✓ | Every story has a Turning point block |
 | The archive explains rejections | ✓ | Each version has a "what was wrong" line |
 | My decisions vs AI execution | ✓ | "Who did what" section; Claude is credited for building the prototype; quotes are only my own words |
-| Claims honest and supported | ✓, with caveats | Value framed as hypotheses; the open issue (calculation bar on Pay back) left visible; simulated sides of the journey disclosed; the reason for the revert isn't invented |
+| Claims honest and supported | ✓, with caveats | Value framed as hypotheses; simulated sides of the journey disclosed; the reason for the revert isn't invented |
 
 **Fixed during the audit:**
 - Corrected dates: the oldest-first picker was 17 Dec, not 19 Dec; the revert came the next day, not the same day.
@@ -106,3 +106,5 @@ The others are cut from the main narrative:
 - Real contact and group names were replaced with sample names (Nisha, Vikas, Goa Trip) in the prototype and every screenshot.
 - References to other tools' suggestions were removed, so the case study shows only the decisions and the reasoning.
 - The title and headings were simplified so each one is self-explanatory.
+- Pay back (build 31): no Borrowed − Repaid bar, no Full amount chip, remaining amount filled in automatically, record shown on a soft background without a border.
+- Journey step 1 now starts from Send Money → Personal Ledger → Lend Money → pick Kavya, not from chat.
