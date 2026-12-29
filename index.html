@@ -697,6 +697,25 @@ svg.dir{display:block;flex:none}
 .x-tot .bi.dirw svg{width:18px;height:18px}
 .lsum button b{display:flex;align-items:center;gap:12px}
 .x-ch b.dirh{display:flex;align-items:center;gap:8px}
+/* Guided tour: spotlight + tooltip */
+.tour{position:absolute;inset:0;z-index:300;pointer-events:none}
+.tour .blk{position:absolute;background:rgba(18,10,40,.62);pointer-events:auto}
+.tour .ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(124,77,255,.55);pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 11px rgba(124,77,255,.25)}}
+.tour .ttip{display:block;position:absolute;left:14px;right:14px;background:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.3);pointer-events:auto;color:#1F1F1F}
+.tour .ttip .k{font-size:11.6px;font-weight:600;color:var(--purple-ink);letter-spacing:.3px}
+.tour .ttip b{display:block;font-size:15px;line-height:20px;margin-top:3px}
+.tour .ttip p{font-size:13px;line-height:18px;color:#555;margin:4px 0 0}
+.tour .ttip .trow{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.tour .ttip .skip{font-size:13px;color:#777;padding:6px 0}
+.tour .ttip .nx{height:34px;padding:0 16px;border-radius:17px;background:var(--purple-cta);color:#fff;font-size:13.4px;font-weight:600}
+.tour .ttip .hint{font-size:12.4px;color:var(--purple-ink);font-weight:600}
+.tour .ttip.center{top:50%;transform:translateY(-50%);padding:20px 18px 14px;text-align:left}
+.tour .ttip .ill2{width:48px;height:48px;border-radius:50%;background:var(--purple-tint);display:grid;place-items:center;color:var(--purple-ink);margin-bottom:10px}
+.tour .pause{position:absolute;left:12px;right:12px;bottom:calc(76px + var(--sb));display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#1F1F1F;color:#fff;font-size:12.8px;pointer-events:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tour .pause span{flex:1}
+.tour .pause button{font-size:12.8px;font-weight:700;color:#C9B3FF;padding:4px 6px}
+
 /* Homepage: sticky profile/help header over the hero, more sections */
 .home .hhd{position:sticky;top:0;z-index:5;height:calc(44px + var(--st));padding:var(--st) 12px 0 13px;margin-bottom:calc(-44px - var(--st));display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .2s,box-shadow .2s}
 .home .hhd.solid{background:#fff;color:#1F1F1F;box-shadow:0 1px 0 #ECECEC}
@@ -2025,17 +2044,77 @@ const FLOWS = [
   ['history', 'History', 'Pay vs Lend vs Repayment, failed', () => resetTo([['history']])],
   ['split', 'Split Expenses (unchanged)', 'Groups | People', () => resetTo([['home'], ['send'], ['summary', { tab: 'people' }]])],
 ];
+
+// ───────────── Guided tour for first-time users ─────────────
+// Each step names the screen it lives on, what to highlight, and when it's done.
+// Tap steps advance as soon as the user does the thing; "next" steps have a Next button.
+const TOUR_KEY = 'pp-tour';
+const sheetOpen = () => device.classList.contains('sheet-on');
+const TOUR = [
+  { center: true, title: 'New: Personal Ledger', text: 'Record money you lend to friends and money you borrow, see what\'s still owed, and pay it back, all inside PhonePe. This short tour shows you where to find it and how to use it. (Prototype: no real money moves.)', cta: 'Start tour' },
+  { scr: 'home', sel: '.mt[data-s=send]', title: 'Start from Money Transfers', text: 'Tap To Mobile Number to open Send Money.', done: () => top().name === 'send', go: [['home']] },
+  { scr: 'send', sel: '[data-s=ledger]', title: 'Personal Ledger lives here', text: 'It sits right below Split summary. Tap Personal Ledger.', done: () => top().name === 'ledger', go: [['home'], ['send']] },
+  { scr: 'ledger', sel: '.lsum', title: 'What you\'ll get back, and what you owe', text: 'To receive and To pay are kept separate and never cancel each other out.', next: true, go: [['home'], ['send'], ['ledger', { tab: 'lent' }]] },
+  { scr: 'ledger', sel: '.foot .btn', title: 'Lend money to a friend', text: 'Tap Lend Money. Only money sent this way is recorded as lent; normal payments never are.', done: () => top().name === 'pickp', go: [['home'], ['send'], ['ledger', { tab: 'lent' }]] },
+  { scr: 'pickp', sel: '.pc-row', title: 'Choose who you\'re lending to', text: 'Tap a person.', done: () => top().name === 'amount', go: [['home'], ['send'], ['ledger', { tab: 'lent' }], ['pickp', { mode: 'lend' }]] },
+  { scr: 'amount', sel: '.f-amt', title: 'Enter the amount', text: 'Type how much you\'re lending. Adding what it\'s for helps you both recognise it later.', next: true, go: null },
+  { scr: 'amount', sel: '#amtCta', title: 'Lend it', text: 'Tap the button to continue to payment.', done: () => sheetOpen(), go: null, when: () => !sheetOpen() },
+  { scr: 'amount', sel: '#sheet [data-s=y]', title: 'Confirm the payment', text: 'The record is created only when this payment succeeds.', done: () => ['processing', 'result'].includes(top().name), go: null, when: () => sheetOpen() },
+  { scr: 'result', sel: '.lcard', title: 'Added to your Personal Ledger', text: 'Your friend is told it was lent, not just paid, and both of you see the same record.', next: true, wait: ['processing'], go: null },
+  { scr: 'result', sel: '[data-a=flowdone]', title: 'Back to the ledger', text: 'Tap Done.', done: () => top().name === 'ledger', go: null },
+  { scr: 'ledger', sel: '[data-a=ltab][data-k=borrowed]', title: 'Money you borrowed', text: 'When a friend lends you money, it shows up under Borrowed. Tap Borrowed.', done: () => top().name === 'ledger' && top().p.tab === 'borrowed', go: [['home'], ['send'], ['ledger', { tab: 'lent' }]] },
+  { scr: 'ledger', sel: '.x-lrow', title: 'See what you owe someone', text: 'Tap a person to see each amount you borrowed from them.', done: () => top().name === 'lperson', go: [['home'], ['send'], ['ledger', { tab: 'borrowed' }]] },
+  { scr: 'lperson', sel: '.x-rep', title: 'Pay back one amount', text: 'Tap Repay on the record you want to pay back. To clear everything at once, use Pay back total.', done: () => top().name === 'amount' && top().p.mode === 'repay', go: [['home'], ['send'], ['ledger', { tab: 'borrowed' }], ['lperson', { id: 'priya', side: 'borrowed' }]] },
+  { scr: 'amount', sel: '#prev', title: 'Already filled in for you', text: 'What\'s left on that record is filled in. Change it to pay back part, and the balance updates for both of you.', next: true, go: null },
+  { center: true, title: 'You\'re all set', text: 'That\'s Personal Ledger: lend from it, see what\'s owed, and pay back from the record. You can replay this tour any time from the prototype menu.', cta: 'Finish' },
+];
+let tourI = -1, tourTimer = null, tourMissing = 0;
+function tourEl() { let t = $('#tour'); if (!t) { t = document.createElement('div'); t.id = 'tour'; t.className = 'tour'; device.appendChild(t); } return t; }
+function startTour() { closeSheet(); resetTo([['home']]); tourI = 0; tourMissing = 0; clearInterval(tourTimer); tourTimer = setInterval(tourTick, 250); tourTick(); }
+function endTour(finished) { clearInterval(tourTimer); tourTimer = null; tourI = -1; const t = $('#tour'); if (t) t.remove(); try { localStorage.setItem(TOUR_KEY, 'done'); } catch {} if (finished) toast('Tour finished. Replay it from the prototype menu'); }
+function tourNext() { tourI++; tourMissing = 0; if (tourI >= TOUR.length) return endTour(true); tourTick(); }
+function tourResume() { const st = TOUR[tourI]; const back = TOUR.slice(0, tourI + 1).reverse().find(x => x.go); closeSheet(); if (back) { tourI = TOUR.indexOf(back); resetTo(back.go); } tourTick(); }
+function tourTick() {
+  if (tourI < 0) return;
+  const st = TOUR[tourI], t = tourEl(), n = TOUR.length - 2;
+  if (st.done && st.done()) return tourNext();
+  const tip = (cls, style, inner) => `<div class="ttip ${cls}" style="${style}">${inner}</div>`;
+  if (st.center) {
+    t.innerHTML = `<div class="blk" style="inset:0"></div>` + tip('center', '', `<div class="ill2">${I('book', 24, 2)}</div><b>${st.title}</b><p>${st.text}</p><div class="trow"><button class="skip" data-t="skip">${tourI ? '' : 'Not now'}</button><button class="nx" data-t="next">${st.cta}</button></div>`);
+    return;
+  }
+  const cur = top().name;
+  if (st.wait && st.wait.includes(cur)) { t.innerHTML = ''; return; }
+  const onScreen = cur === st.scr && (!st.when || st.when());
+  const scope = st.sel.startsWith('#sheet') ? device : top().el;
+  const el = onScreen ? [...scope.querySelectorAll(st.sel)].find(e => e.getBoundingClientRect().height > 0) : null;
+  if (!el) {
+    if (onScreen && ++tourMissing < 8) return; // give the screen a moment to render
+    t.innerHTML = `<div class="pause"><span>Guided tour paused</span><button data-t="resume">Resume</button><button data-t="skip">Exit</button></div>`;
+    return;
+  }
+  tourMissing = 0;
+  const d = device.getBoundingClientRect(), z = d.width / device.offsetWidth || 1, r = el.getBoundingClientRect();
+  const pad = 6, x = (r.left - d.left) / z - pad, y = (r.top - d.top) / z - pad, w = r.width / z + pad * 2, h = r.height / z + pad * 2, W = device.offsetWidth, H = device.offsetHeight;
+  const below = y + h / 2 < H / 2;
+  const pos = below ? `top:${Math.min(y + h + 12, H - 170)}px` : `bottom:${Math.max(H - y + 12, 12)}px`;
+  const step = tourI, total = n;
+  t.innerHTML = `<div class="blk" style="left:0;top:0;width:${W}px;height:${Math.max(y, 0)}px"></div><div class="blk" style="left:0;top:${y + h}px;width:${W}px;height:${Math.max(H - y - h, 0)}px"></div><div class="blk" style="left:0;top:${y}px;width:${Math.max(x, 0)}px;height:${h}px"></div><div class="blk" style="left:${x + w}px;top:${y}px;width:${Math.max(W - x - w, 0)}px;height:${h}px"></div><div class="ring" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`
+    + tip('', pos, `<span class="k">STEP ${step} OF ${total}</span><b>${st.title}</b><p>${st.text}</p><div class="trow"><button class="skip" data-t="skip">Skip tour</button>${st.next ? '<button class="nx" data-t="next">Next</button>' : '<span class="hint">Tap the highlighted area</span>'}</div>`);
+}
+device.addEventListener('click', e => { const b = e.target.closest('#tour [data-t]'); if (!b) return; e.stopPropagation(); const k = b.dataset.t; if (k === 'next') tourNext(); else if (k === 'skip') endTour(false); else if (k === 'resume') tourResume(); }, true);
 function openMenu() {
   const f = root.dataset.font, nx = S.next;
   const opt = (k, l) => `<button class="${nx === k ? 'on' : ''}" data-s="next" data-v="${k}">${l}</button>`;
-  openSheet(`<div class="pmenu"><h4>Flows</h4>${FLOWS.map((x, i) => `<button class="fl2" data-s="flow" data-i="${i}"><span class="n">${i + 1}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}
+  openSheet(`<div class="pmenu"><button class="fl2" data-s="tour"><span class="n">?</span><span><b>Guided tour</b><small>Where Personal Ledger is, and how to lend and pay back</small></span></button><h4>Flows</h4>${FLOWS.map((x, i) => `<button class="fl2" data-s="flow" data-i="${i}"><span class="n">${i + 1}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}
     <h4>Next payment result</h4>
     <div class="row2" style="padding-top:2px"><div class="seg3" style="flex-wrap:wrap">${opt('success', 'Success')}${opt('delayed', 'Ledger delayed')}${opt('pending', 'Bank slow')}${opt('failed', 'Failed')}</div></div>
     <h4>Test</h4>
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 34 (illustrated home icons)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 35 (guided tour)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    tour: () => { closeSheet(); setTimeout(startTour, 250); },
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
@@ -2062,8 +2141,11 @@ function fit() {
 }
 addEventListener('resize', fit); fit();
 if (start) start[3](); else resetTo([['home']]);
+// first visit: offer the guided tour (skipped for automated browsers so tests and renders stay clean)
+let seenTour = 'done'; try { seenTour = localStorage.getItem(TOUR_KEY); } catch {}
+if (!start && !navigator.webdriver && seenTour !== 'done') setTimeout(startTour, 700);
 window.__ppBack = () => { if (device.classList.contains('sheet-on')) { closeSheet(); return true; } if (stack.length > 1 || top().name !== 'home') { A.back(); return true; } return false; };
-window.__pp = { go: list => resetTo(list), S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
+window.__pp = { tour: startTour, tourStep: () => tourI, go: list => resetTo(list), S: () => S, stack: () => stack.map(e => e.name), left, pBal, sideTotal };
 })();
 </script>
 </body>
