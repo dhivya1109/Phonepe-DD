@@ -108,6 +108,25 @@ figure{margin:0;position:relative}
 footer{padding:60px 0 80px;border-top:1px solid var(--line);background:#fff}
 .small{font-size:14px;color:var(--ink3)}
 ul.tight{padding-left:20px;margin:10px 0 0}ul.tight li{margin:0 0 10px}
+.dcard{background:#fff;border:1px solid var(--line);border-top:5px solid var(--purple);border-radius:20px;padding:34px 36px;margin:34px 0;box-shadow:0 2px 6px rgba(30,10,60,.04),0 18px 44px rgba(60,20,120,.08)}
+.dtop{display:flex;align-items:center;gap:14px}
+.dnum{font-size:40px;font-weight:700;color:var(--purple);line-height:1;letter-spacing:-.02em}
+.dlbl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.dstate{margin:16px 0 26px;font-size:24px;line-height:1.3;background:var(--tint);border-left:5px solid var(--purple);padding:18px 22px;border-radius:0 12px 12px 0;color:#2A0E52}
+.dcard h4{margin:0 0 10px;color:var(--purple)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.dgrid p{font-size:16.5px;color:var(--ink2)}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{display:flex;gap:12px;padding:11px 14px;border-radius:10px;margin-bottom:8px;font-size:15px;background:#F7F6F9}
+.opts li b{display:block;font-weight:600}.opts li span{color:var(--ink2)}
+.opts .mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.opts .x .mk{background:var(--redbg);color:var(--red)}.opts .x b{color:var(--ink2)}
+.opts .ok{background:var(--greenbg);box-shadow:inset 0 0 0 1.5px #BFE0C6}.opts .ok .mk{background:var(--green);color:#fff}
+.dwhy{margin:22px 0 6px}.dwhy ul{margin:0;padding-left:20px;font-size:16.5px}.dwhy li{margin-bottom:6px}
+.dvis,.dcard .pair{margin:22px 0}
+.dres{margin-top:22px;background:var(--greenbg);color:#0F4D1C;border-radius:12px;padding:14px 18px;font-weight:600;font-size:16.5px}
+.dres span{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:2px}
+@media (max-width:860px){.dcard .row3{grid-template-columns:repeat(3,1fr);gap:8px}.dcard .row3 figcaption{font-size:11.5px}.dcard .row3 img{border-radius:10px}.dcard{padding:22px 18px}.dgrid{grid-template-columns:1fr;gap:10px}.dstate{font-size:20px}}
 .plain.narrowfig{max-width:280px;margin:18px 0}
 .blk > *{min-width:0}
 .tree{overflow-x:auto}
@@ -194,45 +213,76 @@ ul.tight{padding-left:20px;margin:10px 0 0}ul.tight li{margin:0 0 10px}
 </div></section>
 
 <section class="tint" id="decisions"><div class="wrap">
-<div class="narrow"><h2><span class="n">Decisions</span>Five key decisions</h2></div>
+<div class="narrow"><h2><span class="n">Decisions</span>Five key decisions</h2>
+<p class="lead">These five choices shaped the feature the most.</p></div>
 
-<div class="story"><h3>1. Lend is its own option</h3>
-<div class="blk"><div class="k">Problem</div><div>The app can't tell a loan from a gift.</div></div>
-<div class="blk turn"><div class="k">Decision</div><div>The sender chooses Lend before paying. Normal Pay stays the same.</div></div>
-<div class="blk"><div class="k">Why</div><div>The app never has to guess.</div></div>
-<div class="row3" style="max-width:860px">
+<article class="dcard">
+<div class="dtop"><span class="dnum">01</span><div class="dlbl">Decision 1</div></div>
+<h3 class="dstate">Lend is its own payment option, started from Personal Ledger</h3>
+<div class="dgrid">
+<div><h4>The problem</h4><p>A ₹1,000 loan, a dinner payment and a trip share all look the same in payment history. The app can't tell which one needs to come back.</p></div>
+<div><h4>Options I weighed</h4><ul class="opts"><li class="x"><span class="mk">✕</span><div><b>Guess loans from payment history</b><span>A wrong guess creates a debt between friends.</span></div></li><li class="x"><span class="mk">✕</span><div><b>Add lending to Split Expenses</b><span>Split is a shared cost. A loan is owed back by one person.</span></div></li><li class="ok"><span class="mk">✓</span><div><b>A separate Lend option</b><span>The sender says it's a loan before paying.</span></div></li></ul></div>
+</div>
+<div class="dwhy"><h4>Why I chose this</h4><ul><li>The sender decides, so the app never guesses.</li><li>Normal Pay and Split stay exactly the same.</li><li>It costs just one extra choice, only when you lend.</li></ul></div>
+<div class="row3 dvis">
 <figure class="plain "><img src="img/j01-send-money.png" alt="Personal Ledger, below Split summary" loading="lazy"><figcaption>Personal Ledger, below Split summary</figcaption></figure>
 <figure class="plain "><img src="img/h19-split-by-share.png" alt="Split, unchanged" loading="lazy"><figcaption>Split, unchanged</figcaption></figure>
 <figure class="plain "><img src="img/j03-lend-amount.png" alt="Lend creates a record" loading="lazy"><figcaption>Lend creates a record</figcaption></figure>
-</div></div>
+</div>
+<div class="dres"><span>Result</span>Only money the sender marks as a loan is tracked. Everything else works as before.</div>
+</article>
 
-<div class="story"><h3>2. Only a real payment creates a loan</h3>
-<div class="blk"><div class="k">Problem</div><div>My first version let anyone type "Priya owes me ₹2,000".</div></div>
-<div class="blk turn"><div class="k">Decision</div><div>A loan is recorded only when a Lend payment succeeds. Cash repayments can still be recorded.<blockquote class="quote me">"If you pay through Lend only, you can have that lending record."<span class="src">17 Dec</span></blockquote></div></div>
-<div class="blk"><div class="k">Why</div><div>Both people can trust the record.</div></div>
-<div class="row3" style="max-width:860px">
+<article class="dcard">
+<div class="dtop"><span class="dnum">02</span><div class="dlbl">Decision 2</div></div>
+<h3 class="dstate">A loan is recorded only when a Lend payment succeeds</h3>
+<div class="dgrid">
+<div><h4>The problem</h4><p>My first version had an "Add Transaction" form. Anyone could type "Priya owes me ₹2,000" without sending any money, and the other person would see a debt the app couldn't prove.</p><blockquote class="quote me">"If you pay through Lend only, you can have that lending record."<span class="src">17 Dec</span></blockquote></div>
+<div><h4>Options I weighed</h4><ul class="opts"><li class="x"><span class="mk">✕</span><div><b>Manual entry for everything</b><span>Flexible, but anyone can create a fake debt.</span></div></li><li class="x"><span class="mk">✕</span><div><b>Ask the borrower to confirm every loan</b><span>Safer, but makes lending slower than paying.</span></div></li><li class="ok"><span class="mk">✓</span><div><b>Loan only from a real payment; repayments can be recorded by hand</b><span>Every loan is backed by money that really moved.</span></div></li></ul></div>
+</div>
+<div class="dwhy"><h4>Why I chose this</h4><ul><li>Both people can trust what they see.</li><li>A failed payment adds nothing, and the screen says so.</li><li>Cash repayments still count, so records can be settled in real life.</li></ul></div>
+<div class="row3 dvis">
 <figure class="plain"><span class="lbl rej">Removed</span><img src="img/h02-v1-manual-add.png" alt="" loading="lazy"><figcaption>Manual entry</figcaption></figure>
 <figure class="plain "><img src="img/j05-lend-success.png" alt="Paid → recorded" loading="lazy"><figcaption>Paid → recorded</figcaption></figure>
 <figure class="plain "><img src="img/h08-lend-failed.png" alt="Failed → nothing recorded" loading="lazy"><figcaption>Failed → nothing recorded</figcaption></figure>
-</div></div>
+</div>
+<div class="dres"><span>Result</span>Every loan traces back to a real payment. Fake debts can't be created.</div>
+</article>
 
-<div class="story"><h3>3. The ledger has its own place</h3>
-<div class="blk"><div class="k">Problem</div><div>It sat inside Split → People and got lost in long lists.</div></div>
-<div class="blk turn"><div class="k">Decision</div><div>A separate row in Send Money, below Split summary.<blockquote class="quote me">"What if the list is big? The personal ledger will go down."<span class="src">17 Dec</span></blockquote></div></div>
-<div class="blk"><div class="k">Why</div><div>Splitting a bill and lending money are different things.</div></div>
-<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h01-v1-entry-split-people.png" alt="" loading="lazy"><figcaption>Inside Split → People</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/j01-send-money.png" alt="" loading="lazy"><figcaption>Its own row</figcaption></figure></div></div>
+<article class="dcard">
+<div class="dtop"><span class="dnum">03</span><div class="dlbl">Decision 3</div></div>
+<h3 class="dstate">Personal Ledger has its own place, separate from Split</h3>
+<div class="dgrid">
+<div><h4>The problem</h4><p>At first, the ledger sat inside Split → People, under the list of people you split bills with. With a long list, it got pushed out of sight, and "owe" meant two different things on one screen.</p><blockquote class="quote me">"What if the list is big? The personal ledger will go down."<span class="src">17 Dec</span></blockquote></div>
+<div><h4>Options I weighed</h4><ul class="opts"><li class="x"><span class="mk">✕</span><div><b>Keep it below the People list</b><span>Gets buried as the list grows.</span></div></li><li class="x"><span class="mk">✕</span><div><b>Move it above the People list</b><span>Still says lending is a kind of split.</span></div></li><li class="ok"><span class="mk">✓</span><div><b>Its own row in Send Money, below Split summary</b><span>Each purpose gets its own home.</span></div></li></ul></div>
+</div>
+<div class="dwhy"><h4>Why I chose this</h4><ul><li>Splitting a bill and lending money are different things.</li><li>Easy to find, one tap from Send Money.</li><li>To receive and To pay stay separate, never netted.</li></ul></div>
+<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h01-v1-entry-split-people.png" alt="" loading="lazy"><figcaption>Inside Split → People</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/j01-send-money.png" alt="" loading="lazy"><figcaption>Its own row</figcaption></figure></div>
+<div class="dres"><span>Result</span>Split works exactly as before, and lending has a clear home of its own.</div>
+</article>
 
-<div class="story"><h3>4. The borrower picks what to repay</h3>
-<div class="blk"><div class="k">Problem</div><div>An early version said "Oldest is first".</div></div>
-<div class="blk turn"><div class="k">Decision</div><div>She chooses the record. No order rule.<blockquote class="quote me">"There is no proper rule like the oldest loan must be repaid first."<span class="src">19 Dec</span></blockquote></div></div>
-<div class="blk"><div class="k">Why</div><div>People don't repay friends in order.</div></div>
-<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h05-837-picker-oldest-first.png" alt="" loading="lazy"><figcaption>"Oldest is first"</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h06-final-picker.png" alt="" loading="lazy"><figcaption>She chooses</figcaption></figure></div></div>
+<article class="dcard">
+<div class="dtop"><span class="dnum">04</span><div class="dlbl">Decision 4</div></div>
+<h3 class="dstate">The borrower chooses which loan to repay</h3>
+<div class="dgrid">
+<div><h4>The problem</h4><p>An early version listed loans with "Oldest is first", as if the oldest had to be repaid first. But friends don't repay in order. Kavya might clear a small, recent loan first.</p><blockquote class="quote me">"There is no proper rule like the oldest loan must be repaid first."<span class="src">19 Dec</span></blockquote></div>
+<div><h4>Options I weighed</h4><ul class="opts"><li class="x"><span class="mk">✕</span><div><b>Repay the oldest loan automatically</b><span>Fewer steps, but can update the wrong loan.</span></div></li><li class="ok"><span class="mk">✓</span><div><b>Borrower picks the loan</b><span>One extra tap, only when there's more than one.</span></div></li></ul></div>
+</div>
+<div class="dwhy"><h4>Why I chose this</h4><ul><li>Both people see exactly what was repaid.</li><li>Paying part or all of a loan are both allowed.</li><li>Want to clear everything? "Pay back total" does it in one go.</li></ul></div>
+<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h05-837-picker-oldest-first.png" alt="" loading="lazy"><figcaption>"Oldest is first"</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h06-final-picker.png" alt="" loading="lazy"><figcaption>She chooses</figcaption></figure></div>
+<div class="dres"><span>Result</span>Repayments always go where the borrower meant them to.</div>
+</article>
 
-<div class="story"><h3>5. Show only what's needed</h3>
-<div class="blk"><div class="k">Problem</div><div>One screen showed the same amount three times, in red.</div></div>
-<div class="blk turn"><div class="k">Decision</div><div>Each screen shows only what you need to act. Amounts are filled in.</div></div>
-<div class="blk"><div class="k">Why</div><div>Less to read, faster to act.</div></div>
-<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h13-person-before.png" alt="" loading="lazy"><figcaption>Same number three times</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h14-person-after.png" alt="" loading="lazy"><figcaption>Shown once</figcaption></figure></div><div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h11-payback-before.png" alt="" loading="lazy"><figcaption>Empty amount, red warning</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h12-payback-after.png" alt="" loading="lazy"><figcaption>Filled in, calm note</figcaption></figure></div></div>
+<article class="dcard">
+<div class="dtop"><span class="dnum">05</span><div class="dlbl">Decision 5</div></div>
+<h3 class="dstate">Each screen shows only what's needed to act</h3>
+<div class="dgrid">
+<div><h4>The problem</h4><p>One screen showed the same ₹2,000 three times, in red. The pay back screen opened empty, with a red warning, even after tapping "Pay back ₹1,500".</p></div>
+<div><h4>Options I weighed</h4><ul class="opts"><li class="x"><span class="mk">✕</span><div><b>Show every number for transparency</b><span>More to read, slower to act.</span></div></li><li class="ok"><span class="mk">✓</span><div><b>Show each number once, where it's needed</b><span>Details move to the record's history.</span></div></li></ul></div>
+</div>
+<div class="dwhy"><h4>Why I chose this</h4><ul><li>Amounts you already chose are filled in.</li><li>Owing a friend isn't an error, so no red warnings.</li><li>Nothing is deleted. Details live one tap away.</li></ul></div>
+<div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h13-person-before.png" alt="" loading="lazy"><figcaption>Same number three times</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h14-person-after.png" alt="" loading="lazy"><figcaption>Shown once</figcaption></figure></div><div class="pair"><figure class="plain"><span class="lbl before">Before</span><img src="img/h11-payback-before.png" alt="" loading="lazy"><figcaption>Empty amount, red warning</figcaption></figure><figure class="plain"><span class="lbl after">After</span><img src="img/h12-payback-after.png" alt="" loading="lazy"><figcaption>Filled in, calm note</figcaption></figure></div>
+<div class="dres"><span>Result</span>Cleaner screens and fewer taps to pay back.</div>
+</article>
 </div></section>
 
 <section id="archive"><div class="wrap">
