@@ -697,6 +697,37 @@ svg.dir{display:block;flex:none}
 .x-tot .bi.dirw svg{width:18px;height:18px}
 .lsum button b{display:flex;align-items:center;gap:12px}
 .x-ch b.dirh{display:flex;align-items:center;gap:8px}
+/* Homepage: sticky profile/help header over the hero, more sections */
+.home .hhd{position:sticky;top:0;z-index:5;height:calc(44px + var(--st));padding:var(--st) 12px 0 13px;margin-bottom:calc(-44px - var(--st));display:flex;align-items:center;justify-content:space-between;color:#fff;transition:background .2s,box-shadow .2s}
+.home .hhd.solid{background:#fff;color:#1F1F1F;box-shadow:0 1px 0 #ECECEC}
+.home .hhd .me{width:30px;height:30px;border-radius:50%;background:#FFC107;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;position:relative}
+.home .hhd .me i{position:absolute;right:-5px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#333}
+.home .hhd .ib{color:inherit}
+.home .hero{height:calc(236px + var(--st));padding-top:calc(48px + var(--st))}
+.home .hero h2{font-size:23px;line-height:28px;font-weight:700;margin:0;letter-spacing:-.2px}
+.home .hero .coin{width:62px;height:62px;margin:12px auto 0}
+.home .hero .go{margin-top:14px;height:40px;line-height:40px;width:auto;padding:0 26px;border-radius:20px;font-size:16px;font-weight:700}
+.home .hsec{padding:16px 0 18px;border-top:1px solid #EEEEEE}
+.home .hero + .hsec{border-top:0}
+.home .strip.offers{margin:0!important;padding:10px 14px;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:14px;scrollbar-width:none;background:#F4F4F4}
+.home .strip.offers::-webkit-scrollbar{display:none}
+.home .strip.offers button{flex:none;scroll-snap-align:start;height:36px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #E4E4E4;display:flex;align-items:center;gap:9px;padding:0 13px 0 7px;font-size:12.6px;color:#333;white-space:nowrap}
+.home .strip.offers button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.home .strip.offers + .hsec{border-top:0}
+.home .tile{position:relative}
+.home .htag{position:absolute;top:-7px;left:50%;transform:translateX(-50%);height:15px;padding:0 5px;border-radius:3px;background:#7A1D3A;color:#fff;font-size:9.6px;line-height:15px;white-space:nowrap}
+.home .morebar .a{justify-content:space-between}
+.home .morebar .a i{display:grid;place-items:center}
+.home .promo{position:relative;display:block;width:100%;text-align:left;padding:18px 20px 24px;background:#10283A;color:#fff;overflow:hidden}
+.home .promo .k{display:block;font-size:12.6px;color:#B8C7D3}
+.home .promo b{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:15.6px;font-weight:700;max-width:230px;line-height:20px}
+.home .promo b i{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#10283A;display:grid;place-items:center}
+.home .promo .ill{position:absolute;right:20px;top:50%;transform:translateY(-58%);width:58px;height:58px;border-radius:50%;background:rgba(255,200,80,.16);color:#F2C14E;display:grid;place-items:center}
+.home .promo .dots{position:absolute;left:20px;right:20px;bottom:8px;display:flex;gap:4px}
+.home .promo .dots i{flex:1;height:2px;border-radius:1px;background:rgba(255,255,255,.25)}
+.home .promo .dots i.on{background:#fff}
+.home .promo + .hsec{border-top:0}
+
 /* Personal Ledger: proportions taken from PhonePe's Split Expense Summary (measured on device) */
 .lsum{height:58px}
 .lsum button{gap:3px}
@@ -829,6 +860,16 @@ const device = $('#device'), app = $('#app');
 
 // ═════════════ Icons (Lucide, ISC) ═════════════
 const P = {
+  car: '<path d="M5 16.5h14v-3.5l-2-5H7l-2 5z"/><path d="M5 13h14"/><circle cx="8" cy="16.5" r="1.7"/><circle cx="16" cy="16.5" r="1.7"/>',
+  bike: '<circle cx="6" cy="16.5" r="2.6"/><circle cx="18" cy="16.5" r="2.6"/><path d="M8.6 16.5h5.6l2.3-6.5h-3M13.5 5.5h2.7l1.6 4.5M6 13.9l2.7-3.9h4.3"/>',
+  health: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M12 10.5v5M9.5 13h5"/>',
+  umbrella: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 1-4 0"/>',
+  jar: '<rect x="7" y="3.5" width="10" height="3" rx="1"/><path d="M7.5 6.5h9l1 3v8.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V9.5z"/><circle cx="12" cy="14" r="2.6"/>',
+  bar: '<path d="M3.5 17l2-6.5h13l2 6.5z"/><path d="M8 10.5l1-3.5h6l1 3.5"/>',
+  gem: '<path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4l2.5 16M14.5 4 12 20"/>',
+  pie: '<path d="M11 3.5v9h9A9 9 0 1 1 11 3.5z"/><path d="M14 3.2a9 9 0 0 1 6.8 6.8H14z"/>',
+  percent: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/>',
+  sim: '<path d="M7 3h7.5L18 6.5V21H7z"/><rect x="9.5" y="11" width="6" height="6.5" rx="1"/>',
   back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
@@ -1106,39 +1147,42 @@ const loanTitle = l => l.note || (l.side === 'lent' ? 'Money lent' : 'Money borr
 
 // ═════════════ Screens ═════════════
 SCR.home = {
-  html: () => `
-  <div class="body" style="background:#fff">
+  html: () => {
+    const T = (k, t) => `data-a="toast" data-m="${t} isn't part of this prototype"`;
+    const grid = (items, msg) => `<div class="grid4">${items.map(([ic, c, l, tag]) => `<button class="tile" ${T(0, msg)}>${tag ? `<span class="htag">${tag}</span>` : ''}<span class="box" style="color:${c}">${I(ic, 22, 2)}</span>${l}</button>`).join('')}</div>`;
+    const more = (txt, ic, c, msg) => `<div class="morebar"><span class="a">${txt}${ic ? `<i style="color:${c}">${I(ic, 18, 2)}</i>` : ''}</span><button class="b" ${T(0, msg)}>More ${I('back', 15, 2.4, 'style="transform:rotate(180deg)"')}</button></div>`;
+    const sec = (title, body, extra = '') => `<div class="hsec"><div class="t"><b>${title}</b>${extra}</div>${body}</div>`;
+    return `
+  <div class="body home" style="background:#fff">
+    <div class="hhd"><button class="me" ${T(0, 'Profile')}>*<i>${I('scan', 9, 2.4)}</i></button><button class="ib" data-a="help" aria-label="Help">${I('help', 24, 1.6)}</button></div>
     <div class="hero">
-      <svg class="w" viewBox="0 0 360 150" preserveAspectRatio="none"><path d="M0 70c30-6 40 22 70 18s38-34 72-30 46 30 82 26 44-30 78-26 30 12 58 8V150H0z" fill="#3A0E8A"/><path d="M0 95c34-8 50 18 86 14s42-28 76-24 44 26 80 22 46-26 80-20 24 8 38 6V150H0z" fill="#5414C7"/><path d="M0 120c40-4 60 10 100 8s60-16 100-14 60 14 100 12 40-6 60-4V150H0z" fill="#6A1BDB"/></svg>
-      <div class="top"><button class="me" data-a="toast" data-m="Profile isn't part of this prototype">*<i>${I('scan', 9, 2.4)}</i></button><button class="ib" style="color:#fff" data-a="help">${I('help', 24, 1.6)}</button></div>
+      <svg class="w" viewBox="0 0 360 150" preserveAspectRatio="none"><path d="M0 70c30-6 40 22 70 18s38-34 72-30 46 30 82 26 44-30 78-26 30 12 58 8V150H0z" fill="#3A0E8A"/><path d="M0 95c34-8 50 18 86 14s42-28 76-24 44 26 80 22 46-26 80-20 24 8 38 6V150H0z" fill="#5414C7"/></svg>
+      <h2>Save in Silver,<br>a little every day</h2>
       <div class="coin"></div>
-      <h2>Silver is precious, save daily!</h2>
-      <button class="go" data-a="toast" data-m="Savings aren't part of this prototype">Start with ₹10</button>
+      <button class="go" ${T(0, 'Savings')}>Start with ₹10</button>
     </div>
-    <div class="hsec">
-      <div class="t"><b>Money Transfers</b><span class="refer"><i>₹</i>Refer → ₹200</span></div>
-      <div class="grid4">
+    ${sec('Money Transfers', `<div class="grid4">
         <button class="mt" data-a="go" data-s="send"><span class="disc">${I('phone', 22, 2)}</span>To Mobile<br>Number</button>
-        <button class="mt" data-a="toast" data-m="Bank transfers aren't part of this prototype"><span class="disc">${I('bank', 22, 2)}</span>To Bank &amp;<br>Self A/c</button>
-        <button class="mt" data-a="toast" data-m="Wallet isn't part of this prototype"><span class="tag">Cashback</span><span class="disc">${I('wallet', 22, 2)}</span>PhonePe<br>Wallet</button>
-        <button class="mt" data-a="toast" data-m="Balance check isn't part of this prototype"><span class="disc">${I('rupee', 22, 2.2)}</span>Check<br>Balance</button>
-      </div>
-    </div>
-    <div class="strip" style="margin-top:-8px"><span><i></i>Start saving in pure Silver</span><span><i style="background:#E5F3EA"></i>Daily Mutual Fund SIP @ ₹10</span></div>
-    <div class="hsec" style="border-top:0">
-      <div class="t"><b>Recharge &amp; Bills</b></div>
-      <div class="grid4">
-        ${[['phone','#F28C1F','Mobile<br>Recharge'],['home','#D94141','Rent via Credit<br>Card'],['bulb','#F2B01E','Electricity<br>Bill'],['coins','#B5651D','Loan<br>Repayment']].map(([ic, c, l]) => `<button class="tile" data-a="toast" data-m="Bill payments aren't part of this prototype"><span class="box" style="color:${c}">${I(ic, 22, 2)}</span>${l}</button>`).join('')}
-      </div>
-      <div class="morebar"><span class="a">Pay any bill in seconds</span><button class="b" data-a="toast" data-m="More services aren't part of this prototype">More ${I('back', 15, 2.4, 'style="transform:rotate(180deg)"')}</button></div>
-    </div>
-    <div class="hsec" style="border-bottom:0">
-      <div class="t"><b>Loans</b></div>
-      <div class="grid4">
-        ${[['user','#6A1BD6','Personal<br>Loan'],['trend','#0F8A5F','Mutual<br>Funds Loan'],['coins','#D69A0E','Gold<br>Loan'],['card','#3B6FD4','Credit<br>Score']].map(([ic, c, l]) => `<button class="tile" data-a="toast" data-m="Loans aren't part of this prototype"><span class="box" style="color:${c}">${I(ic, 22, 2)}</span>${l}</button>`).join('')}
-      </div>
-    </div>
-  </div>${navbar('home')}`
+        <button class="mt" ${T(0, 'Bank transfers')}><span class="disc">${I('bank', 22, 2)}</span>To Bank &amp;<br>Self A/c</button>
+        <button class="mt" ${T(0, 'Wallet')}><span class="tag">Offer</span><span class="disc">${I('wallet', 22, 2)}</span>PhonePe<br>Wallet</button>
+        <button class="mt" ${T(0, 'Balance check')}><span class="disc">${I('rupee', 22, 2.2)}</span>Check<br>Balance</button>
+      </div>`, `<span class="refer"><i>₹</i>Refer → ₹200</span>`)}
+    <div class="strip offers" role="list">${[['coins', '#D69A0E', '#FFF4DE', 'Save in Gold daily from ₹10'], ['trend', '#0F8A5F', '#E5F3EA', 'Daily Mutual Fund SIP @ ₹10'], ['card', '#3B6FD4', '#E7EEF9', 'Pay credit card bills on time'], ['phone', '#F28C1F', '#FFEFE0', 'Recharge and get rewards']].map(([ic, c, bg, t]) => `<button role="listitem" ${T(0, 'Offers')}><i style="background:${bg};color:${c}">${I(ic, 13, 2.2)}</i>${t}</button>`).join('')}</div>
+    ${sec('Recharge &amp; Bills', grid([['phone','#F28C1F','Mobile<br>Recharge'],['home','#D94141','Rent via Credit<br>Card'],['bulb','#F2B01E','Electricity<br>Bill'],['coins','#B5651D','Loan<br>Repayment']], 'Bill payments') + more('Get a new SIM delivered home', 'sim', '#D94141', 'More services'))}
+    ${sec('Loans', grid([['user','#6A1BD6','Personal<br>Loan'],['trend','#0F8A5F','Mutual<br>Funds Loan'],['coins','#D69A0E','Gold<br>Loan'],['card','#3B6FD4','Credit<br>Score']], 'Loans') + more('Loans against mutual funds', 'trend', '#0F8A5F', 'Loans'))}
+    ${sec('Gold, Silver &amp; Platinum', grid([['jar','#D69A0E','Daily Gold<br>with ₹10'],['bar','#C88A04','Buy<br>Gold'],['jar','#7D8A99','Daily Silver<br>with ₹10'],['gem','#7D8A99','Buy<br>Silver']], 'Gold and silver') + more('Save in Platinum daily', 'gem', '#8E8E99', 'Precious metals'))}
+    <button class="promo" ${T(0, 'This offer')}><span class="k">Did you know?</span><b>Gold loans with flexible repayment <i>${I('back', 13, 2.6, 'style="transform:rotate(180deg)"')}</i></b><span class="ill">${I('bar', 34, 1.6)}</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></button>
+    ${sec('Insurance', grid([['bike','#7C4DFF','Bike'],['car','#1E88E5','Car'],['health','#E53935','Health'],['umbrella','#00897B','Life']], 'Insurance') + more('Cover for you and your family', 'shield', '#00897B', 'Insurance'))}
+    ${sec('Mutual Funds', grid([['trend','#0F8A5F','Start<br>SIP'],['pie','#6A1BD6','Top<br>Funds'],['percent','#D94141','Tax<br>Saver'],['search','#3B6FD4','Explore<br>Funds']], 'Mutual funds') + more('Daily SIP from ₹10', 'trend', '#0F8A5F', 'Mutual funds'))}
+    <div style="height:18px"></div>
+  </div>${navbar('home')}`;
+  },
+  after: el => {
+    const b = el.querySelector('.body'), hd = el.querySelector('.hhd'), hero = el.querySelector('.hero');
+    // plain header once the hero has scrolled out from under it
+    const sync = () => { const h = hero.offsetHeight; hd.classList.toggle('solid', h > 0 && b.scrollTop > h - hd.offsetHeight - 4); };
+    b.addEventListener('scroll', sync, { passive: true }); requestAnimationFrame(sync);
+  },
 };
 
 // Send Money: Split summary (existing) + Personal Ledger (new sibling row)
@@ -1954,7 +1998,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 32 (no stray top shadow)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 33 (new homepage)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
