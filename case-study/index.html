@@ -127,12 +127,28 @@ ul.tight{padding-left:20px;margin:10px 0 0}ul.tight li{margin:0 0 10px}
 .dres{margin-top:22px;background:var(--greenbg);color:#0F4D1C;border-radius:12px;padding:14px 18px;font-weight:600;font-size:16.5px}
 .dres span{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:2px}
 @media (max-width:860px){.dcard .row3{grid-template-columns:repeat(3,1fr);gap:8px}.dcard .row3 figcaption{font-size:11.5px}.dcard .row3 img{border-radius:10px}.dcard{padding:22px 18px}.dgrid{grid-template-columns:1fr;gap:10px}.dstate{font-size:20px}}
-#journey .ann,#journey .ann.s{grid-template-columns:290px 1fr}#journey .ann .shot{width:260px}#journey .row3{grid-template-columns:repeat(3,260px);gap:30px;max-width:none!important;padding-left:30px}
+#journey .ann,#journey .ann.s{grid-template-columns:290px 1fr;align-items:center;gap:90px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 48px 36px 40px;margin:22px 0;box-shadow:0 2px 6px rgba(30,10,60,.03),0 16px 40px rgba(60,20,120,.06)}
+#journey figure.ann:nth-of-type(even){grid-template-columns:1fr 290px;padding:36px 40px 36px 48px}
+#journey figure.ann:nth-of-type(even) .shot{order:2}
+#journey figure.ann:nth-of-type(even) .notes{order:1}
+#journey figure.ann:nth-of-type(odd){background:linear-gradient(90deg,#F6F2FC 0,#F6F2FC 380px,#fff 380px)}
+#journey figure.ann:nth-of-type(even){background:linear-gradient(270deg,#F6F2FC 0,#F6F2FC 380px,#fff 380px)}
+#journey .notes li{padding:16px 18px 16px 58px;margin:0 0 12px;background:#FBFAFD;border:1px solid var(--line);border-radius:14px;font-size:15.5px;line-height:1.55}
+#journey .notes li:last-child{margin-bottom:0}
+#journey .notes li::before{left:16px;top:16px;width:28px;height:28px}
+#journey .notes li > b:first-child{display:block;font-size:17px;line-height:1.35;margin-bottom:4px;color:var(--ink)}
+#journey .notes li > br{display:none}
+#journey .step{margin:64px 0 6px}
+#journey .step .num{width:40px;height:40px;background:var(--purple);font-size:16px}
+#journey .step h3{font-size:24px}
+@media (max-width:860px){#journey .ann,#journey .ann.s,#journey figure.ann:nth-of-type(even),#journey figure.ann:nth-of-type(odd){grid-template-columns:1fr;gap:24px;padding:24px 18px;background:#fff}#journey figure.ann:nth-of-type(even) .shot{order:0}#journey .ann .shot{margin:0 auto 0 30px}}
+#journey .ann .shot{width:260px}#journey .row3{grid-template-columns:repeat(3,260px);gap:30px;max-width:none!important;padding-left:30px}
 @media (max-width:860px){#journey .ann,#journey .ann.s{grid-template-columns:1fr}#journey .ann .shot{width:min(260px,calc(100% - 30px))}#journey .row3{grid-template-columns:min(260px,calc(100% - 30px));gap:22px;padding-left:30px}}
 .hgrid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center}
 .hvid{margin:0}.hvid video{width:300px;display:block;border-radius:26px;background:#fff;box-shadow:0 0 0 1px #E2DEEA,0 0 0 8px #fff,0 0 0 9px #E2DEEA,0 24px 60px rgba(40,10,90,.22)}
-.hvid figcaption{font-size:13.5px;color:var(--ink3);margin-top:16px;text-align:center}
-@media (max-width:860px){.hgrid{grid-template-columns:1fr;gap:32px}.hvid video{width:min(300px,100%);margin:0 auto}}
+.vcap{margin:22px auto 0;width:300px;text-align:center;min-height:62px}.vwho{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:6px}.vwho.a{background:var(--greenbg);color:var(--green)}.vwho.k{background:var(--redbg);color:var(--red)}.vtxt{display:block;font-size:17px;font-weight:600;margin-top:6px;line-height:1.35}
+.hvid figcaption{font-size:13.5px;color:var(--ink3);margin-top:8px;text-align:center}
+@media (max-width:860px){.vcap{width:auto}.hgrid{grid-template-columns:1fr;gap:32px}.hvid video{width:min(300px,100%);margin:0 auto}}
 .plain.narrowfig{max-width:280px;margin:18px 0}
 .blk > *{min-width:0}
 .tree{overflow-x:auto}
@@ -151,7 +167,8 @@ ul.tight{padding-left:20px;margin:10px 0 0}ul.tight li{margin:0 0 10px}
 <a class="cta-link" href="https://phonepe-dd.vercel.app/" target="_blank" rel="noopener">Open the prototype →</a>
 <p class="note-honest">Self-initiated concept, not affiliated with PhonePe. No user research yet. Names and amounts are sample data.</p>
 </div>
-<figure class="hvid"><video src="img/flow.mp4" poster="img/flow-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>The full flow in the prototype, 54 seconds</figcaption></figure>
+<figure class="hvid"><video src="img/flow.mp4" poster="img/flow-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video><div class="vcap" id="vcap"><span class="vwho"></span><span class="vtxt"></span></div><figcaption>The full flow in the prototype, 54 seconds</figcaption></figure>
+<script>(()=>{const C=[[0.3, "Arun", "Arun opens Send Money"], [3.6, "Arun", "Personal Ledger sits below Split summary"], [6.93, "Arun", "He taps Lend Money"], [9.66, "Arun", "He picks Kavya"], [12.64, "Arun", "Enters ₹1,500 and a note"], [17.89, "Arun", "Confirms the Lend payment"], [21.91, "Arun", "Paid, and added to Personal Ledger"], [22.92, "Arun", "Kavya now shows under To receive"], [25.52, "Kavya", "Meanwhile, on Kavya's phone…"], [26.83, "Kavya", "She's told Arun lent her ₹1,500"], [30.96, "Kavya", "A one-time explainer"], [33.97, "Kavya", "She opens Personal Ledger"], [37.52, "Kavya", "Borrowed: she owes Arun ₹1,500"], [40.44, "Kavya", "She taps Repay on Concert tickets"], [43.08, "Kavya", "The amount is already filled in"], [47.0, "Kavya", "She confirms"], [51.02, "Kavya", "The record is settled for both"]],v=document.querySelector('.hvid video'),w=document.querySelector('#vcap .vwho'),t=document.querySelector('#vcap .vtxt');let k=-1;const u=()=>{let i=0;for(let j=0;j<C.length;j++)if(v.currentTime>=C[j][0])i=j;if(i===k)return;k=i;const c=C[i];w.textContent=c[1]==='Arun'?'Arun · Lender':'Kavya · Borrower';w.className='vwho '+(c[1]==='Arun'?'a':'k');t.textContent=c[2];};v.addEventListener('timeupdate',u);u();})();</script>
 </div>
 </div></header>
 
