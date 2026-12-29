@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none}
 .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}
 .row5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0}
 figure{margin:0;position:relative}
-.lbl{position:absolute;top:10px;left:10px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px}
+.lbl{position:static;display:inline-block;margin:0 0 10px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:6px}
 .lbl.before{background:#fff;color:var(--ink3);box-shadow:0 0 0 1px var(--line)}
 .lbl.after{background:var(--purple);color:#fff}
 .lbl.rej{background:var(--redbg);color:var(--red)}
@@ -257,8 +257,8 @@ ul.tight{padding-left:20px;margin:10px 0 0}ul.tight li{margin:0 0 10px}
 <div class="dwhy"><h4>Why I chose this</h4><ul><li>Both people can trust what they see.</li><li>A failed payment adds nothing, and the screen says so.</li><li>Cash repayments still count, so records can be settled in real life.</li></ul></div>
 <div class="row3 dvis">
 <figure class="plain"><span class="lbl rej">Removed</span><img src="img/h02-v1-manual-add.png" alt="" loading="lazy"><figcaption>Manual entry</figcaption></figure>
-<figure class="plain "><img src="img/j05-lend-success.png" alt="Paid → recorded" loading="lazy"><figcaption>Paid → recorded</figcaption></figure>
-<figure class="plain "><img src="img/h08-lend-failed.png" alt="Failed → nothing recorded" loading="lazy"><figcaption>Failed → nothing recorded</figcaption></figure>
+<figure class="plain"><span class="lbl after">Now</span><img src="img/j05-lend-success.png" alt="" loading="lazy"><figcaption>Paid → recorded</figcaption></figure>
+<figure class="plain"><span class="lbl after">Now</span><img src="img/h08-lend-failed.png" alt="" loading="lazy"><figcaption>Failed → nothing recorded</figcaption></figure>
 </div>
 <div class="dres"><span>Result</span>Every loan traces back to a real payment. Fake debts can't be created.</div>
 </article>
