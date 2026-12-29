@@ -534,6 +534,7 @@ svg{display:block;flex:none}
 .nrow.unread{background:#FAF6FF}
 .banner{position:absolute;z-index:90;left:8px;right:8px;top:calc(8px + var(--st));display:flex;gap:10px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 8px 28px rgba(0,0,0,.22);transform:translateY(-130%);transition:transform .35s cubic-bezier(.3,.7,.2,1);text-align:left}
 .banner.show{transform:none}
+.banner:not(.show){box-shadow:none;visibility:hidden;transition:transform .35s,visibility 0s .35s}
 .bn-ic{width:32px;height:32px;border-radius:8px;background:var(--purple-cta);color:#fff;display:grid;place-items:center;flex:none}
 .bn-tx{flex:1;min-width:0}
 .bn-tx small{display:block;font-size:11px;color:var(--ink-3)}
@@ -1953,7 +1954,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 31 (simpler Pay back)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 32 (no stray top shadow)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
     dup: () => {
