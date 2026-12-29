@@ -700,9 +700,9 @@ svg.dir{display:block;flex:none}
 /* Guided tour: spotlight + tooltip */
 .tour{position:absolute;inset:0;z-index:300;pointer-events:none}
 .tour .blk{position:absolute;background:rgba(18,10,40,.62);pointer-events:auto}
-.tour .ring{position:absolute;border-radius:12px;box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(124,77,255,.55);pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite}
-@keyframes tourPulse{50%{box-shadow:0 0 0 3px #fff,0 0 0 11px rgba(124,77,255,.25)}}
-.tour .ttip{display:block;position:absolute;left:14px;right:14px;background:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.3);pointer-events:auto;color:#1F1F1F}
+.tour .ring{position:absolute;border-radius:12px;box-shadow:0 0 0 2px var(--purple-cta);pointer-events:none;animation:tourPulse 1.6s ease-in-out infinite}
+@keyframes tourPulse{50%{box-shadow:0 0 0 2px var(--purple-cta),0 0 0 6px rgba(102,16,198,.18)}}
+.tour .ttip{display:block;position:absolute;left:14px;right:14px;background:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 0 0 1px #E4DCF3,0 10px 28px rgba(40,10,90,.22);pointer-events:auto;color:#1F1F1F}
 .tour .ttip .k{font-size:11.6px;font-weight:600;color:var(--purple-ink);letter-spacing:.3px}
 .tour .ttip b{display:block;font-size:15px;line-height:20px;margin-top:3px}
 .tour .ttip p{font-size:13px;line-height:18px;color:#555;margin:4px 0 0}
@@ -2080,7 +2080,7 @@ function tourTick() {
   if (st.done && st.done()) return tourNext();
   const tip = (cls, style, inner) => `<div class="ttip ${cls}" style="${style}">${inner}</div>`;
   if (st.center) {
-    t.innerHTML = `<div class="blk" style="inset:0"></div>` + tip('center', '', `<div class="ill2">${I('book', 24, 2)}</div><b>${st.title}</b><p>${st.text}</p><div class="trow"><button class="skip" data-t="skip">${tourI ? '' : 'Not now'}</button><button class="nx" data-t="next">${st.cta}</button></div>`);
+    t.innerHTML = tip('center', '', `<div class="ill2">${I('book', 24, 2)}</div><b>${st.title}</b><p>${st.text}</p><div class="trow"><button class="skip" data-t="skip">${tourI ? '' : 'Not now'}</button><button class="nx" data-t="next">${st.cta}</button></div>`);
     return;
   }
   const cur = top().name;
@@ -2099,7 +2099,7 @@ function tourTick() {
   const below = y + h / 2 < H / 2;
   const pos = below ? `top:${Math.min(y + h + 12, H - 170)}px` : `bottom:${Math.max(H - y + 12, 12)}px`;
   const step = tourI, total = n;
-  t.innerHTML = `<div class="blk" style="left:0;top:0;width:${W}px;height:${Math.max(y, 0)}px"></div><div class="blk" style="left:0;top:${y + h}px;width:${W}px;height:${Math.max(H - y - h, 0)}px"></div><div class="blk" style="left:0;top:${y}px;width:${Math.max(x, 0)}px;height:${h}px"></div><div class="blk" style="left:${x + w}px;top:${y}px;width:${Math.max(W - x - w, 0)}px;height:${h}px"></div><div class="ring" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`
+  t.innerHTML = `<div class="ring" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`
     + tip('', pos, `<span class="k">STEP ${step} OF ${total}</span><b>${st.title}</b><p>${st.text}</p><div class="trow"><button class="skip" data-t="skip">Skip tour</button>${st.next ? '<button class="nx" data-t="next">Next</button>' : '<span class="hint">Tap the highlighted area</span>'}</div>`);
 }
 device.addEventListener('click', e => { const b = e.target.closest('#tour [data-t]'); if (!b) return; e.stopPropagation(); const k = b.dataset.t; if (k === 'next') tourNext(); else if (k === 'skip') endTour(false); else if (k === 'resume') tourResume(); }, true);
@@ -2113,7 +2113,7 @@ function openMenu() {
     <button class="fl2" data-s="dup"><span class="n">↻</span><span><b>Replay the last bank confirmation</b><small>Shows that a repeat can't create a duplicate</small></span></button>
     <div class="row2"><span>Data</span><div class="seg3"><button data-s="reset">Sample data</button><button data-s="empty">New user</button></div></div>
     <div class="row2"><span>Font</span><div class="seg3"><button class="${f === 'inter' ? 'on' : ''}" data-s="font" data-v="inter">Inter (app)</button><button class="${f === 'system' ? 'on' : ''}" data-s="font" data-v="system">System</button></div></div>
-    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 35 (guided tour)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
+    <p class="foot2" style="color:#5F259F;font-weight:600">Version 26 Dec · build 36 (lighter guide)</p><p class="foot2">Design study for an internal feature concept, built from reference screenshots. Not affiliated with, or endorsed by, PhonePe. No real payments are made. Icons: Lucide (ISC). Font: Inter (OFL).</p></div>`, {
     tour: () => { closeSheet(); setTimeout(startTour, 250); },
     flow: b => { const x = FLOWS[+b.dataset.i]; closeSheet(); x[3](); try { history.replaceState(null, '', '#' + x[0]); } catch {} },
     next: b => { S.next = b.dataset.v; save(); openMenu(); },
